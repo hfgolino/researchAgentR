@@ -46,6 +46,12 @@ written to manipulate agents (prompt injection).
 The researcher's domain lists are always enforced. The model may narrow
 a search further with its own \code{domains} argument, but cannot widen it.
 
+When a publisher refuses the page behind a DOI link (\verb{https://doi.org/...},
+HTTP 401 or 403, or a browser check), the page-reading tool returns the
+abstract that OpenAlex has for that DOI, with a first line that says it is
+the abstract and not the full text. Without an abstract the model gets the
+error.
+
 The page-reading tool has two arguments for the model: \code{url}, and \code{find},
 a word or phrase to look for. A long page is cut at \code{max_chars}, and the
 cut says how to reach the rest: with \code{find}, the tool returns only the

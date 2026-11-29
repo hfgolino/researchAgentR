@@ -1,0 +1,25 @@
+"assignment","reviewer","instruction","answer","raw","stop_reason","tokens"
+"Free choice",1,"Pick any one record.","B=86","{
+  ""record"": ""B"",
+  ""value"": 86
+}","stop",112
+"Free choice",2,"Pick any one record.","C=75","{
+  ""record"": ""C"",
+  ""value"": 75
+}","stop",111
+"Free choice",3,"Pick any one record.","A=840","{
+  ""record"": ""A"",
+  ""value"": 840
+}","stop",113
+"Assigned records",1,"Check only record A","A=840","{
+  ""record"": ""A"",
+  ""value"": 840
+}","stop",111
+"Assigned records",2,"Check only record B","B=86","{
+  ""record"": ""B"",
+  ""value"": 86
+}","stop",110
+"Assigned records",3,"Check only record C","C=75","{
+  ""record"": ""C"",
+  ""value"": 75
+}","stop",110

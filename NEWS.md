@@ -1,3 +1,67 @@
+# researchAgentR 0.1.7
+
+First live run on OpenAI and Anthropic models (November 28, 2026, script
+`Workshop provider test.R`, 17 checks per model). `anthropic:claude-haiku-5-5`,
+`anthropic:claude-sonnet-5-5` and `groq:qwen/qwen3.8-27b` passed every check.
+`openai:gpt-6-luna` and `openai:gpt-6.2-sol` passed every check except the two
+that set a temperature.
+
+* `chat()` no longer sends `temperature` to OpenAI's reasoning models, which
+  answer HTTP 400 ("Unsupported parameter: 'temperature'"). The reply carries
+  a note, as it already did for Anthropic. This makes `grader_judge()` work
+  with an OpenAI judge. `options(researchAgentR.send_temperature = TRUE)`
+  sends it anyway.
+
+# researchAgentR 0.1.6
+
+Changes after the live run of activities 05, 06, 08, 14 and 17 on version
+0.1.5 (November 23, 2026). Four of the five ran without errors. In Activity
+06 the final-answer call worked, but the answer was an empty list: the log
+supported one instrument, three required fields had no source, and the model
+dropped the entry. The finder had also lost steps on a publisher that
+refused it (HTTP 403, three times) and on a browser check that PubMed
+Central returned in place of an article.
+
+## Agents
+
+* The final-answer call (`budget(final_call = TRUE)`) asks for a partial
+  answer in place of an empty one: an item that the tool results support is
+  kept, an optional field without a source is left out, and a required text
+  field without a source reads "not stated".
+
+## Reading pages
+
+* `read_page()` reads the address of a PubMed Central article through the
+  full-text service of Europe PMC (attribute `via = "europepmc"`), and reads
+  the address itself when Europe PMC returns no full text. NOT yet run live:
+  the check `read_page_pmc` in `tools/live_smoke.R` tests it.
+* `read_page()` reports a browser check or CAPTCHA page as an error. Before,
+  such a page was returned as the page ("Checking your browser - reCAPTCHA",
+  130 characters).
+* `tool_read_page()`: when a publisher refuses the page behind a DOI link
+  (HTTP 401 or 403, or a browser check), the model receives the abstract
+  that OpenAlex has for the DOI, labelled as an abstract. A short page that
+  does not contain the word in `find` is shown whole, so the model does not
+  spend a step asking for it again.
+
+## Setup guide
+
+* The Groq Developer plan (pay as you go) is "highly recommended" in
+  `inst/SETUP.md`, with the reasons: the limits of the Free plan (8,000
+  tokens per minute and 200,000 per day for each course model) against the
+  tokens of each class day, and the limits that Groq reported for the
+  instructor's Developer account on November 23, 2026 (250,000 tokens per
+  minute, 500,000 requests per day). The section "Free plans, limits and
+  optional credit" is now "Plans, limits and cost".
+
+## Activities
+
+* Activity 06: the schema says that `response_format` and
+  `validity_evidence` may read "not stated"; the finder is told not to ask
+  again for an address that answered with an error, and that an instrument
+  with a verbatim reliability quote belongs in the answer; the script stops
+  with one clear message when the finder reports no instrument.
+
 # researchAgentR 0.1.5 (November 23, 2026)
 
 Changes after the live run of 0.1.4 (smoke test: 82 OK, 1 FAIL, the optional

@@ -81,6 +81,9 @@ test_that("the final-answer call sends the work as a log, the schema, and no too
   expect_match(user, "called search_openalex({\"query\":\"loneliness scale\"})", fixed = TRUE)
   expect_match(user, "De Jong Gierveld scale, 6 items", fixed = TRUE)
   expect_match(user, "also where the assistant did not finish checking it", fixed = TRUE)
+  # a supported item is kept when a required field is missing (an empty answer was seen live)
+  expect_match(user, "A partial answer is worth more than an empty one", fixed = TRUE)
+  expect_match(user, "write \"not stated\" in it if it is a required text field", fixed = TRUE)
   expect_match(user, "\"instruments\"", fixed = TRUE)                     # the schema, as JSON
   expect_match(user, "\"required\":[\"name\"]", fixed = TRUE)
   # the reply is read with .text_as_tool_call() and checked by call_tool(), as in the loop
@@ -131,4 +134,15 @@ test_that("the final-answer call is tried when steps, tokens or tool errors stop
   expect_equal(tried(budget(max_tool_errors = 0, final_call = TRUE)), c(stop = "max_tool_errors", final_call = "TRUE"))
   expect_equal(tried(budget(max_tool_errors = 0)), c(stop = "max_tool_errors", final_call = "FALSE"))   # only when asked for
   expect_equal(tried(budget(max_cost = 0, final_call = TRUE)), c(stop = "max_cost", final_call = "FALSE"))   # no money left: no call
+})
+
+test_that("temperature is left out for OpenAI's reasoning models only", {
+  f <- researchAgentR:::.fixed_sampling
+  expect_true(f(parse_model("openai:gpt-6-luna")))        # in the registry, reasoning
+  expect_true(f(parse_model("openai:gpt-6.2-sol")))       # also in the registry
+  expect_true(f(parse_model("openai:gpt-7-not-listed")))
+  expect_false(f(parse_model("openai:gpt-4.1")))
+  expect_false(f(parse_model("groq:openai/gpt-oss-20b"))) # the same family served by another provider
+  old <- options(researchAgentR.send_temperature = TRUE); on.exit(options(old))
+  expect_false(f(parse_model("openai:gpt-6-luna")))
 })

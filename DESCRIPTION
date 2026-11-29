@@ -1,6 +1,6 @@
 Package: researchAgentR
 Title: LLM Agents for Research, Built from First Principles in R
-Version: 0.1.5
+Version: 0.1.7
 Authors@R:
     person("Hudson", "Golino", , "hfg9s@virginia.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-1601-1447"))
@@ -21,7 +21,7 @@ Description: Build, trace, evaluate and optimize large language model agents
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.1
+RoxygenNote: 7.3.3
 LazyData: true
 Depends:
     R (>= 4.1.0)

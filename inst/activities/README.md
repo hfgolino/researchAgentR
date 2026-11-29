@@ -57,6 +57,7 @@ Rules:
 | 07_Design_Advisor_and_Funding_Scout.R | Day 2 | run_r_code, tool_run_r, search_nih_projects, tool_nih_reporter, search_nsf_awards, tool_nsf_awards, search_grants_gov, grants_gov_opportunity, tool_grants_gov |
 | 08_Multi_Agent_Manuscript_Review.R | Day 2 | as_tool, team, fan_out, sub_episodes, critique_loop, checkpoint, checkpoint_log, compare_single_vs_team, route, review_checks, review_manuscript, review_report, default_style_rules |
 | 08b_MCP_Clients.R | Day 2 | mcp_connect, mcp_list_tools, mcp_call, mcp_as_tools, mcp_close, mcp_stdio, remote_mcp_tool |
+| 08c_Swarm_Work_Assignments.R | Day 2 | chat with output_schema. Compare coverage and duplicate checks from three local reviewers. |
 | 09_Evaluation_Harness.R | Day 3 | run_eval, grader_judge, calibrate_judge, eval_summary, pass_at_k, pass_hat_k, paired_bootstrap, task_compare, contamination_check, plot_frontier |
 | 10_Make_Every_Token_Count.R | Day 3 | cascade, baselines, cost_ledger, plot_frontier, keep, use_cache, model_registry |
 | 11_Small_Models_and_Ask_My_Library.R | Day 3 | run_eval, eval_summary, task_compare (small open-weight model + harness), read_documents, chunk_documents, embed_texts, ingest_library, vector_store, store_add, store_search, store_save, store_load, retrieve_tool, notes_write, notes_read, cosine_similarity |

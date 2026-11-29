@@ -82,7 +82,14 @@
   if (length(system)) body$instructions <- paste(system, collapse = "\n\n")
   if (m$provider == "openai") body$store <- FALSE
   if (!is.null(effort)) body$reasoning <- list(effort = effort)
-  if (!is.null(temperature)) body$temperature <- temperature
+  notes <- character(0)
+  if (!is.null(temperature)) {
+    # OpenAI's reasoning models answer HTTP 400 "Unsupported parameter:
+    # 'temperature'" (seen live on gpt-6-luna and gpt-6.2-sol, November 28, 2026).
+    if (.fixed_sampling(m)) {
+      notes <- "temperature not sent: OpenAI's reasoning models reject it."
+    } else body$temperature <- temperature
+  }
   if (length(tools)) {
     t <- .split_tools(tools)
     body$tools <- c(
@@ -127,8 +134,18 @@
                    reasoning = u$output_tokens_details$reasoning_tokens %||% 0),
     latency = r$latency, stop_reason = r$body$status %||% "",
     cached = r$cached, headers = r$headers, executed_tools = executed,
-    notes = character(0)
+    notes = notes
   )
+}
+
+# TRUE for OpenAI models that take no sampling settings: the reasoning models
+# in the registry, and unlisted models of the same families (gpt-5 and later,
+# o-series). `options(researchAgentR.send_temperature = TRUE)` sends it anyway.
+.fixed_sampling <- function(m) {
+  if (!identical(m$provider, "openai") || isTRUE(.opt("send_temperature", FALSE))) return(FALSE)
+  info <- tryCatch(.model_info(m), error = function(e) NULL)
+  if (!is.null(info) && !is.null(info$reasoning) && !is.na(info$reasoning)) return(isTRUE(info$reasoning))
+  grepl("^(gpt-[5-9]|o[0-9])", m$model)
 }
 
 .to_responses_items <- function(x, m) {

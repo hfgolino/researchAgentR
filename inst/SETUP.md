@@ -4,9 +4,11 @@ Updated November 23, 2026 · Hudson Golino, University of Virginia
 
 Complete the five steps below before the first session on December 2, 2026. They take about one hour, and everything that is required is free.
 
+> **Highly recommended: the Groq Developer plan (pay as you go).** Groq's Free plan allows 8,000 tokens per minute and 200,000 tokens per day for each course model, and every class day needs more than that: on the Free plan an agent takes one or two steps per minute, and the daily limit is likely to be reached before a session ends. The Developer plan allows 250,000 tokens per minute (the instructor's account, November 23, 2026), with no fee and no credit to buy in advance: Groq bills after use, and one complete pass through all 20 activities cost US$0.24 in the instructor's test. Step 3 shows how to switch, and "Plans, limits and cost" gives the numbers.
+
 ## What you need
 
-Seven items are required and all of them are free. Two more are recommended. Python is not needed.
+Seven items are required and all of them are free. One more is highly recommended (the Groq Developer plan) and one is recommended. Python is not needed.
 
 | Item | Needed? | Cost | Time |
 | --- | --- | --- | --- |
@@ -17,7 +19,7 @@ Seven items are required and all of them are free. Two more are recommended. Pyt
 | OpenAlex API key (literature search) | Required | Free | 3 minutes |
 | Tavily API key (web search) | Required | Free, no credit card | 3 minutes |
 | Your e-mail address, saved next to the keys | Required | Free | 1 minute |
-| Groq Developer plan (pay as you go) | Recommended | Under US$1 for the whole course in the instructor's test | 5 minutes |
+| Groq Developer plan (pay as you go) | Highly recommended | No fee; pay for use, under US$1 for the whole course in the instructor's test | 5 minutes |
 | Ollama with one small embedding model (274 MB) | Recommended | Free | 10 minutes |
 | OpenAI and Anthropic keys, other keys | Optional | Prepaid credit; US$5 is far more than the optional steps use | 10 minutes each |
 
@@ -88,7 +90,7 @@ Three free keys are required: Groq, OpenAlex and Tavily. An API key is a passwor
 
 | Service | Used for | Sign up | Free allowance |
 | --- | --- | --- | --- |
-| Groq | The language models of every activity (`openai/gpt-oss-120b` and `openai/gpt-oss-20b`) | [console.groq.com](https://console.groq.com/) | Free plan with limits per minute and per day (see "Free plans, limits and optional credit") |
+| Groq | The language models of every activity (`openai/gpt-oss-120b` and `openai/gpt-oss-20b`) | [console.groq.com](https://console.groq.com/) | Free plan with low limits per minute and per day; the Developer plan is highly recommended (see "Plans, limits and cost") |
 | OpenAlex | Searching the scholarly literature (Days 1, 2 and 3) | [openalex.org/signup](https://openalex.org/signup) | US$1 of requests per day, which is 1,000 searches; lookups by DOI are free |
 | Tavily | Web search for agents (Days 2 and 3) | [app.tavily.com](https://app.tavily.com/) | 1,000 credits per month, no credit card; one search costs 1 credit |
 
@@ -97,6 +99,7 @@ Three free keys are required: Groq, OpenAlex and Tavily. An API key is a passwor
 1. Go to [console.groq.com](https://console.groq.com/) and create an account.
 2. Open [console.groq.com/keys](https://console.groq.com/keys) and click **Create API Key**. Give it a name, for example `agents-course`.
 3. Copy the key. It starts with `gsk_`.
+4. **Highly recommended:** switch the account to the Developer plan (pay as you go). Open **Settings**, **Billing** ([console.groq.com/settings/billing](https://console.groq.com/settings/billing)), add a payment method, and set a spending limit, for example US$5. There is no charge for the upgrade. The reasons and the expected cost (under US$1) are in "Plans, limits and cost".
 
 **OpenAlex**
 
@@ -179,36 +182,38 @@ Three rows with a title and a web address mean that the Tavily key works.
 
 **Run the setup activity** (recommended, about 30 minutes): open `activities/00_Setup_researchAgentR.R` in RStudio and run it line by line with Ctrl+Enter (Cmd+Return on macOS). It repeats the checks above and explains how models are named, where prices come from, and how results are saved and replayed. Lines for services you did not sign up for print "No key found for ...": that is expected.
 
-## Free plans, limits and optional credit
+## Plans, limits and cost
 
-Nothing has to be bought. The one upgrade worth making is Groq's pay-as-you-go plan: one complete pass through all 20 activities cost US$0.24 at list prices in the instructor's test of November 22, 2026.
+Nothing has to be bought to take part, but one upgrade is highly recommended: Groq's Developer plan (pay as you go). The rate limits of Groq's Free plan are lower than what a class day uses, and on the Developer plan one complete pass through all 20 activities cost US$0.24 at list prices in the instructor's test of November 22, 2026.
 
 **What the Groq Free plan allows**
 
 Groq's documentation lists the same limits for both course models: 30 requests per minute, 1,000 requests per day, 8,000 tokens per minute and 200,000 tokens per day. Your own limits are shown at [console.groq.com/settings/limits](https://console.groq.com/settings/limits).
 
-An agent sends its whole conversation again at every step, so one step often uses 3,000 to 7,000 tokens. When the limit per minute is reached, the course package waits and tries again by itself: a run that takes seconds on the paid plan can take several minutes on the Free plan. The table shows the tokens of one pass in the instructor's test.
+An agent sends its whole conversation again at every step, so one step often uses 3,000 to 7,000 tokens: with 8,000 tokens per minute, an agent takes one or two steps per minute. When the limit per minute is reached, the course package waits and tries again by itself, so a run that takes seconds on the Developer plan can take several minutes on the Free plan. The table shows the tokens of one pass in the instructor's test.
 
 | Part of the course | Tokens on `gpt-oss-120b` | Tokens on `gpt-oss-20b` |
-| --- | --- | --- |
+| --- | ---: | ---: |
 | Day 1 (activities 00 to 04) | 304,055 | 26,442 |
 | Day 2 (activities 05 to 08b) | 237,852 | 208,291 |
 | Day 3 (activities 09 to 11) | 99,937 | 430,503 |
 | Self-study (activities 12 to 18) | 121,939 | 266,121 |
 
-Groq does not count cached tokens toward its limits, so the real margin is somewhat larger than these numbers suggest. Even so, following a whole class day live is likely to reach the daily limit of the Free plan.
+Every class day needs more than the 200,000 tokens per day of the Free plan on at least one of the two models: Day 1 on `gpt-oss-120b`, Day 2 on both, and Day 3 on `gpt-oss-20b`, where it is more than twice the limit. Groq does not count cached tokens toward its limits, so the real margin is somewhat larger than these numbers suggest. Even so, following a whole class day live is likely to reach the daily limit of the Free plan.
 
-**Recommended: the Groq Developer plan (pay as you go)**
+**Highly recommended: the Groq Developer plan (pay as you go)**
+
+The Developer plan has much higher limits. On November 23, 2026, Groq's responses to the instructor's account on this plan reported limits of 250,000 tokens per minute and 500,000 requests per day for both course models, where the Free plan lists 8,000 and 1,000. In the instructor's test, the complete pass, about 1.7 million tokens, ran in 38 minutes: an average of about 45,000 tokens per minute.
 
 1. In the Groq console open **Settings**, **Billing** ([console.groq.com/settings/billing](https://console.groq.com/settings/billing)) and add a payment method. The upgrade takes effect at once.
 2. Set a spending limit there, for example US$5, and a usage alert.
 3. After the course you can go back to the Free plan from the same page.
 
-There is no charge for upgrading and no credit to buy in advance. Groq bills after use, and only once usage has reached at least US$0.50. List prices are US$0.15 per million input tokens and US$0.60 per million output tokens for `gpt-oss-120b`, and half of that for `gpt-oss-20b`.
+There is no charge for upgrading and no credit to buy in advance. Groq bills after use, and only once usage has reached at least US$0.50. List prices are US$0.15 per million input tokens and US$0.60 per million output tokens for `gpt-oss-120b`, and half of that for `gpt-oss-20b`. At the cost of the instructor's test, ten complete passes come to about US$2.40, so a spending limit of US$5 leaves ample room for repeating activities and for the exercises.
 
 **If you stay on the Free plan**
 
-You can still take part. Run the shorter steps yourself during the sessions, watch the longer ones on the instructor's screen, and run them after class. Every finished run is saved on your computer, so repeating a script does not use your limits twice.
+You can still take part, with waiting. Run the shorter steps yourself during the sessions, watch the longer ones on the instructor's screen, and run them after class or on the next day. Every finished run is saved on your computer, so repeating a script does not use your limits twice.
 
 **OpenAlex and Tavily**
 
@@ -264,7 +269,7 @@ Most problems are a key that R cannot see or a network that blocks a service. Fi
 | "No key found for groq. Add the line ..." | Same as above | Same as above |
 | The keys are in the file but R still does not see them (Windows) | The file was saved as `.Renviron.txt` | Open it with `usethis::edit_r_environ()` and save it from RStudio, not from Notepad |
 | `API groq` says "FAILED: HTTP 401 ... Check the API key" | The key is wrong, was revoked, or lost a character when copied | Create a new key in the Groq console and replace the line |
-| "FAILED: HTTP 429 ... Rate limit or quota reached" | A limit of the free plan was reached | Wait a minute and run it again; see "Free plans, limits and optional credit" |
+| "FAILED: HTTP 429 ... Rate limit or quota reached" | A rate limit was reached, most often on Groq's Free plan | Wait a minute and run it again. If it happens often, switch to the Groq Developer plan (see "Plans, limits and cost") |
 | OpenAlex answers with a waiting time in the first hour of use | A new free account is paced at first | Wait the time shown; this stops after the first US$1 of use |
 | "Could not reach https://api.groq.com ... a VPN, proxy or firewall can also block the address" | No internet, or a university VPN or firewall blocks the service | Disconnect the VPN, or try another network (home network, phone hotspot) |
 | `install_github()` fails with an HTTP error | GitHub cannot be reached, or the repository name was mistyped | Check the spelling `hfgolino/researchAgentR`; try again later or on another network |
@@ -282,7 +287,7 @@ Still stuck? Copy the complete output of `verify_setup(test_apis = TRUE)` and of
 - [ ] `.Renviron` holds the Groq, OpenAlex and Tavily keys and your e-mail address
 - [ ] `verify_setup(test_apis = TRUE)` shows `OK` for `API groq`, `API groq chat`, `API openalex` and `API crossref`
 - [ ] `web_search()` returned three results
-- [ ] Recommended: Groq Developer plan with a spending limit
+- [ ] Highly recommended: the Groq account is on the Developer plan, with a spending limit
 - [ ] Recommended: Ollama is running and `ollama_status()` lists `nomic-embed-text`
 
 ## Sources
@@ -297,3 +302,4 @@ Versions, limits and prices were read from the pages below on November 23, 2026.
 - Ollama: [macOS requirements](https://docs.ollama.com/macos) and the [nomic-embed-text model page](https://registry.ollama.ai/library/nomic-embed-text)
 - Anthropic: [paying for API usage](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-api-usage)
 - Token counts and costs: the instructor's complete run of all 20 activities on November 22, 2026, with `researchAgentR` 0.1.1
+- Limits of the Developer plan: the rate-limit headers of Groq's responses to the instructor's account on November 23, 2026

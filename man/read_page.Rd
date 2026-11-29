@@ -35,6 +35,15 @@ to the same site, and does not check \code{robots.txt} for you: checking the
 site's rules is the researcher's responsibility. Local and private
 addresses (for example \code{localhost}) are refused, so an agent cannot use
 the tool to reach services on your own machine.
+
+Two cases are handled for you. The address of a PubMed Central article
+(\code{pmc.ncbi.nlm.nih.gov/articles/PMC...}) is read through the full-text
+service of \href{https://europepmc.org/RestfulWebService}{Europe PMC}, because
+PubMed Central answers automated readers with a browser check (seen on
+November 23, 2026); the result then has the attribute
+\code{via = "europepmc"}, and an article without open full text there is read
+from its own address. A page that turns out to be a browser check or a
+CAPTCHA is an error, not a result.
 }
 \examples{
 \dontrun{

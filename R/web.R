@@ -445,6 +445,15 @@ html_to_text <- function(html, engine = c("auto", "xml2", "regex")) {
 #' addresses (for example `localhost`) are refused, so an agent cannot use
 #' the tool to reach services on your own machine.
 #'
+#' Two cases are handled for you. The address of a PubMed Central article
+#' (`pmc.ncbi.nlm.nih.gov/articles/PMC...`) is read through the full-text
+#' service of [Europe PMC](https://europepmc.org/RestfulWebService), because
+#' PubMed Central answers automated readers with a browser check (seen on
+#' November 23, 2026); the result then has the attribute
+#' `via = "europepmc"`, and an article without open full text there is read
+#' from its own address. A page that turns out to be a browser check or a
+#' CAPTCHA is an error, not a result.
+#'
 #' @param url The page address (http or https).
 #' @param max_chars Maximum number of characters of text to keep. Longer text
 #'   is cut, and the cut is marked in the text.
@@ -465,7 +474,12 @@ read_page <- function(url, max_chars = 20000, via = c("direct", "jina")) {
   if (!is.character(url) || length(url) != 1) .stop("`url` must be one string.")
   url <- trimws(url)
   .check_public_url(url)
-  if (via == "direct") {
+  pmc <- if (via == "direct") .read_pmc(url)       # NULL unless it is a PubMed Central article
+  if (!is.null(pmc)) {
+    text <- pmc$text
+    title <- pmc$title
+    via <- "europepmc"
+  } else if (via == "direct") {
     req <- .request(url, auth = "none", realm = paste0("read_page:", .domain_of(url)), rpm = 30,
                     headers = list(Accept = "text/html,application/xhtml+xml,text/plain;q=0.9"),
                     timeout = 30)
@@ -489,6 +503,10 @@ read_page <- function(url, max_chars = 20000, via = c("direct", "jina")) {
     } else {
       text <- html_to_text(body)
       title <- attr(text, "title")
+    }
+    if (.browser_check(title, text)) {
+      .stop("The site answered with a browser check instead of the page: it blocks automated ",
+            "readers. Use another source for this information.")
     }
   } else {
     key <- .get_key("jina")
@@ -515,6 +533,67 @@ read_page <- function(url, max_chars = 20000, via = c("direct", "jina")) {
   out
 }
 
+# A page that is a browser check ("Checking your browser", a CAPTCHA) and not
+# the content: it is short and it says so. read_page() reports it as an
+# error, because a model that receives such a page takes it for the content.
+.browser_check <- function(title, text) {
+  nchar(text) < 2000 &&
+    grepl(paste0("checking your browser|just a moment|captcha|are you a robot|",
+                 "verify (that )?you are (a )?human|enable javascript and cookies"),
+          paste(title %|na|% "", text), ignore.case = TRUE)
+}
+
+# ---- PubMed Central ---------------------------------------------------------------
+# PubMed Central answers automated readers with a browser check (seen live on
+# November 23, 2026). The address of an article there is therefore read
+# through the full-text service of Europe PMC, a service made for programs,
+# which holds the open-access part of PubMed Central as JATS XML. .read_pmc()
+# gives NULL when the address is not a PubMed Central article or Europe PMC
+# returns no full text for it: read_page() then reads the address itself.
+# The service's address is written from its documentation as remembered;
+# tools/live_smoke.R checks it live (read_page_pmc).
+.pmcid_of <- function(url) {
+  if (!grepl("^https?://([a-z0-9-]+\\.)*(ncbi\\.nlm\\.nih\\.gov|europepmc\\.org)/", url,
+             ignore.case = TRUE)) return(NA_character_)
+  m <- regmatches(url, regexpr("PMC[0-9]+", url, ignore.case = TRUE))
+  if (length(m)) toupper(m) else NA_character_
+}
+
+.read_pmc <- function(url) {
+  id <- .pmcid_of(url)
+  if (is.na(id)) return(NULL)
+  req <- .request(paste0("https://www.ebi.ac.uk/europepmc/webservices/rest/", id, "/fullTextXML"),
+                  auth = "none", realm = "europepmc", rpm = 120, timeout = 30)
+  xml <- tryCatch(.perform(req)$body, error = function(e) NULL)
+  if (!is.character(xml) || length(xml) != 1 || is.na(xml)) return(NULL)
+  .jats_to_text(xml)
+}
+
+# JATS XML (the format of PubMed Central full texts) as plain text: the
+# abstract and the body, with section titles as headings. NULL without either.
+.jats_to_text <- function(xml) {
+  # from the first <tag ...> to its closing tag (the last one for the body,
+  # which can hold other elements with a body of their own)
+  between <- function(tag, last = FALSE) {
+    from <- regexpr(paste0("<", tag, "[ >]"), xml)
+    to <- gregexpr(paste0("</", tag, ">"), xml, fixed = TRUE)[[1]]
+    to <- to[to > from]
+    if (from < 0 || !length(to)) return("")
+    substr(xml, from, (if (last) max(to) else to[1]) + nchar(tag) + 2)
+  }
+  title <- .squish(gsub("<[^>]+>", " ", between("article-title")))
+  main <- paste0(between("abstract"), gsub("</?body[^>]*>", "", between("body", last = TRUE)))
+  if (!nzchar(main)) return(NULL)
+  # Section titles become headings and list items become HTML list items;
+  # paragraphs and table cells have the same names in JATS and in HTML.
+  main <- gsub("<title>", "<h2>", main, fixed = TRUE)
+  main <- gsub("</title>", "</h2>", main, fixed = TRUE)
+  main <- gsub("<(/?)list-item>", "<\\1li>", main)
+  text <- as.character(html_to_text(paste0("<html><body>", main, "</body></html>")))
+  if (!nzchar(text)) return(NULL)
+  list(text = text, title = if (nzchar(title)) title else NA_character_)
+}
+
 # ---- Tools ---------------------------------------------------------------------
 
 #' Web tools for agents
@@ -528,6 +607,12 @@ read_page <- function(url, max_chars = 20000, via = c("direct", "jina")) {
 #'
 #' The researcher's domain lists are always enforced. The model may narrow
 #' a search further with its own `domains` argument, but cannot widen it.
+#'
+#' When a publisher refuses the page behind a DOI link (`https://doi.org/...`,
+#' HTTP 401 or 403, or a browser check), the page-reading tool returns the
+#' abstract that OpenAlex has for that DOI, with a first line that says it is
+#' the abstract and not the full text. Without an abstract the model gets the
+#' error.
 #'
 #' The page-reading tool has two arguments for the model: `url`, and `find`,
 #' a word or phrase to look for. A long page is cut at `max_chars`, and the
@@ -604,12 +689,18 @@ tool_web_search <- function(engine = c("tavily", "searxng", "brave"), n = 5,
 tool_read_page <- function(max_chars = 8000, via = c("direct", "jina")) {
   via <- match.arg(via)
   fn <- function(url, find = "") {
-    p <- read_page(url, max_chars = Inf, via = via)      # the whole page; cut below
+    # the whole page (cut below); for a DOI link that the publisher refuses, the abstract
+    p <- tryCatch(read_page(url, max_chars = Inf, via = via),
+                  error = function(e) .abstract_instead(url, e))
     find <- trimws(find %||% "")
     head <- paste0("Title: ", p$title %|na|% "(none)", "\nURL: ", p$url)
     if (nzchar(find)) {
       hits <- .find_passages(p$text, find, budget = max_chars)
-      body <- if (hits$n == 0) {
+      body <- if (hits$n == 0 && p$chars <= max_chars) {
+        # A short page is shown whole: asking for it again would cost a step.
+        paste0("\"", find, "\" does not occur on this page. The whole page (", p$chars,
+               " characters):\n\n", p$text)
+      } else if (hits$n == 0) {
         paste0("\"", find, "\" does not occur on this page (", p$chars, " characters). Try ",
                "another word, or call read_page with find = \"\" to read from the top.")
       } else {
@@ -641,6 +732,28 @@ tool_read_page <- function(max_chars = 8000, via = c("direct", "jina")) {
                               "only the passages around it are returned. Use an empty string",
                               "\"\" to read the page from the top."))),
     max_output_tokens = ceiling(max_chars / 4) + 300, untrusted = TRUE)
+}
+
+# A publisher that refuses automated readers (HTTP 401 or 403, or a browser
+# check) is not the end for a DOI link: OpenAlex usually has the abstract of
+# the article. The model then receives that abstract, labelled as an abstract,
+# where it would have received an error. For any other error, any other
+# address, or an article without an abstract, the error stands.
+.abstract_instead <- function(url, e) {
+  refused <- grepl("HTTP 40[13]|browser check", conditionMessage(e))
+  doi <- if (grepl("^https?://(dx\\.)?doi\\.org/", url, ignore.case = TRUE)) normalize_doi(url) else NA_character_
+  if (!refused || is.na(doi)) stop(e)
+  w <- tryCatch(get_work(doi), error = function(e2) NULL)
+  abstract <- if (is.null(w)) NA_character_ else w$abstract[1]
+  if (is.na(abstract) || !nzchar(abstract)) stop(e)
+  text <- paste0("[The publisher refused automated readers, so this is NOT the full text of the ",
+                 "article. It is the abstract that OpenAlex has for this DOI: a quote from it is ",
+                 "a quote from the abstract.]\n\n", abstract)
+  out <- data.frame(title = w$title[1], url = url, text = text, chars = nchar(text),
+                    truncated = FALSE, stringsAsFactors = FALSE)
+  attr(out, "via") <- "openalex_abstract"
+  attr(out, "retrieved_at") <- .now()
+  out
 }
 
 # The passages of `text` around each place where `find` occurs (literal, not

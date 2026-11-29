@@ -80,7 +80,10 @@ usethis::edit_r_environ()
 #
 # FREE keys used in class:
 #   GROQ_API_KEY=gsk_...              https://console.groq.com/keys
-#                                     (free tier; the course's default models)
+#                                     (the course's default models. The key is
+#                                     free; the Developer plan, pay as you go, is
+#                                     highly recommended for its rate limits:
+#                                     see setup_guide(), "Plans, limits and cost")
 #   OPENALEX_API_KEY=...              https://openalex.org (free key; without a
 #                                     key OpenAlex allows a much smaller daily budget)
 #   TAVILY_API_KEY=tvly-...           https://app.tavily.com (free plan with
@@ -400,7 +403,8 @@ if (want_python) {
 #   copied with a missing character. Create a new key and replace the line.
 # - "FAILED: ... 429 ... Rate limit or quota reached": free tiers allow a few
 #   requests per minute and tokens per day. Wait a minute and try again, or
-#   lower the request rate: options(researchAgentR.rpm.groq = 20).
+#   lower the request rate: options(researchAgentR.rpm.groq = 20). On Groq,
+#   the Developer plan (pay as you go) has much higher limits: setup_guide().
 # - "FAILED: ... 404 ... Check the model name": the model was retired. Use
 #   list_provider_models() and choose a current model.
 # - Ollama: "Failed to connect to localhost port 11434": Ollama is

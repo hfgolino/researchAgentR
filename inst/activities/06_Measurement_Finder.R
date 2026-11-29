@@ -190,6 +190,11 @@ finder_tools <- list(
   tool_read_page(max_chars = 4000),     # about 1,000 tokens per page (free tier)
   tool_verify_citations()
 )
+# Two things the page tool does for the agent (see ?read_page, ?tool_read_page):
+# a PubMed Central article is read through Europe PMC's full-text service
+# (PubMed Central answers automated readers with a browser check), and for a
+# DOI link that a publisher refuses, the tool returns the abstract OpenAlex
+# has for that DOI, labelled as an abstract.
 finder_tools[[2]]
 cat(tool_schema(finder_tools[[2]]), "\n")
 # EXPECTED OUTPUT: the web_search tool; its description ends with "Only these
@@ -220,10 +225,10 @@ instrument_schema <- list(
     items = arg_object("One instrument.", fields = list(
       instrument          = arg_string("Name of the instrument, with its abbreviation."),
       n_items             = arg_integer("Number of items, only if a source states it.", required = FALSE),
-      response_format     = arg_string("Response scale, for example 'four-point frequency scale'."),
+      response_format     = arg_string("Response scale, for example 'four-point frequency scale', or 'not stated'."),
       reliability         = arg_string("Reliability evidence with its citation (author, year), as reported in the source."),
       reliability_quote   = arg_string("A VERBATIM sentence from the page or abstract that reports this reliability."),
-      validity_evidence   = arg_string("Validity evidence reported in the source, with its citation."),
+      validity_evidence   = arg_string("Validity evidence reported in the source, with its citation, or 'not stated'."),
       population          = arg_string("Population in which it was validated."),
       license_availability = arg_string("License and where the items can be obtained, or 'not stated'."),
       doi                 = arg_string("DOI of the validation article, in the form 10.xxxx/yyyy.", required = FALSE),
@@ -238,11 +243,14 @@ finder <- agent(
     "1. Search OpenAlex for validation studies and web_search for measurement repositories.",
     "2. Open the most promising pages with read_page. On a long page, set its find argument",
     "   to a word such as 'reliability' or 'alpha' to reach the psychometric results; do not",
-    "   request the same page twice with the same arguments. Report only what a page you read,",
+    "   request the same page twice with the same arguments, and never ask again for an",
+    "   address that answered with an error. Report only what a page you read,",
     "   or an abstract in the search results, actually says. Never fill a field from memory.",
     "3. reliability_quote must be copied word for word from the page at source_url",
     "   (or from the abstract of the article with that DOI).",
-    "4. If a source does not state a value, omit the optional field or write 'not stated'.",
+    "4. If a source does not state a value, omit the optional field, or write 'not stated'",
+    "   in a required field. An instrument with a verbatim reliability quote belongs in the",
+    "   answer even when other fields are 'not stated'.",
     "5. Call verify_citations on every DOI before the final answer and drop DOIs that are",
     "   not VERIFIED.",
     "6. License: report what the source says about permission to use the items."),
@@ -279,8 +287,9 @@ view_episode(ep_finder)
 # max_steps_final_answer when the finder used all 14 steps, or
 # max_tool_errors_final_answer after three failed tool calls in a row, and
 # handed in what it had. Then model and tool calls, billed tokens, peak
-# context and cost; the step table shows searches, page reads (publisher
-# pages often answer 403 or 404) and the verify_citations call.
+# context and cost; the step table shows searches, page reads (a refused
+# publisher page comes back as an abstract or as an error) and the
+# verify_citations call.
 
 # The structured answer as a data frame (the same helper as in Activity 03).
 answer_table <- function(items) {
@@ -292,9 +301,13 @@ answer_table <- function(items) {
   stats::setNames(as.data.frame(cols, stringsAsFactors = FALSE), fields)
 }
 
-if (is.null(ep_finder$answer)) {
-  stop("The finder stopped with '", ep_finder$stop_reason, "' and gave no final answer. ",
-       "Read the trajectory (view_episode) before raising the budget.")
+# An empty answer is a result too (the finder found nothing it could support),
+# but the rest of the script needs at least one instrument.
+if (length(ep_finder$answer$instruments) == 0) {
+  stop("The finder stopped with '", ep_finder$stop_reason, "' and reported no instrument. ",
+       "Read the trajectory (view_episode(ep_finder)) to see why, then run STEP 5 again ",
+       "with keep(\"act06_finder\", ..., refresh = TRUE). Raise the budget only if the ",
+       "trajectory shows steady progress.")
 }
 instruments <- answer_table(ep_finder$answer$instruments)
 for (f in setdiff(names(instrument_schema$instruments$items$fields), names(instruments))) {
@@ -492,9 +505,14 @@ save_table(final_table, "measurement_finder_loneliness.csv")   # opens cleanly i
 #   Read the trajectory before raising the budget: a model that repeats the
 #   same call needs a better tool or instruction, not more steps.
 # - read_page() fails: the address is a PDF ("Download it and read it with
-#   read_documents()"), the site blocks automated readers (403), or the page
-#   needs JavaScript (try via = "jina"). Publisher pages often block readers;
-#   PubMed and PMC pages usually do not.
+#   read_documents()"), the site blocks automated readers (403, or a browser
+#   check), or the page needs JavaScript (try via = "jina"). Publisher pages
+#   often block readers. For a DOI link the tool then returns the abstract;
+#   PubMed Central articles are read through Europe PMC, which has full text
+#   only for the open-access ones.
+# - The finder reports no instrument: nothing it read supported an entry
+#   (blocked pages, a model that mistyped addresses). The script stops at
+#   STEP 5 with a message; read the trajectory, then run the finder again.
 # - Prompt injection: a page tells the agent what to report (Step 2). Tool
 #   outputs are marked untrusted, but check every license and every number
 #   in code or by reading the source.

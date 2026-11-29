@@ -191,3 +191,130 @@ test_that("save_table writes a BOM and plain punctuation", {
   expect_equal(back$a, "Five-point 'never' ≥ 3 items")
   expect_equal(names(back), c("a", "n"))
 })
+
+# ---- Pages that refuse automated readers (0.1.6) ---------------------------------
+
+test_that("a browser check is recognized, an ordinary page is not", {
+  expect_true(.browser_check("Checking your browser - reCAPTCHA",
+                             "Checking your browser before accessing the site."))
+  expect_true(.browser_check(NA, "Just a moment... Enable JavaScript and cookies to continue"))
+  expect_false(.browser_check("A short page", "Three sentences about a loneliness scale."))
+  long <- paste(rep("A long article about the design of a captcha.", 100), collapse = " ")
+  expect_false(.browser_check("An article", long))
+})
+
+test_that("PubMed Central addresses give their PMCID, other addresses do not", {
+  expect_equal(.pmcid_of("https://pmc.ncbi.nlm.nih.gov/articles/PMC3979439"), "PMC3979439")
+  expect_equal(.pmcid_of("https://www.ncbi.nlm.nih.gov/pmc/articles/pmc3979439/"), "PMC3979439")
+  expect_equal(.pmcid_of("https://europepmc.org/article/PMC/PMC3979439"), "PMC3979439")
+  expect_true(is.na(.pmcid_of("https://pmc.ncbi.nlm.nih.gov/articles/PMC")))      # no number
+  expect_true(is.na(.pmcid_of("https://example.org/articles/PMC3979439")))        # another site
+  expect_true(is.na(.pmcid_of("https://pubmed.ncbi.nlm.nih.gov/31999891")))       # PubMed, not PMC
+})
+
+# A hand-written miniature of the JATS format (not a recorded response).
+jats_mini <- paste0(
+  "<?xml version=\"1.0\"?><article><front><article-meta><title-group>",
+  "<article-title>A loneliness scale for <italic>older</italic> adults</article-title>",
+  "</title-group><abstract><title>Abstract</title><p>The scale was studied in 1,200 adults.</p>",
+  "</abstract></article-meta></front>",
+  "<body><sec><title>Methods</title><p>Respondents rated 11 statements; sample Cronbach ",
+  "&#x003b1; = 0.81.</p><list><list-item><p>Emotional loneliness</p></list-item></list></sec>",
+  "<sec><title>Results</title><p>Scores were higher after age 80.</p></sec></body>",
+  "<back><ref-list><ref><mixed-citation>Smith J. <article-title>Another paper</article-title>",
+  "</mixed-citation></ref></ref-list></back></article>")
+
+test_that("JATS XML becomes text: title, abstract and body, without the reference list", {
+  out <- .jats_to_text(jats_mini)
+  expect_equal(out$title, "A loneliness scale for older adults")
+  expect_match(out$text, "studied in 1,200 adults", fixed = TRUE)
+  expect_match(out$text, "Cronbach \u03b1 = 0.81", fixed = TRUE)
+  expect_match(out$text, "Methods", fixed = TRUE)
+  expect_match(out$text, "Emotional loneliness", fixed = TRUE)
+  expect_match(out$text, "higher after age 80", fixed = TRUE)
+  expect_false(grepl("Smith|Another paper", out$text))
+  # no abstract and no body: nothing to read
+  expect_null(.jats_to_text("<article><front><article-title>T</article-title></front></article>"))
+})
+
+test_that("read_page reads a PubMed Central article through Europe PMC, or the page itself", {
+  pmc <- "https://pmc.ncbi.nlm.nih.gov/articles/PMC3979439"
+  asked <- character(0)
+  testthat::local_mocked_bindings(.perform = function(req, ...) {
+    asked <<- c(asked, req$url)
+    list(body = jats_mini)
+  })
+  p <- read_page(pmc)
+  expect_equal(attr(p, "via"), "europepmc")
+  expect_equal(p$url, pmc)
+  expect_match(p$text, "Cronbach")
+  expect_equal(asked, "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3979439/fullTextXML")
+
+  # Europe PMC has no full text for the article: the page itself is read
+  page <- "<html><head><title>An article - PMC</title></head><body><p>The full text.</p></body></html>"
+  testthat::local_mocked_bindings(.perform = function(req, ...) {
+    if (grepl("europepmc", req$url)) stop("HTTP 404 Not Found.")
+    list(body = page)
+  })
+  p <- read_page(pmc)
+  expect_equal(attr(p, "via"), "direct")
+  expect_match(p$text, "The full text.")
+
+  # ... and a browser check in its place is an error, not a page
+  check <- paste0("<html><head><title>Checking your browser - reCAPTCHA</title></head><body>",
+                  "<p>Checking your browser before accessing pmc.ncbi.nlm.nih.gov.</p></body></html>")
+  testthat::local_mocked_bindings(.perform = function(req, ...) {
+    if (grepl("europepmc", req$url)) stop("HTTP 404 Not Found.")
+    list(body = check)
+  })
+  expect_error(read_page(pmc), "browser check")
+})
+
+test_that("the page tool gives the abstract when a publisher refuses a DOI link", {
+  testthat::local_mocked_bindings(
+    read_page = function(url, ...) stop("HTTP 403 Forbidden. The server refused the request."),
+    get_work = function(doi_or_id) {
+      data.frame(title = "Validation of a loneliness scale", doi = doi_or_id,
+                 abstract = "Cronbach's alpha was 0.85 among adults aged 65 and older.",
+                 stringsAsFactors = FALSE)
+    })
+  tools <- list(tool_read_page(max_chars = 4000))
+  res <- call_tool("read_page", tools,
+                   arguments = list(url = "https://doi.org/10.1111/ajag.12893", find = "Cronbach"))
+  expect_false(res$is_error)
+  expect_match(res$output, "NOT the full text")
+  expect_match(res$output, "alpha was 0.85")
+  expect_equal(attr(attr(res$value, "data"), "via"), "openalex_abstract")
+  # an address that is not a DOI link: the error stands
+  res <- call_tool("read_page", tools, arguments = list(url = "https://example.org/page", find = ""))
+  expect_true(res$is_error)
+  expect_match(res$output, "403")
+})
+
+test_that("the page tool keeps the error when it is not a refusal or there is no abstract", {
+  tools <- list(tool_read_page(max_chars = 4000))
+  doi_link <- list(url = "https://doi.org/10.1111/ajag.12893", find = "")
+  testthat::local_mocked_bindings(
+    read_page = function(url, ...) stop("HTTP 404 Not Found."),
+    get_work = function(doi_or_id) stop("get_work() must not be asked after a 404"))
+  res <- call_tool("read_page", tools, arguments = doi_link)
+  expect_true(res$is_error)
+  expect_match(res$output, "404")
+  testthat::local_mocked_bindings(
+    read_page = function(url, ...) stop("HTTP 403 Forbidden."),
+    get_work = function(doi_or_id) data.frame(title = "T", abstract = NA_character_))
+  res <- call_tool("read_page", tools, arguments = doi_link)
+  expect_true(res$is_error)
+  expect_match(res$output, "403")
+})
+
+test_that("a short page without the word is shown whole", {
+  testthat::local_mocked_bindings(read_page = function(url, ...) {
+    data.frame(title = "Measure Library", url = url, text = "A list of measures.", chars = 19L,
+               truncated = FALSE, stringsAsFactors = FALSE)
+  })
+  res <- call_tool("read_page", list(tool_read_page(max_chars = 4000)),
+                   arguments = list(url = "https://example.org/x", find = "Cronbach"))
+  expect_match(res$output, "does not occur on this page. The whole page", fixed = TRUE)
+  expect_match(res$output, "A list of measures.", fixed = TRUE)
+})

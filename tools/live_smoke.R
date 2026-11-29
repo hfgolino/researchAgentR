@@ -229,6 +229,32 @@ check("read_page_direct", read_page("https://cran.r-project.org/web/packages/EGA
       summary = function(d) substr(paste(d$title, d$chars, substr(d$text, 1, 200)), 1, 400))
 check("read_page_jina", read_page("https://cran.r-project.org/web/packages/EGAnet/index.html", max_chars = 2000, via = "jina"),
       summary = function(d) substr(paste(d$title, d$chars, substr(d$text, 1, 200)), 1, 400))
+
+# PubMed Central through Europe PMC's full-text service (new in 0.1.6; the
+# service's address had not been tried live when this was written). The check
+# fails when the text comes from the page itself (attribute via = "direct")
+# or does not hold the Cronbach values of the article's methods section.
+check("read_page_pmc", {
+  p <- read_page("https://pmc.ncbi.nlm.nih.gov/articles/PMC3979439", max_chars = 200000)
+  stopifnot(identical(attr(p, "via"), "europepmc"), grepl("Cronbach", p$text), p$chars > 20000)
+  p
+}, summary = function(p) paste0("via ", attr(p, "via"), "; ", p$chars, " characters; title: ", substr(p$title, 1, 60)))
+# What PubMed Central itself answers to this reader today (information only:
+# a browser check is reported as an error, which is the intended behaviour).
+check("pmc_page_itself", {
+  req <- researchAgentR:::.request("https://pmc.ncbi.nlm.nih.gov/articles/PMC7925782", auth = "none", timeout = 30)
+  r <- researchAgentR:::.perform(req, cache = FALSE)
+  t <- html_to_text(r$body)
+  list(title = attr(t, "title"), chars = nchar(t), check = researchAgentR:::.browser_check(attr(t, "title"), t))
+}, summary = function(x) paste0("title: ", x$title, "; ", x$chars, " characters; browser check: ", x$check))
+# A DOI link to a publisher that refused this reader on November 23, 2026
+# (HTTP 403): the tool returns the page, or the abstract labelled as such.
+check("read_page_tool_refused_doi", {
+  res <- call_tool("read_page", list(tool_read_page(max_chars = 4000)),
+                   arguments = list(url = "https://doi.org/10.1111/ajag.12893", find = "Cronbach"))
+  stopifnot(!res$is_error)
+  res
+}, summary = function(res) paste0("via ", attr(attr(res$value, "data"), "via"), "; ", substr(gsub("\\s+", " ", res$output), 1, 220)))
 check("run_r_code", run_r_code("x <- rnorm(100); round(mean(x) < 1, 2)"),
       summary = function(x) substr(paste(capture.output(str(x)), collapse = " "), 1, 300))
 check("classify_texts_jev", classify_texts(c("I love meeting new people.", "I prefer quiet evenings alone."),

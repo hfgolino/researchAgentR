@@ -34,7 +34,7 @@ Keys live only in `~/.Renviron`, one per line, and are read with
 
 | Line in `~/.Renviron` | Needed for | Cost |
 |---|---|---|
-| `GROQ_API_KEY=...` | the default models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`) | free tier |
+| `GROQ_API_KEY=...` | the default models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`) | free tier; for the course, the Developer plan (pay as you go) is highly recommended for its rate limits (see the setup guide) |
 | `OPENALEX_API_KEY=...` | literature search at a useful daily budget | free |
 | `RESEARCHAGENTR_EMAIL=you@university.edu` | polite access to Crossref and Unpaywall | free |
 | `TAVILY_API_KEY=...` | web search | free plan |

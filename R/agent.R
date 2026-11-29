@@ -405,10 +405,12 @@ print.context_strategy <- function(x, ...) {
   user <- paste0(
     "The assistant's instructions:\n<instructions>\n", agent$instructions, "\n</instructions>\n\n",
     "The log of its work:\n<log>\n", log, "\n</log>\n\n",
-    "Write the final answer now. Report what the tool results in the log support, also where the ",
-    "assistant did not finish checking it, and add nothing that is not in the log. Leave out an ",
-    "item or an optional field that the log does not support. If the log holds nothing that ",
-    "answers the task, return empty lists.\n\n",
+    "Write the final answer now. Report every item that the tool results in the log support, ",
+    "also where the assistant did not finish checking it, and add nothing that is not in the log. ",
+    "A partial answer is worth more than an empty one: when the log supports an item but not one ",
+    "of its fields, keep the item, leave the field out if it is optional, and write \"not stated\" ",
+    "in it if it is a required text field. Leave out only an item that no tool result supports. ",
+    "If the log holds nothing that answers the task, return empty lists.\n\n",
     "Reply with ONE JSON object and nothing else. It must follow this JSON Schema:\n",
     .to_json(.final_answer_tool(agent$output_schema)$schema))
   list(list(role = "system", content = system), list(role = "user", content = user))
