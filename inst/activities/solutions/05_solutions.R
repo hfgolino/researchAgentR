@@ -177,3 +177,38 @@ steps[steps$type == "tool", c("step", "name", "detail")]
 # EXPECTED OUTPUT: a load_skill step whose result (detail) starts with
 # "# Extracting reliability" (not "# Summarizing methods"); the answer then
 # has two lines, one per coefficient, each with its quoted sentence.
+
+
+# ==============================================================================
+# Exercise 6. The same title, with and without the journal and the year
+# ==============================================================================
+
+title_2 <- paste("Modeling latent topics in social media using dynamic exploratory graph analysis:",
+                 "The case of the right-wing and left-wing trolls in the 2016 US elections")
+doi_2 <- "10.1007/s11336-021-09820-y"
+has_doi <- function(hits) any(grepl(doi_2, tolower(unlist(hits)), fixed = TRUE))
+
+plain   <- search_openalex(title_2, n = 8)
+with_jy <- search_openalex(paste(title_2, "Psychometrika 2022"), n = 8)
+c(title_only = has_doi(plain), title_journal_year = has_doi(with_jy))
+# EXPECTED OUTPUT: in the 30 live runs of November 29, 2026 the DOI came back
+# in 14 of 14 searches with the title (or its main words) and in 0 of 16
+# searches with "Psychometrika 2022" added. A search index changes over time,
+# so check what you get today.
+
+# A description that tells the model what to type. The tool is unchanged.
+search_tool_2 <- define_tool(
+  function(query) {
+    hits <- search_openalex(query, n = 8)
+    filter_output(hits, fields = c("title", "year", "source", "doi", "abstract"),
+                  max_items = 8, max_chars_per_field = 400, as_text = TRUE)
+  },
+  paste("Search OpenAlex for scholarly works. Returns title, year, source, DOI and the start",
+        "of the abstract of 8 works. Type words from the TITLE only. Do not add the journal,",
+        "the year or quotation marks: they are matched as text and can hide the work."),
+  args = list(query = arg_string("Words from the title, and nothing else")),
+  name = "search_openalex", untrusted = TRUE)
+# The instructions could also allow a second search with fewer words when the
+# first returns no matching title ("Search once" forbids it). Neither change
+# has been measured yet: run the scout 10 times with each before you trust it.
+

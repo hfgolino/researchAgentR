@@ -329,8 +329,22 @@ check_network(episodes)
 # cost, OpenAlex calls). On the free tier, the "full" run may pause on a 429
 # (rate limit) and retry automatically. Later runs load from keep().
 # A scout that needs 3 searches finishes in about 4 model calls (7 with
-# notes). The window scout often searches again for what it has forgotten
-# and stops with max_steps: more tokens, no answer.
+# notes). The window scout searches again for what it has forgotten and
+# stops with max_steps: more tokens, no answer.
+#
+# MEASURED (10 live runs per scout, November 27, 2026; slides, Experiment 2):
+#   strategy   found all three (gpt-oss-20b, gpt-oss-120b)   tokens per run
+#   full       10 of 10, 10 of 10                             17,787 and  8,457
+#   compact    10 of 10, 10 of 10                             19,006 and 10,262
+#   notes       4 of 10,  6 of 10                             20,253 and 16,154
+#   window      0 of 10,  0 of 10                             23,349 and 23,485
+# Your single run can differ from any row: 10 of 10 still allows a true
+# success rate of 69% (exact 95% interval).
+# On five other models (November 28: gpt-6-luna, gpt-6.2-sol, claude-haiku-5-5,
+# claude-sonnet-5-5 and qwen3.8-27b on Groq) every scout sent the three
+# searches in ONE step and answered in the next (2 model calls), so the
+# two-turn window had nothing to drop and did no harm. Whether a window
+# hurts depends on how the model works, so measure it on the model you use.
 # One run per strategy is an anecdote, and a small model varies from run to
 # run. Each of these happened in live runs of this step (November 2026): a
 # scout wrote "not found" for an article that another scout found (its search
@@ -699,6 +713,16 @@ ep_skill$answer
 #   with a SKILL.md that says how to report reliability coefficients), check it
 #   with list_skills(), give the agent both skills, and confirm with
 #   episode_steps() that it loads the right one for a reliability question.
+#
+# Exercise 6. No model. In 30 live runs (November 29, 2026) a scout wrote
+#   "not found" for the second article 16 times, and every one of those 16
+#   had typed the title followed by "Psychometrika 2022" into the search. The
+#   14 runs that typed the title alone all found it. Reproduce this with
+#   search_openalex(): search for the second title alone, then with
+#   " Psychometrika 2022" added, and check whether its DOI
+#   (10.1007/s11336-021-09820-y) is among the results. Then rewrite the
+#   description of search_tool so that a model is less likely to add the
+#   journal and the year. What else could the instructions allow?
 
 
 # ==============================================================================
@@ -711,6 +735,10 @@ ep_skill$answer
 # - "max_tokens" as stop_reason: the budget stopped the episode before an
 #   answer. Report it as a failure; do not raise the budget only for the
 #   strategy you like.
+# - A scout ends normally and writes "not found" for an article that exists:
+#   it followed the instructions (never guess, search once). Read the query
+#   it typed before blaming the model. Extra words such as the journal and the
+#   year can make OpenAlex return other works (Exercise 6).
 # - The notes scout never calls note_write: ctx_notes() then behaves like a
 #   window and forgets early DOIs. Say in the instructions what to write down.
 # - Notes from an earlier run appear in a new run: the notes file persists.

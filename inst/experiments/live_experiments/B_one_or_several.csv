@@ -1,0 +1,1601 @@
+"n_cards","rep","design","stop","eligible","returned","hits","recall","precision","exact","model_calls","tokens","peak_context","cost","seconds","batches_read"
+20,1,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3520,2819,0.00085875,1.85404920578003,NA
+20,1,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4203,2953,0.0010134,4.33652806282043,NA
+20,1,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3485,2819,0.00083775,1.80060291290283,NA
+20,1,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3744,2819,0.000496575,1.37953495979309,NA
+20,2,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3502,2855,0.00083715,1.85581398010254,NA
+20,2,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4123,2915,0.0009624,3.0744960308075,NA
+20,2,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3475,2855,0.00082095,1.7176308631897,NA
+20,2,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3653,2855,0.000463875,1.23228192329407,NA
+20,3,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3436,2855,0.00079935,1.66616606712341,NA
+20,3,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,4016,2915,0.0009192,2.12484502792358,NA
+20,3,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3468,2855,0.00081855,1.82371401786804,NA
+20,3,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3502,2855,0.000419475,1.12588214874268,NA
+80,1,"One call, everything in the prompt","final_answer",28,28,28,1,1,1,1,13035,10725,0.0032355,6.67471599578857,NA
+80,1,"One agent, reads in batches","final_answer",28,21,21,0.75,1,0,4,19438,8246,0.0041703,7.95529508590698,NA
+80,1,"Parallel workers","final_answer 4",28,28,28,1,1,1,4,14180,2869,0.00345105,3.36895608901978,NA
+80,1,"Parallel workers, small model","final_answer 4",28,28,28,1,1,1,4,14253,2869,0.001757025,2.17274808883667,NA
+80,2,"One call, everything in the prompt","final_answer",24,24,24,1,1,1,1,12913,10820,0.00312375,7.08008813858032,NA
+80,2,"One agent, reads in batches","final_answer",24,24,24,1,1,1,5,30788,10978,0.0061896,11.7217109203339,NA
+80,2,"Parallel workers","final_answer 4",24,24,24,1,1,1,4,14296,2873,0.0032901,4.06473994255066,NA
+80,2,"Parallel workers, small model","final_answer 4",24,24,24,1,1,1,4,14258,2873,0.00174885,2.22986912727356,NA
+80,3,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12705,10776,0.00302265,6.45821714401245,NA
+80,3,"One agent, reads in batches","final_answer",16,16,16,1,1,1,6,43106,11038,0.0084009,22.6208519935608,NA
+80,3,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,13806,2861,0.0031734,3.4182779788971,NA
+80,3,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,14072,2861,0.0016761,2.67903709411621,NA
+240,1,"One call, everything in the prompt","final_answer",78,78,77,0.987179487179487,0.987179487179487,0,1,36751,31972,0.00629835,39.4405300617218,NA
+240,1,"One agent, reads in batches","final_answer",78,31,31,0.397435897435897,1,0,6,44311,13605,0.0085875,13.6232650279999,NA
+240,1,"Parallel workers","final_answer 12",78,78,78,1,1,1,12,42682,2882,0.01006575,9.01962685585022,NA
+240,1,"Parallel workers, small model","final_answer 12",78,79,78,1,0.987341772151899,0,12,43246,2882,0.005384475,4.21805095672607,NA
+240,2,"One call, everything in the prompt","final_answer",64,64,63,0.984375,0.984375,0,1,37677,31905,0.00912375,18.6525039672852,NA
+240,2,"One agent, reads in batches","final_answer",64,47,47,0.734375,1,0,10,118646,21611,0.0202515,27.7379879951477,NA
+240,2,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42793,2874,0.0104583,6.91862201690674,NA
+240,2,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,43538,2874,0.00546225,4.45837616920471,NA
+240,3,"One call, everything in the prompt","final_answer",58,58,58,1,1,1,1,38070,31961,0.0093483,19.0831198692322,NA
+240,3,"One agent, reads in batches","final_answer",58,40,40,0.689655172413793,1,0,10,123954,24351,0.01772565,22.7404968738556,NA
+240,3,"Parallel workers","final_answer 12",58,58,58,1,1,1,12,42645,2872,0.01033905,5.74306416511536,NA
+240,3,"Parallel workers, small model","final_answer 12",58,58,58,1,1,1,12,43547,2872,0.005430525,4.90640687942505,NA
+480,1,"One call, everything in the prompt","final_answer",130,131,128,0.984615384615385,0.977099236641221,0,1,75122,63620,0.01823175,101.971740007401,NA
+480,1,"One agent, reads in batches","final_answer",130,45,45,0.346153846153846,1,0,8,80164,18894,0.0147147,20.937695980072,NA
+480,1,"Parallel workers","final_answer 24",130,130,130,1,1,1,24,85434,2880,0.0206346,12.3205230236053,NA
+480,1,"Parallel workers, small model","final_answer 24",130,130,130,1,1,1,24,84392,2880,0.0100719,6.67634916305542,NA
+480,2,"One call, everything in the prompt","final_answer",116,104,101,0.870689655172414,0.971153846153846,0,1,71673,63494,0.01622475,28.7142329216003,NA
+480,2,"One agent, reads in batches","final_answer",116,22,22,0.189655172413793,1,0,6,43668,13665,0.00676485,18.1500751972198,NA
+480,2,"Parallel workers","final_answer 24",116,116,116,1,1,1,24,84807,2877,0.0200427,11.9895219802856,NA
+480,2,"Parallel workers, small model","final_answer 24",116,116,116,1,1,1,24,85248,2877,0.01039365,6.54052996635437,NA
+480,3,"One call, everything in the prompt","final_answer",124,120,120,0.967741935483871,1,0,1,73714,63593,0.01739595,32.6590440273285,NA
+480,3,"One agent, reads in batches","final_answer",124,35,35,0.282258064516129,1,0,7,59868,16283,0.0095856,14.7095079421997,NA
+480,3,"Parallel workers","final_answer 24",124,124,124,1,1,1,24,85240,2880,0.0204411,12.0016059875488,NA
+480,3,"Parallel workers, small model","final_answer 24",124,124,124,1,1,1,24,85075,2880,0.01031505,6.72261381149292,NA
+20,4,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3789,2845,0.0010107,2.76057577133179,NA
+20,4,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4165,2905,0.00100815,2.23662400245667,2
+20,4,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3708,2845,0.0009621,2.22917294502258,NA
+20,4,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3669,2845,0.00046935,1.22788500785828,NA
+80,4,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12531,10811,0.0028968,6.03379511833191,NA
+80,4,"One agent, reads in batches","final_answer",16,16,16,1,1,1,5,30413,10969,0.0060213,8.66449689865112,5
+80,4,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,14083,2874,0.00337575,3.55299091339111,NA
+80,4,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,14122,2874,0.001709175,2.3305299282074,NA
+240,4,"One call, everything in the prompt","final_answer",65,64,64,0.984615384615385,1,0,1,35964,31900,0.00808665,16.5478940010071,NA
+240,4,"One agent, reads in batches","final_answer",65,57,57,0.876923076923077,1,0,13,210539,29816,0.03338055,78.8327770233154,13
+240,4,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42542,2870,0.01026,6.14834308624268,NA
+240,4,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,43219,2870,0.0053811,3.96672296524048,NA
+480,4,"One call, everything in the prompt","final_answer",138,137,136,0.985507246376812,0.992700729927007,0,2,146792,63672,0.0299286,100.675795078278,NA
+480,4,"One agent, reads in batches","final_answer",138,37,37,0.268115942028986,1,0,7,60867,16264,0.0115263,16.3224070072174,7
+480,4,"Parallel workers","final_answer 24",138,138,138,1,1,1,24,85080,2903,0.0204354,11.8032429218292,NA
+480,4,"Parallel workers, small model","final_answer 24",138,138,138,1,1,1,24,85692,2879,0.010510125,6.38859105110168,NA
+20,5,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3494,2832,0.00082215,2.10112595558167,NA
+20,5,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4055,2892,0.0009498,2.57805609703064,2
+20,5,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3581,2832,0.00087435,2.65729093551636,NA
+20,5,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3529,2832,0.000431175,1.02018308639526,NA
+80,5,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,13415,10848,0.00342495,7.57267999649048,NA
+80,5,"One agent, reads in batches","final_answer",22,22,22,1,1,1,5,30704,11005,0.00620145,10.6753759384155,5
+80,5,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,14171,2876,0.0033879,4.370365858078,NA
+80,5,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14416,2876,0.00177705,2.70671701431274,NA
+240,5,"One call, everything in the prompt","final_answer",60,60,60,1,1,1,1,38344,31956,0.0094584,19.5951762199402,NA
+240,5,"One agent, reads in batches","final_answer",60,37,37,0.616666666666667,1,0,8,80273,19006,0.01218525,17.902734041214,8
+240,5,"Parallel workers","final_answer 12",60,60,60,1,1,1,12,42807,2886,0.01036275,5.83867907524109,NA
+240,5,"Parallel workers, small model","final_answer 12",60,60,60,1,1,1,12,42868,2886,0.005228475,4.08375811576843,NA
+480,5,"One call, everything in the prompt","final_answer",132,131,130,0.984848484848485,0.99236641221374,0,2,150712,63646,0.0367317,72.0430700778961,NA
+480,5,"One agent, reads in batches","final_answer",132,28,28,0.212121212121212,1,0,5,29668,10972,0.0048276,13.8065798282623,6
+480,5,"Parallel workers","final_answer 24",132,132,132,1,1,1,24,84375,2886,0.01993185,11.1607229709625,NA
+480,5,"Parallel workers, small model","final_answer 24",132,132,132,1,1,1,24,85271,2886,0.010330725,6.25469398498535,NA
+20,6,"One call, everything in the prompt","final_answer",8,8,8,1,1,1,1,3576,2854,0.0008619,2.74333691596985,NA
+20,6,"One agent, reads in batches","final_answer",8,8,8,1,1,1,2,4129,2988,0.00093855,5.36988019943237,3
+20,6,"Parallel workers","final_answer 1",8,8,8,1,1,1,1,3594,2854,0.0008727,2.45461702346802,NA
+20,6,"Parallel workers, small model","final_answer 1",8,8,8,1,1,1,1,3649,2854,0.00046245,1.27411508560181,NA
+80,6,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,12859,10768,0.00311205,6.60065293312073,NA
+80,6,"One agent, reads in batches","final_answer",22,22,22,1,1,1,6,42659,11030,0.007917,20.4764020442963,6
+80,6,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,13928,2878,0.003282,3.28230714797974,NA
+80,6,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,13810,2878,0.001596,2.2395749092102,NA
+240,6,"One call, everything in the prompt","final_answer",68,68,68,1,1,1,1,36596,32020,0.0084249,34.9038059711456,NA
+240,6,"One agent, reads in batches","final_answer",68,25,25,0.367647058823529,1,0,5,30701,10923,0.0061902,10.2365601062775,5
+240,6,"Parallel workers","final_answer 12",68,68,68,1,1,1,12,42240,2873,0.0100041,5.733314037323,NA
+240,6,"Parallel workers, small model","final_answer 12",68,68,68,1,1,1,12,42552,2873,0.00515325,3.93606400489807,NA
+480,6,"One call, everything in the prompt","final_answer",125,119,117,0.936,0.983193277310924,0,3,226551,63806,0.05534415,110.500885009766,NA
+480,6,"One agent, reads in batches","final_answer",125,31,31,0.248,1,0,8,78684,19047,0.0116967,15.8428010940552,8
+480,6,"Parallel workers","final_answer 24",125,125,125,1,1,1,24,84523,2893,0.0199737,10.0111329555511,NA
+480,6,"Parallel workers, small model","final_answer 24",125,125,125,1,1,1,24,84501,2893,0.01012425,6.27294397354126,NA
+20,7,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3462,2839,0.0007944,1.99193286895752,NA
+20,7,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4132,2899,0.00098745,2.16523385047913,2
+20,7,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3525,2839,0.0008322,2.21492600440979,NA
+20,7,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3542,2839,0.0004212,1.24497294425964,NA
+80,7,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12756,10817,0.00304035,6.18111395835876,NA
+80,7,"One agent, reads in batches","final_answer",16,16,16,1,1,1,6,44103,11009,0.00912945,17.2293529510498,5
+80,7,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,13851,2885,0.0031875,3.98904013633728,NA
+80,7,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,13803,2885,0.00159855,2.33176207542419,NA
+240,7,"One call, everything in the prompt","final_answer",62,59,59,0.951612903225806,1,0,1,37362,32019,0.00888495,17.6075518131256,NA
+240,7,"One agent, reads in batches","final_answer",62,62,62,1,1,1,14,243830,32549,0.0395802,66.3393080234528,14
+240,7,"Parallel workers","final_answer 12",62,62,62,1,1,1,12,42216,2881,0.0099279,5.84816098213196,NA
+240,7,"Parallel workers, small model","final_answer 12",62,62,62,1,1,1,12,42874,2881,0.00521895,4.58826899528503,NA
+480,7,"One call, everything in the prompt","final_answer",136,122,122,0.897058823529412,1,0,1,73552,63709,0.0172875,32.7432131767273,NA
+480,7,"One agent, reads in batches","final_answer",136,49,49,0.360294117647059,1,0,11,151776,24480,0.02481105,35.387533903122,10
+480,7,"Parallel workers","final_answer 24",136,136,136,1,1,1,24,85442,2889,0.02062785,11.597443819046,NA
+480,7,"Parallel workers, small model","final_answer 24",136,136,136,1,1,1,24,86378,2889,0.010604325,7.11384916305542,NA
+20,8,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3492,2868,0.0008097,2.00955510139465,NA
+20,8,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,4003,3003,0.00086115,3.89347386360168,3
+20,8,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3508,2868,0.0008193,2.27220606803894,NA
+20,8,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3553,2868,0.00042315,1.2263298034668,NA
+80,8,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12344,10800,0.00278775,5.51892495155334,NA
+80,8,"One agent, reads in batches","final_answer",16,16,16,1,1,1,5,30446,10958,0.0060135,10.7496831417084,5
+80,8,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,14170,2869,0.0033735,3.70724391937256,NA
+80,8,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,13711,2869,0.00155865,2.41071391105652,NA
+240,8,"One call, everything in the prompt","final_answer",67,67,66,0.985074626865672,0.985074626865672,0,1,39399,31886,0.01015845,21.6072030067444,NA
+240,8,"One agent, reads in batches","final_answer",67,48,48,0.716417910447761,1,0,12,173351,27093,0.02482905,47.1951830387115,12
+240,8,"Parallel workers","final_answer 12",67,67,67,1,1,1,12,42343,2869,0.0100746,6.14762616157532,NA
+240,8,"Parallel workers, small model","final_answer 12",67,67,67,1,1,1,12,42341,2869,0.0050847,4.27409911155701,NA
+480,8,"One call, everything in the prompt","final_answer",123,120,118,0.959349593495935,0.983333333333333,0,1,73957,63742,0.01751205,69.6162989139557,NA
+480,8,"One agent, reads in batches","final_answer",123,57,56,0.455284552845528,0.982456140350877,0,12,181818,27166,0.0273228,45.7169368267059,12
+480,8,"Parallel workers","final_answer 24",123,123,123,1,1,1,24,84769,2881,0.0201651,12.7598788738251,NA
+480,8,"Parallel workers, small model","final_answer 24",123,123,123,1,1,1,24,85920,2881,0.01040865,7.25847887992859,NA
+20,9,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3598,2862,0.00087375,2.19843602180481,NA
+20,9,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4046,2994,0.00069675,4.29552507400513,3
+20,9,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3449,2862,0.00078435,2.00940799713135,NA
+20,9,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3698,2862,0.000466875,1.94092082977295,NA
+80,9,"One call, everything in the prompt","final_answer",24,24,24,1,1,1,1,12585,10800,0.0029391,6.36141109466553,NA
+80,9,"One agent, reads in batches","final_answer",24,24,24,1,1,1,5,30573,11028,0.006027,18.3054320812225,6
+80,9,"Parallel workers","final_answer 4",24,24,24,1,1,1,4,14266,2879,0.00343785,5.40344309806824,NA
+80,9,"Parallel workers, small model","final_answer 4",24,24,24,1,1,1,4,14625,2879,0.001826625,3.09147000312805,NA
+240,9,"One call, everything in the prompt","final_answer",58,58,58,1,1,1,1,36911,31971,0.0086103,36.0320010185242,NA
+240,9,"One agent, reads in batches","final_answer",58,24,24,0.413793103448276,1,0,7,60455,13632,0.01186365,20.5517320632935,6
+240,9,"Parallel workers","final_answer 12",58,58,58,1,1,1,12,42219,2873,0.0099687,5.7569420337677,NA
+240,9,"Parallel workers, small model","final_answer 12",58,58,58,1,1,1,12,43256,2873,0.00529545,4.43243718147278,NA
+480,9,"One call, everything in the prompt","final_answer",133,131,130,0.977443609022556,0.99236641221374,0,2,149935,63541,0.0363132,110.084419965744,NA
+480,9,"One agent, reads in batches","final_answer",133,61,61,0.458646616541353,1,0,10,125566,24348,0.0196539,25.6206991672516,10
+480,9,"Parallel workers","final_answer 24",133,133,133,1,1,1,24,84722,2878,0.02013015,12.9828610420227,NA
+480,9,"Parallel workers, small model","final_answer 24",133,133,133,1,1,1,24,85565,2878,0.010356375,7.64760494232178,NA
+20,10,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3547,2873,0.0008337,2.61223387718201,NA
+20,10,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4191,3007,0.00094575,5.18187403678894,3
+20,10,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3573,2873,0.0008493,2.17663812637329,NA
+20,10,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3583,2873,0.00042765,1.37492609024048,NA
+80,10,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12758,10816,0.0030312,6.60071802139282,NA
+80,10,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30660,10973,0.0055077,12.2851400375366,5
+80,10,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14277,2874,0.00343275,4.81432700157166,NA
+80,10,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14310,2874,0.001735875,2.55017018318176,NA
+240,10,"One call, everything in the prompt","final_answer",56,56,56,1,1,1,1,37346,31968,0.00887175,18.0004711151123,NA
+240,10,"One agent, reads in batches","final_answer",56,42,42,0.75,1,0,10,124915,24324,0.02130435,26.742684841156,10
+240,10,"Parallel workers","final_answer 12",56,56,56,1,1,1,12,42176,2886,0.0099003,5.77779388427734,NA
+240,10,"Parallel workers, small model","final_answer 12",56,56,56,1,1,1,12,41746,2886,0.00483075,4.7271580696106,NA
+480,10,"One call, everything in the prompt","final_answer",118,118,118,1,1,1,1,71927,63903,0.0162702,71.1545879840851,NA
+480,10,"One agent, reads in batches","final_answer",118,51,51,0.432203389830508,1,0,11,150707,27137,0.02438115,30.8921458721161,11
+480,10,"Parallel workers","final_answer 24",118,118,118,1,1,1,24,84952,2917,0.02008545,11.0877370834351,NA
+480,10,"Parallel workers, small model","final_answer 24",118,118,118,1,1,1,24,84742,2917,0.010046925,7.85890412330627,NA
+20,11,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3650,2848,0.00090675,2.89269208908081,NA
+20,11,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,3942,2908,0.000873,2.24162483215332,2
+20,11,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3427,2848,0.00077295,1.84385681152344,NA
+20,11,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3486,2848,0.000404175,1.53236603736877,NA
+80,11,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12903,10823,0.00311685,6.74679803848267,NA
+80,11,"One agent, reads in batches","final_answer",19,19,19,1,1,1,6,43598,11085,0.009132,23.6538100242615,6
+80,11,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,13989,2877,0.0032586,3.57369112968445,NA
+80,11,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14404,2877,0.0017538,3.58589792251587,NA
+240,11,"One call, everything in the prompt","final_answer",64,64,64,1,1,1,1,38398,31939,0.0095178,19.1392650604248,NA
+240,11,"One agent, reads in batches","final_answer",64,43,43,0.671875,1,0,9,95401,19077,0.0162879,36.2210628986359,9
+240,11,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42334,2882,0.01000995,5.60627293586731,NA
+240,11,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,42168,2882,0.004955175,4.73747515678406,NA
+480,11,"One call, everything in the prompt","final_answer",123,123,122,0.991869918699187,0.991869918699187,0,3,222414,63723,0.04853745,150.592945814133,NA
+480,11,"One agent, reads in batches","final_answer",123,25,25,0.203252032520325,1,0,7,58065,13615,0.010926,17.7891838550568,6
+480,11,"Parallel workers","final_answer 24",123,123,123,1,1,1,24,84402,2898,0.0199551,11.6047689914703,NA
+480,11,"Parallel workers, small model","final_answer 24",123,123,123,1,1,1,24,83535,2898,0.00970785,7.03004813194275,NA
+20,12,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3536,2859,0.00083385,2.06066608428955,NA
+20,12,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4031,2919,0.0009027,2.2571530342102,2
+20,12,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3473,2859,0.00079605,2.48886704444885,NA
+20,12,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3607,2859,0.000438225,1.29268908500671,NA
+80,12,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12785,10834,0.0030492,7.256019115448,NA
+80,12,"One agent, reads in batches","final_answer",16,16,16,1,1,1,9,82795,11340,0.01626165,53.4491930007935,6
+80,12,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,14316,2881,0.00345795,3.52894997596741,NA
+80,12,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,14308,2881,0.001726575,2.52571988105774,NA
+240,12,"One call, everything in the prompt","final_answer",66,65,65,0.984848484848485,1,0,1,39313,31894,0.01009425,21.5554490089417,NA
+240,12,"One agent, reads in batches","final_answer",66,59,57,0.863636363636364,0.966101694915254,0,13,210402,27107,0.03348945,57.3271670341492,12
+240,12,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42089,2874,0.0098904,5.64411616325378,NA
+240,12,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,42800,2874,0.0051873,5.30407309532166,NA
+480,12,"One call, everything in the prompt","final_answer",123,120,120,0.975609756097561,1,0,1,73495,63594,0.0172785,32.9360620975494,NA
+480,12,"One agent, reads in batches","final_answer",123,36,36,0.292682926829268,1,0,10,123873,24344,0.0198924,24.7734138965607,10
+480,12,"Parallel workers","final_answer 24",123,123,123,1,1,1,24,84859,2872,0.02018805,11.10435795784,NA
+480,12,"Parallel workers, small model","final_answer 24",123,123,123,1,1,1,24,84568,2872,0.010006725,8.4584481716156,NA
+20,13,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3497,2845,0.0008172,1.76858687400818,NA
+20,13,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,3915,2905,0.00083985,1.92092800140381,2
+20,13,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3485,2845,0.00081,3.47933602333069,NA
+20,13,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3446,2845,0.0003933,1.01769685745239,NA
+80,13,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,13008,10784,0.003201,7.16196990013123,NA
+80,13,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30221,11012,0.0050901,16.1746349334717,6
+80,13,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14132,2869,0.00336555,3.79316687583923,NA
+80,13,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,13828,2869,0.001591575,2.69981598854065,NA
+240,13,"One call, everything in the prompt","final_answer",69,68,68,0.985507246376812,1,0,1,36996,31798,0.00871035,16.2122161388397,NA
+240,13,"One agent, reads in batches","final_answer",69,28,28,0.405797101449275,1,0,6,43788,13569,0.0077955,12.7832138538361,6
+240,13,"Parallel workers","final_answer 12",69,69,69,1,1,1,12,42602,2860,0.0102045,7.07840490341187,NA
+240,13,"Parallel workers, small model","final_answer 12",69,69,69,1,1,1,12,43511,2860,0.00537495,4.76462602615356,NA
+480,13,"One call, everything in the prompt","final_answer",115,112,112,0.973913043478261,1,0,3,226651,63732,0.051018,141.713178873062,NA
+480,13,"One agent, reads in batches","final_answer",115,42,42,0.365217391304348,1,0,9,100122,21664,0.01666665,20.8351979255676,9
+480,13,"Parallel workers","final_answer 24",115,115,115,1,1,1,24,84805,2879,0.02016495,11.071270942688,NA
+480,13,"Parallel workers, small model","final_answer 24",115,115,115,1,1,1,24,84985,2879,0.010126875,8.03786420822144,NA
+20,14,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3623,2832,0.000891,2.95364499092102,NA
+20,14,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4236,2891,0.00101145,3.95918989181519,2
+20,14,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3717,2832,0.0009474,2.6469030380249,NA
+20,14,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3497,2832,0.0004077,1.54658317565918,NA
+80,14,"One call, everything in the prompt","final_answer",20,20,20,1,1,1,1,12636,10845,0.0029544,6.52470993995667,NA
+80,14,"One agent, reads in batches","final_answer",20,20,20,1,1,1,5,30462,11143,0.0059046,22.5019390583038,6
+80,14,"Parallel workers","final_answer 4",20,20,20,1,1,1,4,14351,2907,0.00347355,3.41170907020569,NA
+80,14,"Parallel workers, small model","final_answer 4",20,20,20,1,1,1,4,14283,2907,0.001716375,7.57582092285156,NA
+240,14,"One call, everything in the prompt","final_answer",62,62,62,1,1,1,1,37229,31880,0.00882855,17.1273529529572,NA
+240,14,"One agent, reads in batches","final_answer",62,30,30,0.483870967741935,1,0,9,102611,19012,0.0161058,39.6614921092987,9
+240,14,"Parallel workers","final_answer 12",62,62,62,1,1,1,12,42235,2870,0.0099627,7.0308141708374,NA
+240,14,"Parallel workers, small model","final_answer 12",62,62,62,1,1,1,12,42130,2870,0.00494985,4.89336895942688,NA
+480,14,"One call, everything in the prompt","final_answer",128,113,113,0.8828125,1,0,1,73737,63574,0.0174318,32.6731009483337,NA
+480,14,"One agent, reads in batches","final_answer",128,39,39,0.3046875,1,0,9,99446,21715,0.01657875,30.7397530078888,10
+480,14,"Parallel workers","final_answer 24",128,128,128,1,1,1,24,85082,2880,0.02032995,11.3732008934021,NA
+480,14,"Parallel workers, small model","final_answer 24",128,128,128,1,1,1,24,84125,2880,0.009877875,8.04764080047607,NA
+20,15,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3398,2856,0.00075735,1.81786584854126,NA
+20,15,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,4016,2915,9e-04,2.26967620849609,2
+20,15,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3464,2856,0.00079695,2.80591893196106,NA
+20,15,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3486,2856,0.000405075,1.31253099441528,NA
+80,15,"One call, everything in the prompt","final_answer",26,26,26,1,1,1,1,13099,10757,0.0032637,7.03824615478516,NA
+80,15,"One agent, reads in batches","final_answer",26,26,26,1,1,1,5,30086,10985,0.0057825,16.4841179847717,6
+80,15,"Parallel workers","final_answer 4",26,26,26,1,1,1,4,13852,2850,0.00320565,3.73932194709778,NA
+80,15,"Parallel workers, small model","final_answer 4",26,26,26,1,1,1,4,14292,2850,0.001734825,3.08149290084839,NA
+240,15,"One call, everything in the prompt","final_answer",66,65,65,0.984848484848485,1,0,1,36146,31889,0.0081882,14.4390349388123,NA
+240,15,"One agent, reads in batches","final_answer",66,39,39,0.590909090909091,1,0,9,89484,19053,0.01679835,28.4521980285645,9
+240,15,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42019,2867,0.00984255,5.24325704574585,NA
+240,15,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,42136,2867,0.004956375,3.98944616317749,NA
+480,15,"One call, everything in the prompt","final_answer",130,132,129,0.992307692307692,0.977272727272727,0,1,73718,63751,0.0173592,65.9974789619446,NA
+480,15,"One agent, reads in batches","final_answer",130,42,42,0.323076923076923,1,0,8,78471,18981,0.0125067,16.9693319797516,8
+480,15,"Parallel workers","final_answer 24",130,130,130,1,1,1,24,84582,2881,0.0198198,10.8896429538727,NA
+480,15,"Parallel workers, small model","final_answer 24",130,130,130,1,1,1,24,84890,2881,0.0100887,8.05474805831909,NA
+20,16,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3402,2855,0.00076515,1.94451999664307,NA
+20,16,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,3962,2915,0.000873,2.44763398170471,2
+20,16,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3525,2855,0.00083895,2.14645314216614,NA
+20,16,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3495,2855,0.000410475,1.1384539604187,NA
+80,16,"One call, everything in the prompt","final_answer",10,10,10,1,1,1,1,12654,10794,0.00298005,5.86585307121277,NA
+80,16,"One agent, reads in batches","final_answer",10,10,10,1,1,1,6,44166,10987,0.00874785,17.6526639461517,5
+80,16,"Parallel workers","final_answer 4",10,10,10,1,1,1,4,14047,2863,0.003306,3.56926393508911,NA
+80,16,"Parallel workers, small model","final_answer 4",10,10,10,1,1,1,4,14254,2863,0.0017151,2.81805109977722,NA
+240,16,"One call, everything in the prompt","final_answer",60,58,58,0.966666666666667,1,0,1,38843,31962,0.0097902,20.8511040210724,NA
+240,16,"One agent, reads in batches","final_answer",60,47,47,0.783333333333333,1,0,10,126737,24344,0.0204621,28.9240119457245,10
+240,16,"Parallel workers","final_answer 12",60,60,60,1,1,1,12,42990,2872,0.01040895,6.42669296264648,NA
+240,16,"Parallel workers, small model","final_answer 12",60,60,60,1,1,1,12,41668,2872,0.004817475,5.73395109176636,NA
+480,16,"One call, everything in the prompt","final_answer",140,135,134,0.957142857142857,0.992592592592593,0,1,75069,63588,0.0182328,36.1256721019745,NA
+480,16,"One agent, reads in batches","final_answer",140,58,58,0.414285714285714,1,0,11,149812,26957,0.02073825,25.3629159927368,11
+480,16,"Parallel workers","final_answer 24",140,140,140,1,1,1,24,85164,2877,0.02038095,12.717355966568,NA
+480,16,"Parallel workers, small model","final_answer 24",140,140,140,1,1,1,24,85242,2877,0.010233075,8.37670612335205,NA
+20,17,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3804,2868,0.00099555,3.21070194244385,NA
+20,17,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4111,2928,0.0009324,2.85430192947388,2
+20,17,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,5699,2868,0.00102,1.88813495635986,NA
+20,17,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3456,2868,0.000393375,1.01144218444824,NA
+80,17,"One call, everything in the prompt","final_answer",17,17,17,1,1,1,1,12478,10729,0.0028839,5.79386806488037,NA
+80,17,"One agent, reads in batches","final_answer",17,17,17,1,1,1,6,39641,10922,0.0067932,12.4834721088409,5
+80,17,"Parallel workers","final_answer 4",17,17,17,1,1,1,4,13856,2849,0.00320085,3.58010005950928,NA
+80,17,"Parallel workers, small model","final_answer 4",17,17,17,1,1,1,4,13865,2849,0.001603125,2.73284316062927,NA
+240,17,"One call, everything in the prompt","final_answer",69,69,68,0.985507246376812,0.985507246376812,0,1,35745,31972,0.00793995,14.8782229423523,NA
+240,17,"One agent, reads in batches","final_answer",69,29,29,0.420289855072464,1,0,7,59490,13673,0.01091085,18.580579996109,6
+240,17,"Parallel workers","final_answer 12",69,69,69,1,1,1,12,42298,2873,0.0100023,6.30663204193115,NA
+240,17,"Parallel workers, small model","final_answer 12",69,69,69,1,1,1,12,42712,2873,0.00512535,6.16903901100159,NA
+480,17,"One call, everything in the prompt","final_answer",128,126,126,0.984375,1,0,2,152391,63682,0.0326718,180.701324939728,NA
+480,17,"One agent, reads in batches","final_answer",128,25,25,0.1953125,1,0,5,30498,10924,0.0060588,10.2740039825439,5
+480,17,"Parallel workers","final_answer 24",128,128,128,1,1,1,24,85535,2880,0.0206166,12.5625,NA
+480,17,"Parallel workers, small model","final_answer 24",128,128,128,1,1,1,24,83747,2880,0.0097719,7.68618392944336,NA
+20,18,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3536,2850,0.00084105,2.36943292617798,NA
+20,18,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4015,2983,0.00068175,6.2341320514679,3
+20,18,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3499,2850,0.00081885,2.05139994621277,NA
+20,18,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3474,2850,0.000401925,1.65551900863647,NA
+80,18,"One call, everything in the prompt","final_answer",15,15,15,1,1,1,1,12266,10746,0.00275985,5.54101705551147,NA
+80,18,"One agent, reads in batches","final_answer",15,15,15,1,1,1,5,29916,10903,0.0053097,8.9667329788208,5
+80,18,"Parallel workers","final_answer 4",15,15,15,1,1,1,4,13738,2870,0.0031332,3.31723594665527,NA
+80,18,"Parallel workers, small model","final_answer 4",15,15,15,1,1,1,4,13624,2870,0.0015324,2.22796893119812,NA
+240,18,"One call, everything in the prompt","final_answer",68,68,67,0.985294117647059,0.985294117647059,0,1,37507,31961,0.0090093,36.4885029792786,NA
+240,18,"One agent, reads in batches","final_answer",68,62,62,0.911764705882353,1,0,15,280131,29949,0.0445923,114.768260002136,13
+240,18,"Parallel workers","final_answer 12",68,68,68,1,1,1,12,43099,2877,0.0103461,6.95837497711182,NA
+240,18,"Parallel workers, small model","final_answer 12",68,68,68,1,1,1,12,42419,2877,0.00506505,4.01399707794189,NA
+480,18,"One call, everything in the prompt","final_answer",116,117,115,0.991379310344828,0.982905982905983,0,1,71964,63556,0.01636395,29.9284060001373,NA
+480,18,"One agent, reads in batches","final_answer",116,48,48,0.413793103448276,1,0,10,123773,24293,0.0191718,23.0772430896759,10
+480,18,"Parallel workers","final_answer 24",116,116,116,1,1,1,24,84749,2885,0.0201261,11.4513261318207,NA
+480,18,"Parallel workers, small model","final_answer 24",116,116,116,1,1,1,24,84366,2885,0.00994815,6.97205209732056,NA
+20,19,"One call, everything in the prompt","final_answer",8,8,8,1,1,1,1,3623,2840,0.00089505,2.61304020881653,NA
+20,19,"One agent, reads in batches","final_answer",8,8,8,1,1,1,2,4156,2899,0.0009867,2.70807409286499,2
+20,19,"Parallel workers","final_answer 1",8,8,8,1,1,1,1,3540,2840,0.00084525,2.42376184463501,NA
+20,19,"Parallel workers, small model","final_answer 1",8,8,8,1,1,1,1,3768,2840,0.000491025,1.60025095939636,NA
+80,19,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12899,10828,0.00237855,11.9718999862671,NA
+80,19,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,31798,10990,0.00661545,20.0554659366608,6
+80,19,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14130,2874,0.00336075,3.44066786766052,NA
+80,19,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14396,2874,0.001760175,2.37923192977905,NA
+240,19,"One call, everything in the prompt","final_answer",66,66,66,1,1,1,1,37425,31935,0.0089511,17.8606309890747,NA
+240,19,"One agent, reads in batches","final_answer",66,30,30,0.454545454545455,1,0,7,59708,16302,0.0083967,12.6232590675354,7
+240,19,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42240,2921,0.009945,7.68700194358826,NA
+240,19,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,42297,2877,0.005002425,4.61921405792236,NA
+480,19,"One call, everything in the prompt","final_answer",135,131,128,0.948148148148148,0.977099236641221,0,1,71231,63585,0.0159417,28.4058809280396,NA
+480,19,"One agent, reads in batches","final_answer",135,46,46,0.340740740740741,1,0,9,99736,21690,0.014079,30.4785628318787,10
+480,19,"Parallel workers","final_answer 24",135,135,135,1,1,1,24,84849,2884,0.02022285,11.9044439792633,NA
+480,19,"Parallel workers, small model","final_answer 24",135,135,135,1,1,1,24,85961,2884,0.010435425,7.85292410850525,NA
+20,20,"One call, everything in the prompt","final_answer",8,8,8,1,1,1,1,3587,2858,0.0008622,3.48955297470093,NA
+20,20,"One agent, reads in batches","final_answer",8,8,8,1,1,1,2,4162,2918,0.00099825,2.44891619682312,2
+20,20,"Parallel workers","final_answer 1",8,8,8,1,1,1,1,3587,2858,0.0008622,2.55121612548828,NA
+20,20,"Parallel workers, small model","final_answer 1",8,8,8,1,1,1,1,3569,2858,0.0004257,1.22337603569031,NA
+80,20,"One call, everything in the prompt","final_answer",27,27,27,1,1,1,1,13096,10804,0.003243,7.09749984741211,NA
+80,20,"One agent, reads in batches","final_answer",27,14,14,0.518518518518518,1,0,3,10345,5593,0.0022218,5.4563729763031,3
+80,20,"Parallel workers","final_answer 4",27,27,27,1,1,1,4,14238,2867,0.00341835,4.18343901634216,NA
+80,20,"Parallel workers, small model","final_answer 4",27,27,27,1,1,1,4,13848,2867,0.001592175,2.47738409042358,NA
+240,20,"One call, everything in the prompt","final_answer",66,66,64,0.96969696969697,0.96969696969697,0,1,38514,31862,0.0096009,19.9376969337463,NA
+240,20,"One agent, reads in batches","final_answer",66,48,48,0.727272727272727,1,0,11,152015,24319,0.0250719,36.3402380943298,10
+240,20,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42556,2878,0.01015665,6.5624520778656,NA
+240,20,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,42464,2878,0.005050725,5.0072979927063,NA
+480,20,"One call, everything in the prompt","final_answer",126,121,119,0.944444444444444,0.983471074380165,0,1,73598,63585,0.01732725,32.8082060813904,NA
+480,20,"One agent, reads in batches","final_answer",126,51,51,0.404761904761905,1,0,11,148904,26948,0.0211812,22.8007099628448,11
+480,20,"Parallel workers","final_answer 24",126,126,126,1,1,1,24,84802,2885,0.0201408,11.7785720825195,NA
+480,20,"Parallel workers, small model","final_answer 24",126,126,126,1,1,1,24,85146,2885,0.0101736,7.37854886054993,NA
+20,21,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3449,2856,0.0007893,2.38128805160522,NA
+20,21,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,3963,2916,0.00088875,1.96845412254333,2
+20,21,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3564,2856,0.0008583,2.11448502540588,NA
+20,21,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3554,2856,0.00042615,1.14572882652283,NA
+80,21,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,13082,10775,0.00323055,6.92147994041443,NA
+80,21,"One agent, reads in batches","max_tool_errors",19,0,0,0,NA,0,7,53534,11556,0.0091386,39.5166521072388,5
+80,21,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14121,2854,0.0033441,4.10073590278625,NA
+80,21,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,13885,2854,0.00160125,2.26681804656982,NA
+240,21,"One call, everything in the prompt","final_answer",64,64,64,1,1,1,1,37253,31924,0.0088389,16.846207857132,NA
+240,21,"One agent, reads in batches","final_answer",64,33,33,0.515625,1,0,8,79444,18981,0.0119256,17.0167489051819,8
+240,21,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42658,2882,0.01021245,5.81013298034668,NA
+240,21,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,42507,2882,0.005060925,4.9924099445343,NA
+480,21,"One call, everything in the prompt","final_answer",120,110,108,0.9,0.981818181818182,0,1,73908,63738,0.0174822,32.8466398715973,NA
+480,21,"One agent, reads in batches","final_answer",120,34,34,0.283333333333333,1,0,8,79902,18975,0.0131586,19.5095331668854,8
+480,21,"Parallel workers","final_answer 24",120,120,120,1,1,1,24,85186,2893,0.02034015,12.4840409755707,NA
+480,21,"Parallel workers, small model","final_answer 24",120,120,120,1,1,1,24,85663,2893,0.010313175,8.40694689750671,NA
+20,22,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3511,2848,0.0008202,2.61877799034119,NA
+20,22,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4026,2908,0.00090105,2.00629591941833,2
+20,22,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3638,2848,0.0008964,2.10425615310669,NA
+20,22,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3383,2848,0.0003717,1.18602895736694,NA
+80,22,"One call, everything in the prompt","final_answer",30,30,30,1,1,1,1,13320,10763,0.00338235,7.78033185005188,NA
+80,22,"One agent, reads in batches","final_answer",30,22,22,0.733333333333333,1,0,4,20066,8239,0.00445365,10.10981798172,4
+80,22,"Parallel workers","final_answer 4",30,30,30,1,1,1,4,14356,2856,0.0034941,4.012864112854,NA
+80,22,"Parallel workers, small model","final_answer 4",30,30,30,1,1,1,4,14528,2856,0.00179865,2.94997000694275,NA
+240,22,"One call, everything in the prompt","final_answer",68,66,66,0.970588235294118,1,0,1,39030,31976,0.0098907,20.8778779506683,NA
+240,22,"One agent, reads in batches","final_answer",68,37,37,0.544117647058823,1,0,8,79084,19018,0.01246395,18.622850894928,8
+240,22,"Parallel workers","final_answer 12",68,68,68,1,1,1,12,42735,2877,0.01024425,6.21111702919006,NA
+240,22,"Parallel workers, small model","final_answer 12",68,68,68,1,1,1,12,43322,2877,0.005298225,4.79812002182007,NA
+480,22,"One call, everything in the prompt","final_answer",105,104,102,0.971428571428571,0.980769230769231,0,1,74228,63654,0.01770795,34.3991138935089,NA
+480,22,"One agent, reads in batches","final_answer",105,32,32,0.304761904761905,1,0,8,78677,18947,0.01218255,17.3898961544037,8
+480,22,"Parallel workers","final_answer 24",105,105,105,1,1,1,24,83907,2884,0.0194337,10.9729719161987,NA
+480,22,"Parallel workers, small model","final_answer 24",105,105,105,1,1,1,24,83662,2884,0.00972975,7.32237792015076,NA
+20,23,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3507,2860,0.0008241,2.02611804008484,NA
+20,23,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,4023,2919,0.00090555,2.58048796653748,2
+20,23,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3455,2860,0.0007929,2.0421199798584,NA
+20,23,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3556,2860,0.00042675,1.42666101455688,NA
+80,23,"One call, everything in the prompt","final_answer",27,27,27,1,1,1,1,12807,10818,0.0030624,6.54349088668823,NA
+80,23,"One agent, reads in batches","final_answer",27,27,27,1,1,1,6,45706,11010,0.00905055,21.130026102066,5
+80,23,"Parallel workers","final_answer 4",27,27,27,1,1,1,4,14262,2874,0.00342555,4.2626588344574,NA
+80,23,"Parallel workers, small model","final_answer 4",27,27,27,1,1,1,4,14095,2874,0.001662675,2.45032501220703,NA
+240,23,"One call, everything in the prompt","final_answer",61,59,59,0.967213114754098,1,0,1,37545,31992,0.0090177,20.6025440692902,NA
+240,23,"One agent, reads in batches","final_answer",61,47,47,0.770491803278688,1,0,13,206756,24520,0.03395145,64.8496849536896,11
+240,23,"Parallel workers","final_answer 12",61,61,61,1,1,1,12,43035,2898,0.01044225,7.26277709007263,NA
+240,23,"Parallel workers, small model","final_answer 12",61,61,61,1,1,1,12,42551,2898,0.005085525,4.90922617912292,NA
+480,23,"One call, everything in the prompt","final_answer",118,119,117,0.991525423728814,0.983193277310924,0,2,147723,63456,0.0350931,71.0252621173859,NA
+480,23,"One agent, reads in batches","final_answer",118,44,44,0.372881355932203,1,0,9,99004,21500,0.01532505,18.9260230064392,9
+480,23,"Parallel workers","final_answer 24",118,118,118,1,1,1,24,84270,2868,0.01988865,11.4383230209351,NA
+480,23,"Parallel workers, small model","final_answer 24",118,117,117,0.991525423728814,1,0,24,84378,2868,0.009976725,7.49552607536316,NA
+20,24,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3457,2832,0.0007977,1.79359793663025,NA
+20,24,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4038,2891,0.00091815,2.50896978378296,2
+20,24,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3488,2832,0.0008163,2.36175894737244,NA
+20,24,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3559,2832,0.00042945,1.62222194671631,NA
+80,24,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12342,10772,0.0027978,5.5231568813324,NA
+80,24,"One agent, reads in batches","final_answer",18,18,18,1,1,1,5,31309,11000,0.00572265,16.1302058696747,6
+80,24,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,13775,2870,0.00297495,3.19766712188721,NA
+80,24,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,13869,2870,0.001602075,2.35250401496887,NA
+240,24,"One call, everything in the prompt","final_answer",53,52,52,0.981132075471698,1,0,1,37220,31889,0.00885285,17.192088842392,NA
+240,24,"One agent, reads in batches","final_answer",53,26,26,0.490566037735849,1,0,6,43653,13602,0.00781665,11.3480517864227,6
+240,24,"Parallel workers","final_answer 12",53,53,53,1,1,1,12,42033,2872,0.0096792,6.34841203689575,NA
+240,24,"Parallel workers, small model","final_answer 12",53,53,53,1,1,1,12,41905,2872,0.0048972,3.99154782295227,NA
+480,24,"One call, everything in the prompt","final_answer",144,127,124,0.861111111111111,0.976377952755906,0,1,72146,63676,0.016434,62.1208040714264,NA
+480,24,"One agent, reads in batches","final_answer",144,69,69,0.479166666666667,1,0,11,150568,27078,0.02257335,39.2986478805542,12
+480,24,"Parallel workers","final_answer 24",144,144,144,1,1,1,24,85046,2880,0.02031,10.3797559738159,NA
+480,24,"Parallel workers, small model","final_answer 24",144,144,144,1,1,1,24,85803,2880,0.0103725,7.3740828037262,NA
+20,25,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3536,2842,0.00083925,2.03997588157654,NA
+20,25,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4164,2901,0.0009687,2.65665102005005,2
+20,25,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3539,2842,0.00084105,2.00187301635742,NA
+20,25,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3536,2842,0.000419625,1.55794095993042,NA
+80,25,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,13226,10756,0.0033273,7.57596492767334,NA
+80,25,"One agent, reads in batches","final_answer",22,22,22,1,1,1,5,30518,10914,0.00598965,10.5313651561737,5
+80,25,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,14066,2863,0.00332145,4.01062703132629,NA
+80,25,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14224,2863,0.001708125,2.52474188804626,NA
+240,25,"One call, everything in the prompt","final_answer",59,55,54,0.915254237288136,0.981818181818182,0,1,36746,31848,0.0085644,16.0426180362701,NA
+240,25,"One agent, reads in batches","final_answer",59,24,24,0.406779661016949,1,0,7,59043,13568,0.010368,18.8250551223755,6
+240,25,"Parallel workers","final_answer 12",59,59,59,1,1,1,12,42544,2873,0.01019295,7.1825909614563,NA
+240,25,"Parallel workers, small model","final_answer 12",59,59,59,1,1,1,12,42260,2873,0.005001675,4.08953619003296,NA
+480,25,"One call, everything in the prompt","max_steps_final_answer",123,123,122,0.991869918699187,0.991869918699187,0,4,296981,63998,0.06139275,129.482234954834,NA
+480,25,"One agent, reads in batches","final_answer",123,49,49,0.398373983739837,1,0,12,180594,27076,0.02873205,56.0924360752106,12
+480,25,"Parallel workers","final_answer 24",123,123,123,1,1,1,24,84685,2887,0.0200802,12.3131158351898,NA
+480,25,"Parallel workers, small model","final_answer 24",123,123,123,1,1,1,24,85161,2887,0.0101637,7.24484896659851,NA
+20,26,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3543,2863,0.0008622,1.87910509109497,NA
+20,26,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4100,2998,0.00094125,4.09254503250122,3
+20,26,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3483,2863,0.000807,2.54990696907043,NA
+20,26,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,4014,2863,0.0005628,1.93922019004822,NA
+80,26,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12648,10784,0.0029616,6.16436505317688,NA
+80,26,"One agent, reads in batches","final_answer",19,19,19,1,1,1,6,40878,10977,0.0082086,18.6576709747314,5
+80,26,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14150,2857,0.00335295,4.23619389533997,NA
+80,26,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14526,2857,0.001789275,2.49614095687866,NA
+240,26,"One call, everything in the prompt","final_answer",64,62,62,0.96875,1,0,1,38492,31936,0.00961065,20.2107889652252,NA
+240,26,"One agent, reads in batches","final_answer",64,33,33,0.515625,1,0,8,78553,16360,0.0138522,28.7653269767761,8
+240,26,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,43009,2875,0.0104706,6.48325896263123,NA
+240,26,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,43070,2875,0.005244,4.67041206359863,NA
+480,26,"One call, everything in the prompt","final_answer",122,107,104,0.852459016393443,0.97196261682243,0,1,73998,63550,0.01757985,33.1494879722595,NA
+480,26,"One agent, reads in batches","final_answer",122,31,31,0.254098360655738,1,0,7,59684,16219,0.009051,13.1840081214905,7
+480,26,"Parallel workers","final_answer 24",122,122,122,1,1,1,24,85132,2887,0.0203514,11.9024820327759,NA
+480,26,"Parallel workers, small model","final_answer 24",122,122,122,1,1,1,24,85318,2887,0.0102315,6.49806904792786,NA
+20,27,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3448,2855,0.0007896,2.73750591278076,NA
+20,27,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4026,2915,0.00092745,2.57826399803162,2
+20,27,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3378,2855,0.0007476,1.60884594917297,NA
+20,27,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3426,2855,0.0003882,1.0522038936615,NA
+80,27,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12616,10827,0.00294105,13.2649199962616,NA
+80,27,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30485,10913,0.0060645,12.5877940654755,5
+80,27,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14146,2871,0.00337485,3.2843770980835,NA
+80,27,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14952,2871,0.001929225,2.72304105758667,NA
+240,27,"One call, everything in the prompt","final_answer",67,67,67,1,1,1,1,36597,31871,0.00847185,15.4606719017029,NA
+240,27,"One agent, reads in batches","final_answer",67,23,23,0.343283582089552,1,0,5,29936,10942,0.0056844,8.80191898345947,5
+240,27,"Parallel workers","final_answer 12",67,67,67,1,1,1,12,42372,2859,0.0100674,6.12415814399719,NA
+240,27,"Parallel workers, small model","final_answer 12",67,67,67,1,1,1,12,43105,2859,0.0052632,4.1883590221405,NA
+480,27,"One call, everything in the prompt","final_answer",114,115,113,0.991228070175439,0.982608695652174,0,1,75065,63632,0.0181881,36.1163609027863,NA
+480,27,"One agent, reads in batches","final_answer",114,16,16,0.140350877192982,1,0,6,43863,13734,0.0081087,18.8264119625092,7
+480,27,"Parallel workers","final_answer 24",114,114,114,1,1,1,24,84687,2883,0.02005245,11.0462288856506,NA
+480,27,"Parallel workers, small model","final_answer 24",114,114,114,1,1,1,24,84503,2883,0.009971025,7.4635500907898,NA
+20,28,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3525,2843,0.00083445,2.43502712249756,NA
+20,28,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,3990,2903,0.0008661,3.01561307907104,2
+20,28,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3466,2843,0.00079905,2.06157994270325,NA
+20,28,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3542,2843,0.000422325,1.5211489200592,NA
+80,28,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12723,10737,0.0030354,7.20237398147583,NA
+80,28,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30466,10894,0.0058572,11.6267189979553,5
+80,28,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14476,2845,0.00357735,4.2092080116272,NA
+80,28,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,13670,2845,0.001546875,3.05411195755005,NA
+240,28,"One call, everything in the prompt","final_answer",60,59,59,0.983333333333333,1,0,1,37785,31995,0.00913965,38.6737339496613,NA
+240,28,"One agent, reads in batches","final_answer",60,50,50,0.833333333333333,1,0,12,183620,27072,0.0267099,57.2303590774536,12
+240,28,"Parallel workers","final_answer 12",60,60,60,1,1,1,12,42509,2897,0.01014765,6.78057479858398,NA
+240,28,"Parallel workers, small model","final_answer 12",60,60,60,1,1,1,12,42398,2897,0.005030925,3.87490200996399,NA
+480,28,"One call, everything in the prompt","final_answer",139,127,127,0.913669064748201,1,0,2,147799,63704,0.0261072,97.1379780769348,NA
+480,28,"One agent, reads in batches","final_answer",139,52,52,0.37410071942446,1,0,9,100168,21565,0.01489185,19.0232739448547,9
+480,28,"Parallel workers","final_answer 24",139,139,139,1,1,1,24,84967,2886,0.02025015,12.7293491363525,NA
+480,28,"Parallel workers, small model","final_answer 24",139,139,139,1,1,1,24,86092,2886,0.010462575,6.92311501502991,NA
+20,29,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3538,2843,0.0008454,2.11272096633911,NA
+20,29,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4106,2902,0.00093885,2.81258702278137,2
+20,29,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3560,2843,0.0008586,2.33663511276245,NA
+20,29,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3524,2843,0.0004185,1.15350604057312,NA
+80,29,"One call, everything in the prompt","final_answer",20,20,20,1,1,1,1,13037,10800,0.00319635,7.15970396995544,NA
+80,29,"One agent, reads in batches","final_answer",20,20,20,1,1,1,5,33393,10957,0.0071157,16.0608308315277,5
+80,29,"Parallel workers","final_answer 4",20,20,20,1,1,1,4,14051,2867,0.0032949,3.38516092300415,NA
+80,29,"Parallel workers, small model","final_answer 4",20,20,20,1,1,1,4,14075,2867,0.00165465,2.22166609764099,NA
+240,29,"One call, everything in the prompt","final_answer",73,73,73,1,1,1,1,37653,31931,0.00905865,17.7147998809814,NA
+240,29,"One agent, reads in batches","final_answer",73,32,32,0.438356164383562,1,0,6,44559,13595,0.00858555,14.5549921989441,6
+240,29,"Parallel workers","final_answer 12",73,73,73,1,1,1,12,42628,2864,0.0101742,6.28666496276855,NA
+240,29,"Parallel workers, small model","final_answer 12",73,73,73,1,1,1,12,42798,2864,0.0051573,4.93987894058228,NA
+480,29,"One call, everything in the prompt","final_answer",124,121,121,0.975806451612903,1,0,1,73933,63774,0.01303455,92.5365991592407,NA
+480,29,"One agent, reads in batches","final_answer",124,47,46,0.370967741935484,0.978723404255319,0,11,149446,27031,0.0225318,24.1424441337585,11
+480,29,"Parallel workers","final_answer 24",124,124,124,1,1,1,24,84773,2891,0.0201318,11.5843060016632,NA
+480,29,"Parallel workers, small model","final_answer 24",124,124,124,1,1,1,24,84376,2891,0.0099372,6.6717529296875,NA
+20,30,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3430,2861,0.00077475,1.99525117874146,NA
+20,30,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,3958,2921,0.0008442,2.08063292503357,2
+20,30,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3489,2861,0.00081015,1.93944692611694,NA
+20,30,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3477,2861,0.000401475,1.22230410575867,NA
+80,30,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,13158,10787,0.00328335,7.15956807136536,NA
+80,30,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30084,11015,0.00497595,15.5456960201263,6
+80,30,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,13987,2869,0.0032709,3.23857307434082,NA
+80,30,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14382,2869,0.00175395,2.58800101280212,NA
+240,30,"One call, everything in the prompt","final_answer",62,62,62,1,1,1,1,37017,31957,0.0086784,17.0836770534515,NA
+240,30,"One agent, reads in batches","final_answer",62,32,32,0.516129032258065,1,0,7,59856,16288,0.01082925,16.1590778827667,7
+240,30,"Parallel workers","final_answer 12",62,62,62,1,1,1,12,42435,2880,0.01007895,6.66428303718567,NA
+240,30,"Parallel workers, small model","final_answer 12",62,62,62,1,1,1,12,42741,2880,0.005121675,3.8261239528656,NA
+480,30,"One call, everything in the prompt","final_answer",134,132,131,0.977611940298508,0.992424242424242,0,3,224549,63864,0.0406887,204.511096000671,NA
+480,30,"One agent, reads in batches","final_answer",134,26,26,0.194029850746269,1,0,7,59376,13629,0.01039125,18.0946621894836,6
+480,30,"Parallel workers","final_answer 24",134,134,134,1,1,1,24,85572,2873,0.02059605,11.1560649871826,NA
+480,30,"Parallel workers, small model","final_answer 24",134,134,134,1,1,1,24,85075,2873,0.010148925,7.27879190444946,NA
+20,31,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3670,2882,0.0009183,2.79268002510071,NA
+20,31,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4096,2941,0.00094575,2.44530916213989,2
+20,31,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3565,2882,0.0008553,2.45677804946899,NA
+20,31,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3619,2882,0.00044385,2.24035096168518,NA
+80,31,"One call, everything in the prompt","final_answer",13,13,13,1,1,1,1,12742,10771,0.00303105,6.75037789344788,NA
+80,31,"One agent, reads in batches","final_answer",13,8,8,0.615384615384615,1,0,3,10124,5562,0.0020883,5.82504105567932,3
+80,31,"Parallel workers","final_answer 4",13,13,13,1,1,1,4,14232,2868,0.0034152,3.79224395751953,NA
+80,31,"Parallel workers, small model","final_answer 4",13,13,13,1,1,1,4,14219,2868,0.0017037,2.36015892028809,NA
+240,31,"One call, everything in the prompt","final_answer",62,61,61,0.983870967741935,1,0,1,38975,32005,0.0098676,22.2792959213257,NA
+240,31,"One agent, reads in batches","final_answer",62,34,34,0.548387096774194,1,0,8,79092,19018,0.01423035,18.4131169319153,8
+240,31,"Parallel workers","final_answer 12",62,62,62,1,1,1,12,42397,2888,0.01005135,5.67578816413879,NA
+240,31,"Parallel workers, small model","final_answer 12",62,62,62,1,1,1,12,42622,2888,0.005093175,5.17299318313599,NA
+480,31,"One call, everything in the prompt","final_answer",121,119,118,0.975206611570248,0.991596638655462,0,1,75340,63556,0.0184026,37.8560979366302,NA
+480,31,"One agent, reads in batches","final_answer",121,32,32,0.264462809917355,1,0,7,59452,16272,0.0105954,14.5160989761353,7
+480,31,"Parallel workers","final_answer 24",121,121,121,1,1,1,24,84892,2877,0.02026335,10.3181538581848,NA
+480,31,"Parallel workers, small model","final_answer 24",121,121,121,1,1,1,24,84442,2877,0.009987075,8.47502183914185,NA
+20,32,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3445,2886,0.00077475,2.11808013916016,NA
+20,32,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4030,2945,0.0008976,3.41609907150269,2
+20,32,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3517,2886,0.00081795,2.25548505783081,NA
+20,32,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3414,2886,0.000378075,1.05408501625061,NA
+80,32,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12400,10680,0.00288105,5.8318440914154,NA
+80,32,"One agent, reads in batches","final_answer",19,19,19,1,1,1,5,30171,10908,0.005895,18.115974187851,6
+80,32,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14215,2843,0.003441,3.68491101264954,NA
+80,32,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14533,2843,0.0018159,2.88495707511902,NA
+240,32,"One call, everything in the prompt","final_answer",56,55,55,0.982142857142857,1,0,1,36566,31937,0.00842355,15.5095841884613,NA
+240,32,"One agent, reads in batches","final_answer",56,23,23,0.410714285714286,1,0,7,58957,13692,0.01139655,25.6860089302063,7
+240,32,"Parallel workers","final_answer 12",56,56,56,1,1,1,12,42084,2888,0.0098649,5.92375993728638,NA
+240,32,"Parallel workers, small model","final_answer 12",56,56,56,1,1,1,12,42147,2888,0.00495135,4.16198205947876,NA
+480,32,"One call, everything in the prompt","final_answer",135,124,124,0.918518518518519,1,0,1,75184,63755,0.01822035,35.7547039985657,NA
+480,32,"One agent, reads in batches","final_answer",135,51,51,0.377777777777778,1,0,11,149710,27055,0.02011065,22.2680568695068,11
+480,32,"Parallel workers","final_answer 24",135,135,135,1,1,1,24,85029,2884,0.0202185,12.0335578918457,NA
+480,32,"Parallel workers, small model","final_answer 24",135,135,135,1,1,1,24,85213,2884,0.01016445,7.9530680179596,NA
+20,33,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3484,2816,0.0008238,2.1953501701355,NA
+20,33,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4070,2876,0.00092805,3.49396300315857,2
+20,33,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3582,2816,0.0008826,2.41840100288391,NA
+20,33,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3536,2816,0.0004275,1.73840498924255,NA
+80,33,"One call, everything in the prompt","final_answer",30,30,30,1,1,1,1,12627,10798,0.0029898,6.13097500801086,NA
+80,33,"One agent, reads in batches","final_answer",30,30,30,1,1,1,5,31728,10955,0.00676695,13.5435879230499,5
+80,33,"Parallel workers","final_answer 4",30,30,30,1,1,1,4,14373,2862,0.00350835,3.9563889503479,NA
+80,33,"Parallel workers, small model","final_answer 4",30,30,30,1,1,1,4,14636,2862,0.001833075,3.16585111618042,NA
+240,33,"One call, everything in the prompt","final_answer",63,63,63,1,1,1,1,37109,31860,0.00878355,16.6427991390228,NA
+240,33,"One agent, reads in batches","final_answer",63,39,39,0.619047619047619,1,0,8,78763,19019,0.01188525,25.6863889694214,9
+240,33,"Parallel workers","final_answer 12",63,63,63,1,1,1,12,42627,2875,0.0102249,6.35229516029358,NA
+240,33,"Parallel workers, small model","final_answer 12",63,63,63,1,1,1,12,41859,2875,0.00488205,4.1203830242157,NA
+480,33,"One call, everything in the prompt","final_answer",131,131,130,0.99236641221374,0.99236641221374,0,1,75051,63621,0.01822155,37.00714802742,NA
+480,33,"One agent, reads in batches","final_answer",131,38,38,0.290076335877863,1,0,8,78371,16365,0.01334295,32.8526239395142,8
+480,33,"Parallel workers","final_answer 24",131,131,131,1,1,1,24,84783,2879,0.0201711,11.6983749866486,NA
+480,33,"Parallel workers, small model","final_answer 24",131,131,131,1,1,1,24,84639,2879,0.01003275,7.33126592636108,NA
+20,34,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3432,2844,0.0007791,1.98873996734619,NA
+20,34,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,3979,2903,0.00085995,2.75051188468933,2
+20,34,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3458,2844,0.0007947,2.04020285606384,NA
+20,34,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3567,2844,0.00043005,1.27255296707153,NA
+80,34,"One call, everything in the prompt","final_answer",29,29,29,1,1,1,1,12746,10723,0.00304155,6.48781108856201,NA
+80,34,"One agent, reads in batches","final_answer",29,16,16,0.551724137931034,1,0,3,11074,5567,0.00266505,6.45663595199585,3
+80,34,"Parallel workers","final_answer 4",29,29,29,1,1,1,4,14227,2848,0.0034203,4.28735995292664,NA
+80,34,"Parallel workers, small model","final_answer 4",29,30,29,1,0.966666666666667,0,4,14669,2848,0.00184275,2.95552515983582,NA
+240,34,"One call, everything in the prompt","final_answer",65,63,63,0.969230769230769,1,0,1,39074,31833,0.00996345,20.8729209899902,NA
+240,34,"One agent, reads in batches","final_answer",65,26,26,0.4,1,0,7,53603,13592,0.01026825,17.4883441925049,6
+240,34,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42426,2864,0.0101052,5.5603301525116,NA
+240,34,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,42771,2864,0.0051561,4.53958916664124,NA
+480,34,"One call, everything in the prompt","final_answer",125,123,123,0.984,1,0,1,73670,63758,0.017352,32.3411209583282,NA
+480,34,"One agent, reads in batches","final_answer",125,34,34,0.272,1,0,8,76539,16335,0.01433865,23.8386840820312,7
+480,34,"Parallel workers","final_answer 24",125,125,125,1,1,1,24,84378,2887,0.01988715,12.7300908565521,NA
+480,34,"Parallel workers, small model","final_answer 24",125,124,124,0.992,1,0,24,85203,2887,0.010181475,7.66054010391235,NA
+20,35,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3491,2822,0.0008208,1.8577721118927,NA
+20,35,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,3943,2882,0.00086385,2.33818411827087,2
+20,35,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3427,2822,0.0007824,2.34542202949524,NA
+20,35,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3564,2822,0.0004323,1.84933805465698,NA
+80,35,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12631,10822,0.00295365,5.71177101135254,NA
+80,35,"One agent, reads in batches","final_answer",23,23,23,1,1,1,6,40311,11014,0.0083175,16.2715399265289,5
+80,35,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14177,2907,0.0033714,3.58891296386719,NA
+80,35,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14715,2907,0.0018471,3.98418712615967,NA
+240,35,"One call, everything in the prompt","final_answer",55,57,55,1,0.964912280701754,0,1,38430,31903,0.009573,19.9134337902069,NA
+240,35,"One agent, reads in batches","final_answer",55,25,25,0.454545454545455,1,0,7,58957,16356,0.00955305,22.0204291343689,8
+240,35,"Parallel workers","final_answer 12",55,55,55,1,1,1,12,42331,2894,0.01004415,6.9584379196167,NA
+240,35,"Parallel workers, small model","final_answer 12",55,55,55,1,1,1,12,42405,2894,0.005044275,5.29750895500183,NA
+480,35,"One call, everything in the prompt","final_answer",125,122,118,0.944,0.967213114754098,0,1,72777,63746,0.0123693,60.6026978492737,NA
+480,35,"One agent, reads in batches","final_answer",125,28,28,0.224,1,0,7,60783,16304,0.0096933,16.2474682331085,7
+480,35,"Parallel workers","final_answer 24",125,125,125,1,1,1,24,84820,2886,0.0201453,11.6746208667755,NA
+480,35,"Parallel workers, small model","final_answer 24",125,125,125,1,1,1,24,84515,2886,0.00998115,7.76966905593872,NA
+20,36,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3520,2861,0.00082605,1.98709416389465,NA
+20,36,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4296,2920,0.0010635,3.15782809257507,2
+20,36,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3467,2861,0.00079425,2.13743901252747,NA
+20,36,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3696,2861,0.000465825,1.43364596366882,NA
+80,36,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12742,10780,0.00302565,6.31303381919861,NA
+80,36,"One agent, reads in batches","final_answer",18,18,18,1,1,1,6,43089,11042,0.0087945,21.4157299995422,6
+80,36,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,14417,2869,0.0035208,3.56064987182617,NA
+80,36,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,13896,2869,0.0016041,2.39459109306335,NA
+240,36,"One call, everything in the prompt","final_answer",68,67,66,0.970588235294118,0.985074626865672,0,1,37578,31995,0.009033,36.29789686203,NA
+240,36,"One agent, reads in batches","final_answer",68,0,0,0,NA,0,10,124248,24409,0.0183483,29.2734370231628,11
+240,36,"Parallel workers","final_answer 12",68,68,68,1,1,1,12,42424,2875,0.010095,5.78469014167786,NA
+240,36,"Parallel workers, small model","final_answer 12",68,68,68,1,1,1,12,43210,2875,0.0052833,4.48607301712036,NA
+480,36,"One call, everything in the prompt","final_answer",126,118,115,0.912698412698413,0.974576271186441,0,1,74732,63798,0.01348035,94.6419739723206,NA
+480,36,"One agent, reads in batches","final_answer",126,24,24,0.19047619047619,1,0,7,59848,13643,0.0110094,19.6453130245209,6
+480,36,"Parallel workers","final_answer 24",126,126,126,1,1,1,24,85083,2891,0.0202842,10.3335847854614,NA
+480,36,"Parallel workers, small model","final_answer 24",126,126,126,1,1,1,24,85061,2891,0.0101355,7.66789889335632,NA
+20,37,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3557,2833,0.000855,2.1048641204834,NA
+20,37,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4117,2893,0.00094365,2.92447805404663,2
+20,37,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3577,2833,0.000867,2.37510895729065,NA
+20,37,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3844,2833,0.0005136,1.99427700042725,NA
+80,37,"One call, everything in the prompt","final_answer",29,29,29,1,1,1,1,13219,10841,0.00330105,7.17164897918701,NA
+80,37,"One agent, reads in batches","final_answer",29,29,29,1,1,1,5,30909,11140,0.0059562,24.2719449996948,6
+80,37,"Parallel workers","final_answer 4",29,29,29,1,1,1,4,14291,2882,0.0034344,3.72751379013062,NA
+80,37,"Parallel workers, small model","final_answer 4",29,29,29,1,1,1,4,13976,2882,0.0016227,2.18435406684875,NA
+240,37,"One call, everything in the prompt","final_answer",64,64,63,0.984375,0.984375,0,1,37081,31948,0.00874785,17.6127068996429,NA
+240,37,"One agent, reads in batches","final_answer",64,45,45,0.703125,1,0,11,145128,24398,0.02098305,28.8524851799011,10
+240,37,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42515,2875,0.0101388,5.90730094909668,NA
+240,37,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,42104,2875,0.0049461,4.55042004585266,NA
+480,37,"One call, everything in the prompt","final_answer",127,117,113,0.889763779527559,0.965811965811966,0,1,74315,63711,0.0177399,34.6010909080505,NA
+480,37,"One agent, reads in batches","final_answer",127,40,40,0.31496062992126,1,0,8,78658,18985,0.01330095,18.6693949699402,8
+480,37,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,85228,2885,0.02037885,10.9669609069824,NA
+480,37,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,85583,2885,0.010295925,7.15333890914917,NA
+20,38,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3474,2872,0.00079845,2.07858204841614,NA
+20,38,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4013,2932,0.0008937,2.28651714324951,2
+20,38,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3542,2872,0.00083925,1.89172387123108,NA
+20,38,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3472,2872,0.000398625,1.83648586273193,NA
+80,38,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,13018,10791,0.00320385,7.05457401275635,NA
+80,38,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,29796,11019,0.00555015,14.2184810638428,6
+80,38,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,14025,2866,0.0032982,3.44118094444275,NA
+80,38,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,13956,2866,0.0016284,2.18986511230469,NA
+240,38,"One call, everything in the prompt","final_answer",66,66,66,1,1,1,1,37893,31888,0.0092373,18.904629945755,NA
+240,38,"One agent, reads in batches","final_answer",66,57,57,0.863636363636364,1,0,12,178542,29641,0.02584875,28.148136138916,12
+240,38,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42308,2881,0.01001685,6.28450012207031,NA
+240,38,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,42107,2881,0.004948125,4.26252102851868,NA
+480,38,"One call, everything in the prompt","final_answer",129,120,118,0.914728682170543,0.983333333333333,0,2,149485,63910,0.03147225,166.465357780457,NA
+480,38,"One agent, reads in batches","final_answer",129,48,48,0.372093023255814,1,0,10,126338,24394,0.0180345,36.0335838794708,11
+480,38,"Parallel workers","final_answer 24",129,129,129,1,1,1,24,85018,2878,0.0202977,11.5665168762207,NA
+480,38,"Parallel workers, small model","final_answer 24",129,129,129,1,1,1,24,85286,2878,0.01021965,7.29352188110352,NA
+20,39,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3492,2839,0.00082275,2.77657294273376,NA
+20,39,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4003,2898,0.0009012,2.55394411087036,2
+20,39,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3481,2839,0.00081615,3.284991979599,NA
+20,39,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3467,2839,0.000403875,1.13414001464844,NA
+80,39,"One call, everything in the prompt","final_answer",26,26,26,1,1,1,1,13020,10810,0.00318705,6.6408839225769,NA
+80,39,"One agent, reads in batches","final_answer",26,26,26,1,1,1,5,30985,10968,0.0063285,11.4485490322113,5
+80,39,"Parallel workers","final_answer 4",26,26,26,1,1,1,4,14339,2878,0.0034686,4.42198705673218,NA
+80,39,"Parallel workers, small model","final_answer 4",26,26,26,1,1,1,4,14019,2878,0.0016383,2.91987299919128,NA
+240,39,"One call, everything in the prompt","final_answer",74,74,73,0.986486486486487,0.986486486486487,0,1,37682,31946,0.00909495,20.7951109409332,NA
+240,39,"One agent, reads in batches","final_answer",74,55,55,0.743243243243243,1,0,11,151556,24379,0.0227727,34.0848979949951,10
+240,39,"Parallel workers","final_answer 12",74,74,74,1,1,1,12,42466,2879,0.0100959,6.82601094245911,NA
+240,39,"Parallel workers, small model","final_answer 12",74,74,74,1,1,1,12,42174,2879,0.00496035,3.77494287490845,NA
+480,39,"One call, everything in the prompt","final_answer",134,128,125,0.932835820895522,0.9765625,0,2,150563,63743,0.0321972,74.4174149036407,NA
+480,39,"One agent, reads in batches","max_tokens",134,0,0,0,NA,0,21,525400,38504,0.0811383,206.002873897552,15
+480,39,"Parallel workers","final_answer 24",134,134,134,1,1,1,24,85252,2882,0.0203955,10.2617671489716,NA
+480,39,"Parallel workers, small model","final_answer 24",134,134,134,1,1,1,24,85117,2882,0.01015725,7.08817601203918,NA
+20,40,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3462,2841,0.00079665,2.02574491500854,NA
+20,40,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4053,2901,0.0009231,2.4612410068512,2
+20,40,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3489,2841,0.00081285,2.00689888000488,NA
+20,40,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3806,2841,0.000501525,2.24358797073364,NA
+80,40,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12657,10770,0.002967,6.15617799758911,NA
+80,40,"One agent, reads in batches","final_answer",19,19,19,1,1,1,5,30787,10998,0.00572145,16.235466003418,6
+80,40,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14266,2860,0.00342255,4.27235007286072,NA
+80,40,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14157,2860,0.001678575,3.25418090820312,NA
+240,40,"One call, everything in the prompt","final_answer",64,62,62,0.96875,1,0,1,38916,31930,0.0098358,21.9572260379791,NA
+240,40,"One agent, reads in batches","final_answer",64,44,44,0.6875,1,0,8,79346,18934,0.0144495,19.6721169948578,8
+240,40,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42611,2868,0.01018335,6.55856895446777,NA
+240,40,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,42226,2868,0.004976175,4.06287813186646,NA
+480,40,"One call, everything in the prompt","final_answer",117,111,110,0.94017094017094,0.990990990990991,0,1,73528,63703,0.01726185,33.5314519405365,NA
+480,40,"One agent, reads in batches","final_answer",117,32,32,0.273504273504274,1,0,9,99763,21694,0.01454055,18.6211428642273,9
+480,40,"Parallel workers","final_answer 24",117,117,117,1,1,1,24,84999,2894,0.0202356,11.1703581809998,NA
+480,40,"Parallel workers, small model","final_answer 24",117,117,117,1,1,1,24,86264,2894,0.0104973,8.22767806053162,NA
+20,41,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3680,2864,0.00092205,2.37273216247559,NA
+20,41,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4127,2924,0.0009813,2.86383700370789,2
+20,41,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3651,2864,0.00090465,2.42341613769531,NA
+20,41,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3507,2864,0.000409125,1.03084301948547,NA
+80,41,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,12680,10762,0.00300645,6.14005494117737,NA
+80,41,"One agent, reads in batches","final_answer",22,22,22,1,1,1,5,30733,10920,0.00563685,10.7344279289246,5
+80,41,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,14191,2859,0.0034032,3.26730108261108,NA
+80,41,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14107,2859,0.0016764,2.66115283966064,NA
+240,41,"One call, everything in the prompt","final_answer",53,52,52,0.981132075471698,1,0,1,36039,31855,0.00815685,14.6180250644684,NA
+240,41,"One agent, reads in batches","final_answer",53,29,29,0.547169811320755,1,0,8,80352,18937,0.0137664,20.6658179759979,8
+240,41,"Parallel workers","final_answer 12",53,53,53,1,1,1,12,42531,2872,0.0101826,5.6779990196228,NA
+240,41,"Parallel workers, small model","final_answer 12",53,53,53,1,1,1,12,42388,2872,0.0050484,3.80661416053772,NA
+480,41,"One call, everything in the prompt","final_answer",105,100,98,0.933333333333333,0.98,0,1,74326,63626,0.01777935,33.4641010761261,NA
+480,41,"One agent, reads in batches","final_answer",105,51,51,0.485714285714286,1,0,12,177722,29684,0.0229524,22.4065480232239,12
+480,41,"Parallel workers","final_answer 24",105,105,105,1,1,1,24,84686,2912,0.02008185,11.4807040691376,NA
+480,41,"Parallel workers, small model","final_answer 24",105,105,105,1,1,1,24,84513,2891,0.00999135,6.72947883605957,NA
+20,42,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3541,2866,0.0008409,2.10305213928223,NA
+20,42,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4072,2925,0.00093135,2.54441905021667,2
+20,42,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3503,2866,0.0008181,1.98116087913513,NA
+20,42,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3555,2866,0.00042465,1.2774178981781,NA
+80,42,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,12534,10869,0.0028878,11.7942111492157,NA
+80,42,"One agent, reads in batches","final_answer",22,22,22,1,1,1,6,44512,11069,0.00844035,20.8489198684692,6
+80,42,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,14052,2879,0.0033126,3.37870407104492,NA
+80,42,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14215,2879,0.0017052,2.45485901832581,NA
+240,42,"One call, everything in the prompt","final_answer",74,74,74,1,1,1,1,39724,31853,0.0103323,22.2927529811859,NA
+240,42,"One agent, reads in batches","final_answer",74,67,67,0.905405405405405,1,0,13,211570,29730,0.02981895,47.3932189941406,13
+240,42,"Parallel workers","final_answer 12",74,74,74,1,1,1,12,42515,2868,0.01013745,6.25935006141663,NA
+240,42,"Parallel workers, small model","final_answer 12",74,74,74,1,1,1,12,42448,2868,0.005048625,4.33112597465515,NA
+480,42,"One call, everything in the prompt","final_answer",120,106,105,0.875,0.990566037735849,0,1,73935,63685,0.01752765,32.971559047699,NA
+480,42,"One agent, reads in batches","final_answer",120,33,33,0.275,1,0,7,60770,16284,0.009519,17.9637398719788,7
+480,42,"Parallel workers","final_answer 24",120,120,120,1,1,1,24,84573,2899,0.0198288,12.1408340930939,NA
+480,42,"Parallel workers, small model","final_answer 24",120,120,120,1,1,1,24,85530,2899,0.0102879,8.24137306213379,NA
+20,43,"One call, everything in the prompt","final_answer",10,10,10,1,1,1,1,3650,2832,0.0009171,2.46236705780029,NA
+20,43,"One agent, reads in batches","final_answer",10,10,10,1,1,1,2,4194,2892,0.00101535,2.81002593040466,2
+20,43,"Parallel workers","final_answer 1",10,10,10,1,1,1,1,3691,2832,0.0009417,2.38583207130432,NA
+20,43,"Parallel workers, small model","final_answer 1",10,10,10,1,1,1,1,3607,2832,0.00044565,1.48091602325439,NA
+80,43,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,12455,10766,0.00285075,5.31449508666992,NA
+80,43,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,31697,10994,0.005718,16.9092609882355,6
+80,43,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,14294,2860,0.0034443,3.61086201667786,NA
+80,43,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,14606,2860,0.00181575,3.09302997589111,NA
+240,43,"One call, everything in the prompt","final_answer",66,66,65,0.984848484848485,0.984848484848485,0,1,36911,32064,0.0085905,33.7427449226379,NA
+240,43,"One agent, reads in batches","final_answer",66,31,31,0.46969696969697,1,0,10,123711,19129,0.0199557,43.7362329959869,9
+240,43,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42566,2883,0.0101571,6.98906207084656,NA
+240,43,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,41822,2883,0.00484575,3.95137500762939,NA
+480,43,"One call, everything in the prompt","final_answer",123,123,123,1,1,1,2,149531,63651,0.0315978,67.9669449329376,NA
+480,43,"One agent, reads in batches","final_answer",123,28,28,0.227642276422764,1,0,7,59986,16298,0.01064835,15.5438978672028,7
+480,43,"Parallel workers","final_answer 24",123,123,123,1,1,1,24,85021,2874,0.020286,10.8050029277802,NA
+480,43,"Parallel workers, small model","final_answer 24",123,123,123,1,1,1,24,84564,2874,0.0099963,7.92912912368774,NA
+20,44,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3455,2834,0.00080145,2.39573788642883,NA
+20,44,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4009,2893,0.0009249,2.04010605812073,2
+20,44,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3472,2834,0.00081165,1.90490198135376,NA
+20,44,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3680,2834,0.000468225,1.54289817810059,NA
+80,44,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12627,10794,0.00295935,6.08214211463928,NA
+80,44,"One agent, reads in batches","final_answer",23,23,23,1,1,1,8,69092,11126,0.0129288,33.855978012085,6
+80,44,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14166,2878,0.0033729,3.77693700790405,NA
+80,44,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14218,2878,0.00170205,2.50122308731079,NA
+240,44,"One call, everything in the prompt","final_answer",65,65,65,1,1,1,1,36640,31913,0.0084873,15.9302840232849,NA
+240,44,"One agent, reads in batches","final_answer",65,44,44,0.676923076923077,1,0,10,125657,21745,0.021639,31.34974193573,9
+240,44,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42864,2882,0.01035225,6.38254499435425,NA
+240,44,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,42680,2882,0.005120925,4.45182085037231,NA
+480,44,"One call, everything in the prompt","final_answer",132,127,127,0.962121212121212,1,0,2,150720,63723,0.0322896,107.05694103241,NA
+480,44,"One agent, reads in batches","final_answer",132,44,44,0.333333333333333,1,0,10,123398,24428,0.0153909,30.3266549110413,11
+480,44,"Parallel workers","final_answer 24",132,132,132,1,1,1,24,84391,2895,0.01988655,11.2234950065613,NA
+480,44,"Parallel workers, small model","final_answer 24",132,132,132,1,1,1,24,85296,2895,0.010214775,7.39276480674744,NA
+20,45,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3457,2828,0.00079635,2.27257299423218,NA
+20,45,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,3996,2888,0.0008724,2.38534998893738,2
+20,45,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3405,2828,0.00076515,1.8048050403595,NA
+20,45,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3560,2828,0.000429075,1.82949590682983,NA
+80,45,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12509,10725,0.0029052,5.92792797088623,NA
+80,45,"One agent, reads in batches","final_answer",16,16,16,1,1,1,5,31090,10883,0.0064119,11.8712060451508,5
+80,45,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,13974,2848,0.00327435,3.89246296882629,NA
+80,45,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,14118,2848,0.001680375,2.9509289264679,NA
+240,45,"One call, everything in the prompt","final_answer",70,69,69,0.985714285714286,1,0,1,37251,32014,0.00882645,17.1272251605988,NA
+240,45,"One agent, reads in batches","final_answer",70,55,55,0.785714285714286,1,0,14,246885,32539,0.0361539,61.0681538581848,14
+240,45,"Parallel workers","final_answer 12",70,70,70,1,1,1,12,42855,2931,0.01012095,8.33563494682312,NA
+240,45,"Parallel workers, small model","final_answer 12",70,70,70,1,1,1,12,42742,2885,0.0051258,5.13826704025269,NA
+480,45,"One call, everything in the prompt","final_answer",126,123,119,0.944444444444444,0.967479674796748,0,1,74146,63513,0.01771455,34.820827960968,NA
+480,45,"One agent, reads in batches","final_answer",126,30,30,0.238095238095238,1,0,6,43360,13612,0.00731385,10.8282408714294,6
+480,45,"Parallel workers","final_answer 24",126,126,126,1,1,1,24,85256,2870,0.0204717,10.5485019683838,NA
+480,45,"Parallel workers, small model","final_answer 24",126,126,126,1,1,1,24,84397,2870,0.00997815,7.90107703208923,NA
+20,46,"One call, everything in the prompt","final_answer",1,1,1,1,1,1,1,3463,2852,0.00079005,2.10094499588013,NA
+20,46,"One agent, reads in batches","final_answer",1,1,1,1,1,1,2,4049,2911,0.0009135,2.44201993942261,2
+20,46,"Parallel workers","final_answer 1",1,1,1,1,1,1,1,3736,2852,0.00095385,2.71379089355469,NA
+20,46,"Parallel workers, small model","final_answer 1",1,1,1,1,1,1,1,3376,2852,0.000368925,2.04430508613586,NA
+80,46,"One call, everything in the prompt","final_answer",26,26,26,1,1,1,1,12854,10765,0.00310995,6.3401370048523,NA
+80,46,"One agent, reads in batches","final_answer",26,26,26,1,1,1,5,33617,10922,0.00791985,18.9349160194397,5
+80,46,"Parallel workers","final_answer 4",26,26,26,1,1,1,4,13923,2868,0.0032415,3.57751297950745,NA
+80,46,"Parallel workers, small model","final_answer 4",26,26,26,1,1,1,4,13993,2868,0.00164175,2.373379945755,NA
+240,46,"One call, everything in the prompt","final_answer",70,70,70,1,1,1,1,37791,31903,0.00916125,18.3700060844421,NA
+240,46,"One agent, reads in batches","final_answer",70,33,33,0.471428571428571,1,0,7,59561,16254,0.0102618,13.7106258869171,7
+240,46,"Parallel workers","final_answer 12",70,70,70,1,1,1,13,45771,2903,0.01075425,6.03282403945923,NA
+240,46,"Parallel workers, small model","final_answer 12",70,70,70,1,1,1,12,42960,2873,0.0051966,4.68712902069092,NA
+480,46,"One call, everything in the prompt","final_answer",124,119,117,0.943548387096774,0.983193277310924,0,3,225759,63763,0.05044185,104.83818602562,NA
+480,46,"One agent, reads in batches","final_answer",124,30,30,0.241935483870968,1,0,7,60108,16314,0.00886875,13.9330830574036,7
+480,46,"Parallel workers","final_answer 24",124,124,124,1,1,1,24,85454,2879,0.020535,11.2078130245209,NA
+480,46,"Parallel workers, small model","final_answer 24",124,124,124,1,1,1,24,86047,2879,0.0104358,8.33629393577576,NA
+20,47,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3490,2863,0.0008121,1.80632495880127,NA
+20,47,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,3962,2923,0.00086715,2.09716200828552,2
+20,47,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3450,2863,0.0007881,2.13841104507446,NA
+20,47,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3440,2863,0.00039105,1.01401400566101,NA
+80,47,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12746,10752,0.0030357,6.23311400413513,NA
+80,47,"One agent, reads in batches","final_answer",16,16,16,1,1,1,6,39887,11019,0.00801645,18.0153260231018,6
+80,47,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,13982,2873,0.00326745,3.08332800865173,NA
+80,47,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,13975,2873,0.001631625,2.49539089202881,NA
+240,47,"One call, everything in the prompt","final_answer",74,73,73,0.986486486486487,1,0,1,38331,31991,0.0094776,19.4688930511475,NA
+240,47,"One agent, reads in batches","final_answer",74,43,43,0.581081081081081,1,0,9,99083,21648,0.0139167,16.3955960273743,9
+240,47,"Parallel workers","final_answer 12",74,74,74,1,1,1,12,42580,2944,0.0101337,7.55101490020752,NA
+240,47,"Parallel workers, small model","final_answer 12",74,74,74,1,1,1,12,42917,2877,0.005179875,3.92793202400208,NA
+480,47,"One call, everything in the prompt","final_answer",127,122,121,0.952755905511811,0.991803278688525,0,1,73087,63427,0.0170778,31.359325170517,NA
+480,47,"One agent, reads in batches","final_answer",127,28,28,0.220472440944882,1,0,7,59996,16242,0.010935,14.8122730255127,7
+480,47,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,84629,2873,0.02009415,10.8671088218689,NA
+480,47,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,84987,2873,0.010154475,7.46934700012207,NA
+20,48,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3499,2842,0.00082155,2.98502397537231,NA
+20,48,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4068,2902,0.0009156,2.44997096061707,2
+20,48,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3470,2842,0.00080415,1.94531798362732,NA
+20,48,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3485,2842,0.000406575,1.24936485290527,NA
+80,48,"One call, everything in the prompt","final_answer",25,25,25,1,1,1,1,12570,10820,0.0029256,5.56979608535767,NA
+80,48,"One agent, reads in batches","final_answer",25,19,19,0.76,1,0,4,20964,8305,0.00501705,11.135509967804,4
+80,48,"Parallel workers","final_answer 4",25,25,25,1,1,1,4,14128,2874,0.00335055,3.3179988861084,NA
+80,48,"Parallel workers, small model","final_answer 4",25,25,25,1,1,1,4,14204,2874,0.001698075,2.5319938659668,NA
+240,48,"One call, everything in the prompt","final_answer",70,70,70,1,1,1,1,39026,31883,0.0099225,20.7482240200043,NA
+240,48,"One agent, reads in batches","final_answer",70,57,57,0.814285714285714,1,0,12,167240,26960,0.0274308,30.9815020561218,11
+240,48,"Parallel workers","final_answer 12",70,70,70,1,1,1,12,42605,2867,0.01020045,6.24565196037292,NA
+240,48,"Parallel workers, small model","final_answer 12",70,70,70,1,1,1,12,42925,2867,0.005196225,4.04528617858887,NA
+480,48,"One call, everything in the prompt","final_answer",114,109,109,0.956140350877193,1,0,2,149853,63674,0.0318243,68.8636341094971,NA
+480,48,"One agent, reads in batches","final_answer",114,24,24,0.210526315789474,1,0,6,43908,13630,0.0082446,12.1615588665009,6
+480,48,"Parallel workers","final_answer 24",114,114,114,1,1,1,24,84576,2921,0.019839,10.8707299232483,NA
+480,48,"Parallel workers, small model","final_answer 24",114,114,114,1,1,1,24,84139,2890,0.009877125,6.52384996414185,NA
+20,49,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3546,2869,0.0008448,2.18370509147644,NA
+20,49,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4023,2998,0.00085845,3.99351787567139,3
+20,49,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3458,2869,0.000792,2.04213809967041,NA
+20,49,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3578,2869,0.000432,1.62540197372437,NA
+80,49,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12480,10814,0.00287025,5.69103002548218,NA
+80,49,"One agent, reads in batches","final_answer",19,19,19,1,1,1,5,30835,10972,0.0060036,11.689532995224,5
+80,49,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14106,2891,0.003336,3.26012396812439,NA
+80,49,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14042,2891,0.0016488,2.67512083053589,NA
+240,49,"One call, everything in the prompt","final_answer",69,70,69,1,0.985714285714286,0,1,36852,32000,0.006393,31.5054800510406,NA
+240,49,"One agent, reads in batches","final_answer",69,55,55,0.797101449275362,1,0,12,181404,27041,0.033066,43.2969388961792,11
+240,49,"Parallel workers","final_answer 12",69,69,69,1,1,1,12,42330,2906,0.0100422,6.1477689743042,NA
+240,49,"Parallel workers, small model","final_answer 12",69,69,69,1,1,1,12,42495,2906,0.0050706,4.29597282409668,NA
+480,49,"One call, everything in the prompt","final_answer",145,133,133,0.917241379310345,1,0,1,72886,63538,0.01690815,31.2388060092926,NA
+480,49,"One agent, reads in batches","final_answer",145,41,41,0.282758620689655,1,0,8,79060,18924,0.01308315,17.9433350563049,8
+480,49,"Parallel workers","final_answer 24",145,145,145,1,1,1,24,84906,2879,0.0202113,10.7344350814819,NA
+480,49,"Parallel workers, small model","final_answer 24",145,145,145,1,1,1,24,86178,2879,0.01048725,7.69462394714355,NA
+20,50,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3483,2843,0.00080295,1.97835111618042,NA
+20,50,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,4062,2902,0.0009414,2.34214091300964,2
+20,50,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3521,2843,0.00082575,1.93054008483887,NA
+20,50,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3443,2843,0.000389475,2.16611003875732,NA
+80,50,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12836,10729,0.0031005,6.41338300704956,NA
+80,50,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,31148,10957,0.0064242,20.4615008831024,6
+80,50,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14309,2856,0.00330165,3.56310105323792,NA
+80,50,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14321,2856,0.001740825,2.917564868927,NA
+240,50,"One call, everything in the prompt","final_answer",55,53,53,0.963636363636364,1,0,1,36837,31974,0.0085812,33.7324090003967,NA
+240,50,"One agent, reads in batches","final_answer",55,17,17,0.309090909090909,1,0,5,30336,10915,0.00589305,10.0223870277405,5
+240,50,"Parallel workers","final_answer 12",55,55,55,1,1,1,12,41994,2881,0.00983025,7.25246596336365,NA
+240,50,"Parallel workers, small model","final_answer 12",55,55,55,1,1,1,12,42279,2881,0.005000625,4.08099985122681,NA
+480,50,"One call, everything in the prompt","final_answer",128,123,122,0.953125,0.991869918699187,0,1,74846,63777,0.0180135,66.6263148784637,NA
+480,50,"One agent, reads in batches","final_answer",128,35,35,0.2734375,1,0,8,78562,16328,0.01384125,22.2995579242706,7
+480,50,"Parallel workers","final_answer 24",128,128,128,1,1,1,24,85193,2941,0.02031105,10.9428939819336,NA
+480,50,"Parallel workers, small model","final_answer 24",128,128,128,1,1,1,24,84322,2901,0.00990705,6.95313096046448,NA
+20,51,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3445,2845,0.00078735,1.82866382598877,NA
+20,51,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4045,2905,0.0009384,2.12514901161194,2
+20,51,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3564,2845,0.00085875,2.13730883598328,NA
+20,51,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3498,2845,0.000409575,1.31739497184753,NA
+80,51,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12801,10771,0.0030651,7.1608669757843,NA
+80,51,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30745,10929,0.00558525,10.1234841346741,5
+80,51,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14297,2856,0.00345285,5.22151184082031,NA
+80,51,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14440,2856,0.001769325,2.67871999740601,NA
+240,51,"One call, everything in the prompt","final_answer",83,80,80,0.963855421686747,1,0,1,37409,31937,0.00894465,17.9555859565735,NA
+240,51,"One agent, reads in batches","final_answer",83,31,31,0.373493975903614,1,0,6,44058,13647,0.00822105,12.5123701095581,6
+240,51,"Parallel workers","final_answer 12",83,83,83,1,1,1,12,43193,2875,0.0105456,6.22982287406921,NA
+240,51,"Parallel workers, small model","final_answer 12",83,83,83,1,1,1,12,42987,2875,0.005211,4.92534422874451,NA
+480,51,"One call, everything in the prompt","final_answer",123,118,118,0.959349593495935,1,0,1,74620,63649,0.01790445,37.8162169456482,NA
+480,51,"One agent, reads in batches","final_answer",123,40,40,0.32520325203252,1,0,9,100044,21635,0.01571865,19.9491748809814,9
+480,51,"Parallel workers","final_answer 24",123,123,123,1,1,1,24,85126,2869,0.0202992,11.9972169399261,NA
+480,51,"Parallel workers, small model","final_answer 24",123,123,123,1,1,1,24,85921,2869,0.0103881,8.87852311134338,NA
+20,52,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3628,2844,0.00089625,2.49849486351013,NA
+20,52,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4112,2904,0.0009777,2.28180885314941,2
+20,52,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3643,2844,0.00090525,2.09307384490967,NA
+20,52,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3504,2844,0.000410925,1.32921195030212,NA
+80,52,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12469,10870,0.00284835,5.92020201683044,NA
+80,52,"One agent, reads in batches","final_answer",19,19,19,1,1,1,5,31722,11028,0.00670785,12.3792910575867,5
+80,52,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,13995,2883,0.0032541,3.89468383789062,NA
+80,52,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14264,2883,0.00170775,2.5327639579773,NA
+240,52,"One call, everything in the prompt","final_answer",70,70,70,1,1,1,1,37275,31978,0.00885795,17.0742452144623,NA
+240,52,"One agent, reads in batches","final_answer",70,29,29,0.414285714285714,1,0,8,72352,13805,0.0140022,30.9602890014648,7
+240,52,"Parallel workers","final_answer 12",70,70,70,1,1,1,12,43099,2892,0.0104829,5.81370401382446,NA
+240,52,"Parallel workers, small model","final_answer 12",70,70,70,1,1,1,12,42252,2892,0.00498735,3.95783114433289,NA
+480,52,"One call, everything in the prompt","final_answer",137,136,132,0.963503649635037,0.970588235294118,0,1,73739,63678,0.0173628,68.1611049175262,NA
+480,52,"One agent, reads in batches","final_answer",137,34,34,0.248175182481752,1,0,8,78746,19047,0.01127445,24.1370270252228,9
+480,52,"Parallel workers","final_answer 24",137,137,137,1,1,1,24,84767,2881,0.0200946,9.95910382270813,NA
+480,52,"Parallel workers, small model","final_answer 24",137,137,137,1,1,1,24,85961,2881,0.0104055,7.23705101013184,NA
+20,53,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3470,2861,0.00079335,1.77247786521912,NA
+20,53,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4153,2921,0.0009558,2.76577401161194,2
+20,53,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3560,2861,0.00084735,1.98615002632141,NA
+20,53,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3423,2861,0.000382575,1.15092301368713,NA
+80,53,"One call, everything in the prompt","final_answer",25,25,25,1,1,1,1,12767,10835,0.00303255,6.57605504989624,NA
+80,53,"One agent, reads in batches","final_answer",25,25,25,1,1,1,5,30577,10993,0.00581235,10.1905860900879,5
+80,53,"Parallel workers","final_answer 4",25,25,25,1,1,1,4,14206,2883,0.0033861,3.44201111793518,NA
+80,53,"Parallel workers, small model","final_answer 4",25,25,25,1,1,1,4,14442,2883,0.00176385,2.99738812446594,NA
+240,53,"One call, everything in the prompt","final_answer",54,54,54,1,1,1,1,36357,31971,0.00830805,15.1230368614197,NA
+240,53,"One agent, reads in batches","final_answer",54,39,39,0.722222222222222,1,0,13,196189,24591,0.0324099,69.007089138031,11
+240,53,"Parallel workers","final_answer 12",54,54,54,1,1,1,12,42568,2877,0.0101652,6.69906997680664,NA
+240,53,"Parallel workers, small model","final_answer 12",54,54,54,1,1,1,12,42113,2877,0.0049461,3.77560305595398,NA
+480,53,"One call, everything in the prompt","final_answer",148,141,139,0.939189189189189,0.985815602836879,0,2,149837,63594,0.0317436,67.2983968257904,NA
+480,53,"One agent, reads in batches","final_answer",148,28,28,0.189189189189189,1,0,6,43991,13604,0.00827055,11.7533559799194,6
+480,53,"Parallel workers","final_answer 24",148,148,148,1,1,1,24,85346,2882,0.0204429,11.3707129955292,NA
+480,53,"Parallel workers, small model","final_answer 24",148,148,148,1,1,1,24,85382,2882,0.01023225,7.50073194503784,NA
+20,54,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3538,2847,0.00084495,1.952712059021,NA
+20,54,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4030,2906,0.000912,2.23210406303406,2
+20,54,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3555,2847,0.00085515,2.07080411911011,NA
+20,54,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3417,2847,0.000386175,1.2885479927063,NA
+80,54,"One call, everything in the prompt","final_answer",20,20,20,1,1,1,1,12697,10759,0.0030171,5.96008896827698,NA
+80,54,"One agent, reads in batches","final_answer",20,20,20,1,1,1,5,31484,11058,0.0066366,23.8671131134033,6
+80,54,"Parallel workers","final_answer 4",20,20,20,1,1,1,4,14371,2880,0.00351165,3.4569787979126,NA
+80,54,"Parallel workers, small model","final_answer 4",20,20,20,1,1,1,4,13906,2880,0.001616325,2.55113697052002,NA
+240,54,"One call, everything in the prompt","final_answer",60,58,58,0.966666666666667,1,0,1,37191,31880,0.00883005,17.6514549255371,NA
+240,54,"One agent, reads in batches","final_answer",60,45,44,0.733333333333333,0.977777777777778,0,11,150172,24297,0.02039715,31.6964199542999,10
+240,54,"Parallel workers","final_answer 12",60,60,60,1,1,1,12,41941,2864,0.0098106,5.2451798915863,NA
+240,54,"Parallel workers, small model","final_answer 12",60,60,60,1,1,1,12,42488,2864,0.0050694,4.86986613273621,NA
+480,54,"One call, everything in the prompt","final_answer",130,128,126,0.969230769230769,0.984375,0,3,221260,63727,0.04332885,160.276930093765,NA
+480,54,"One agent, reads in batches","final_answer",130,57,57,0.438461538461538,1,0,12,181321,27186,0.0256665,64.5762779712677,12
+480,54,"Parallel workers","final_answer 24",130,130,130,1,1,1,24,84379,2871,0.01991895,9.86508011817932,NA
+480,54,"Parallel workers, small model","final_answer 24",130,130,130,1,1,1,24,84996,2871,0.010144575,7.20267295837402,NA
+20,55,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3623,2860,0.00088065,2.13546395301819,NA
+20,55,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,4147,2920,0.0009861,2.64446115493774,2
+20,55,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3518,2860,0.00081765,2.05134892463684,NA
+20,55,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3366,2860,0.000363225,0.975000143051147,NA
+80,55,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12897,10820,0.0031065,12.7607359886169,NA
+80,55,"One agent, reads in batches","final_answer",18,18,18,1,1,1,6,43048,10945,0.0088398,16.348573923111,5
+80,55,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,13772,2856,0.0031455,3.15419602394104,NA
+80,55,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,13942,2856,0.00162375,2.32407402992249,NA
+240,55,"One call, everything in the prompt","final_answer",56,55,54,0.964285714285714,0.981818181818182,0,1,37923,31943,0.00924765,18.6193089485168,NA
+240,55,"One agent, reads in batches","final_answer",56,25,25,0.446428571428571,1,0,7,59448,13704,0.01159515,18.1124727725983,6
+240,55,"Parallel workers","final_answer 12",56,56,56,1,1,1,12,42551,2938,0.01013115,6.83283400535583,NA
+240,55,"Parallel workers, small model","final_answer 12",56,56,56,1,1,1,12,41928,2876,0.0048906,3.75129914283752,NA
+480,55,"One call, everything in the prompt","final_answer",112,106,105,0.9375,0.990566037735849,0,1,72305,63612,0.01211985,64.7948770523071,NA
+480,55,"One agent, reads in batches","final_answer",112,31,31,0.276785714285714,1,0,8,78327,18969,0.01212075,16.2182259559631,8
+480,55,"Parallel workers","final_answer 24",112,112,112,1,1,1,24,84561,2874,0.0200169,10.9388890266418,NA
+480,55,"Parallel workers, small model","final_answer 24",112,112,112,1,1,1,24,85642,2874,0.01033275,6.64218401908875,NA
+20,56,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3508,2844,0.0008211,1.97922015190125,NA
+20,56,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4059,2903,0.00092355,2.86833596229553,2
+20,56,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3471,2844,0.0007989,2.23293995857239,NA
+20,56,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3392,2844,0.00037575,1.00517106056213,NA
+80,56,"One call, everything in the prompt","final_answer",24,24,24,1,1,1,1,12649,10802,0.002973,6.0278890132904,NA
+80,56,"One agent, reads in batches","final_answer",24,20,20,0.833333333333333,1,0,4,19370,8298,0.0040542,8.10809397697449,4
+80,56,"Parallel workers","final_answer 4",24,24,24,1,1,1,4,14057,2881,0.00330795,3.34998917579651,NA
+80,56,"Parallel workers, small model","final_answer 4",24,24,24,1,1,1,4,14419,2881,0.001762575,2.63427996635437,NA
+240,56,"One call, everything in the prompt","final_answer",59,56,56,0.949152542372881,1,0,1,38321,31975,0.00946215,19.2376701831818,NA
+240,56,"One agent, reads in batches","final_answer",59,15,15,0.254237288135593,1,0,4,19481,8248,0.00411915,7.96745204925537,4
+240,56,"Parallel workers","final_answer 12",59,59,59,1,1,1,12,41824,2868,0.0096945,6.0482828617096,NA
+240,56,"Parallel workers, small model","final_answer 12",59,59,59,1,1,1,12,42718,2868,0.00511545,3.96448111534119,NA
+480,56,"One call, everything in the prompt","final_answer",115,109,107,0.930434782608696,0.981651376146789,0,1,73621,63757,0.0173082,61.7642600536346,NA
+480,56,"One agent, reads in batches","final_answer",115,44,44,0.382608695652174,1,0,11,150250,24358,0.0221433,29.3255989551544,10
+480,56,"Parallel workers","final_answer 24",115,115,115,1,1,1,24,85152,2893,0.02034225,10.5603799819946,NA
+480,56,"Parallel workers, small model","final_answer 24",115,115,115,1,1,1,24,85938,2893,0.010406925,7.24592399597168,NA
+20,57,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3438,2852,0.00078,1.87010216712952,NA
+20,57,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4021,2912,0.00090165,2.45816111564636,2
+20,57,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3484,2852,0.0008076,1.89438605308533,NA
+20,57,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3570,2852,0.0004296,1.45220112800598,NA
+80,57,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12941,10723,0.00315315,6.6496319770813,NA
+80,57,"One agent, reads in batches","final_answer",23,23,23,1,1,1,6,42830,10915,0.0087567,15.4491829872131,5
+80,57,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,13926,2862,0.0032343,3.32672905921936,NA
+80,57,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14178,2862,0.00169275,2.51267004013062,NA
+240,57,"One call, everything in the prompt","final_answer",70,70,70,1,1,1,1,36170,31859,0.00821385,15.1105310916901,NA
+240,57,"One agent, reads in batches","final_answer",70,28,28,0.4,1,0,5,30913,10980,0.0062334,10.9427509307861,5
+240,57,"Parallel workers","final_answer 12",70,70,70,1,1,1,12,42117,2881,0.0099126,5.41982507705688,NA
+240,57,"Parallel workers, small model","final_answer 12",70,70,70,1,1,1,12,42742,2881,0.0051534,4.55084800720215,NA
+480,57,"One call, everything in the prompt","final_answer",150,149,148,0.986666666666667,0.993288590604027,0,1,72229,63589,0.01204815,55.1353721618652,NA
+480,57,"One agent, reads in batches","final_answer",150,24,24,0.16,1,0,5,30772,10923,0.00579585,10.895437002182,5
+480,57,"Parallel workers","final_answer 24",150,150,150,1,1,1,24,85575,2871,0.02060595,10.2096230983734,NA
+480,57,"Parallel workers, small model","final_answer 24",150,150,150,1,1,1,24,85456,2871,0.010267275,6.52525210380554,NA
+20,58,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3586,2840,0.0008751,2.16634297370911,NA
+20,58,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4213,2973,0.0009966,4.5539858341217,3
+20,58,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3525,2840,0.0008385,2.24332404136658,NA
+20,58,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3510,2840,0.00041475,1.2180597782135,NA
+80,58,"One call, everything in the prompt","final_answer",28,28,28,1,1,1,1,13080,10703,0.00324915,6.78371810913086,NA
+80,58,"One agent, reads in batches","final_answer",28,28,28,1,1,1,5,31302,10861,0.00651795,12.0274200439453,5
+80,58,"Parallel workers","final_answer 4",28,28,28,1,1,1,4,14197,2849,0.0034095,3.56787300109863,NA
+80,58,"Parallel workers, small model","final_answer 4",28,28,28,1,1,1,4,13930,2849,0.00162465,3.0703718662262,NA
+240,58,"One call, everything in the prompt","final_answer",57,57,56,0.982456140350877,0.982456140350877,0,1,36990,31961,0.00648075,34.8451859951019,NA
+240,58,"One agent, reads in batches","final_answer",57,38,38,0.666666666666667,1,0,9,99397,21692,0.01503015,30.9552249908447,10
+240,58,"Parallel workers","final_answer 12",57,57,57,1,1,1,12,42974,2878,0.01043355,6.93932294845581,NA
+240,58,"Parallel workers, small model","final_answer 12",57,57,57,1,1,1,12,42194,2878,0.004982775,3.6594979763031,NA
+480,58,"One call, everything in the prompt","final_answer",126,120,118,0.936507936507937,0.983333333333333,0,1,74609,63698,0.013464,62.8664398193359,NA
+480,58,"One agent, reads in batches","final_answer",126,56,56,0.444444444444444,1,0,11,150344,24529,0.02109,53.3302249908447,11
+480,58,"Parallel workers","final_answer 24",126,126,126,1,1,1,24,84879,2893,0.0201762,10.8817539215088,NA
+480,58,"Parallel workers, small model","final_answer 24",126,126,126,1,1,1,24,84602,2893,0.0100146,6.51980495452881,NA
+20,59,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3459,2817,0.00082665,1.69034099578857,NA
+20,59,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,3930,2876,0.0008427,2.03366804122925,2
+20,59,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3437,2817,0.00079425,1.82364892959595,NA
+20,59,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3500,2817,0.000416025,1.30577301979065,NA
+80,59,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,12856,10741,0.0031134,6.14266777038574,NA
+80,59,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,30244,10898,0.00568905,9.43716406822205,5
+80,59,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,14189,2857,0.00340335,4.27281785011292,NA
+80,59,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,14013,2857,0.001648875,2.85553622245789,NA
+240,59,"One call, everything in the prompt","final_answer",65,65,64,0.984615384615385,0.984615384615385,0,1,37919,31918,0.00926415,18.1913959980011,NA
+240,59,"One agent, reads in batches","final_answer",65,27,27,0.415384615384615,1,0,8,81659,16372,0.0138018,31.3198070526123,8
+240,59,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42360,2893,0.0100593,5.64651107788086,NA
+240,59,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,42462,2893,0.00506025,3.95067501068115,NA
+480,59,"One call, everything in the prompt","final_answer",122,121,120,0.983606557377049,0.991735537190083,0,2,149249,63603,0.0307812,62.8467109203339,NA
+480,59,"One agent, reads in batches","final_answer",122,25,25,0.204918032786885,1,0,7,59118,13676,0.0114363,23.348818063736,7
+480,59,"Parallel workers","final_answer 24",122,122,122,1,1,1,24,84652,2914,0.01982085,11.3588268756866,NA
+480,59,"Parallel workers, small model","final_answer 24",122,122,122,1,1,1,24,84594,2881,0.00999225,7.54859590530396,NA
+20,60,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3593,2857,0.0008757,2.19460201263428,NA
+20,60,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4095,2990,0.0009414,4.05215287208557,3
+20,60,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3537,2857,0.0008421,2.16842198371887,NA
+20,60,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3974,2857,0.00055215,1.87143301963806,NA
+80,60,"One call, everything in the prompt","final_answer",27,27,27,1,1,1,1,12886,10734,0.00313095,6.5087308883667,NA
+80,60,"One agent, reads in batches","final_answer",27,27,27,1,1,1,6,41228,10926,0.00890745,18.411080121994,5
+80,60,"Parallel workers","final_answer 4",27,27,27,1,1,1,4,14344,2860,0.0034959,4.15403485298157,NA
+80,60,"Parallel workers, small model","final_answer 4",27,27,27,1,1,1,4,13962,2860,0.00163335,2.6012020111084,NA
+240,60,"One call, everything in the prompt","final_answer",66,65,65,0.984848484848485,1,0,1,37766,32028,0.00911115,18.117005109787,NA
+240,60,"One agent, reads in batches","final_answer",66,30,30,0.454545454545455,1,0,6,44716,13694,0.0086325,14.2163879871368,6
+240,60,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42690,2891,0.0101961,6.35478186607361,NA
+240,60,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,42823,2891,0.00513795,4.01701998710632,NA
+480,60,"One call, everything in the prompt","final_answer",124,121,119,0.959677419354839,0.983471074380165,0,2,148820,63510,0.0357279,73.9721620082855,NA
+480,60,"One agent, reads in batches","final_answer",124,41,41,0.330645161290323,1,0,9,100253,21618,0.0164802,20.3582558631897,9
+480,60,"Parallel workers","final_answer 24",124,124,124,1,1,1,24,84193,2865,0.01983075,11.6709880828857,NA
+480,60,"Parallel workers, small model","final_answer 24",124,124,124,1,1,1,24,84743,2865,0.010089975,7.94538116455078,NA
+20,61,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3482,2863,0.0008037,2.09024691581726,NA
+20,61,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4111,2993,0.00073575,5.14199614524841,3
+20,61,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3509,2863,0.0008199,2.13404512405396,NA
+20,61,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3669,2863,0.00045795,1.5860869884491,NA
+80,61,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12898,10795,0.003126,6.58331203460693,NA
+80,61,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30472,10953,0.00606555,10.3274359703064,5
+80,61,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14162,2876,0.00337455,3.50588488578796,NA
+80,61,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,14293,2876,0.001726575,2.83442401885986,NA
+240,61,"One call, everything in the prompt","final_answer",67,67,67,1,1,1,1,36572,31916,0.00844425,15.4474539756775,NA
+240,61,"One agent, reads in batches","final_answer",67,51,51,0.761194029850746,1,0,11,152292,24476,0.0226443,55.1177768707275,11
+240,61,"Parallel workers","final_answer 12",67,67,67,1,1,1,12,42899,2867,0.010371,5.7946629524231,NA
+240,61,"Parallel workers, small model","final_answer 12",67,67,67,1,1,1,12,42024,2867,0.004923,4.05544495582581,NA
+480,61,"One call, everything in the prompt","final_answer",116,116,114,0.982758620689655,0.982758620689655,0,2,150973,63634,0.0369378,105.837615966797,NA
+480,61,"One agent, reads in batches","final_answer",116,41,41,0.353448275862069,1,0,9,99318,21670,0.01511685,18.6228470802307,9
+480,61,"Parallel workers","final_answer 24",116,116,116,1,1,1,24,85105,2887,0.02017275,11.1795330047607,NA
+480,61,"Parallel workers, small model","final_answer 24",116,116,116,1,1,1,24,85267,2887,0.010221375,6.72981810569763,NA
+20,62,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3574,2827,0.0008742,2.28869009017944,NA
+20,62,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4038,2961,0.00089745,4.2851037979126,3
+20,62,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3531,2827,0.0008484,2.87583017349243,NA
+20,62,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3559,2827,0.0004326,1.14856195449829,NA
+80,62,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,12648,10764,0.0029688,6.28912615776062,NA
+80,62,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,30340,10922,0.0059517,11.0374739170074,5
+80,62,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,13921,2853,0.00322275,3.27485084533691,NA
+80,62,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,14313,2853,0.001728975,2.57773900032043,NA
+240,62,"One call, everything in the prompt","final_answer",65,65,65,1,1,1,1,37303,31854,0.0089031,17.5510048866272,NA
+240,62,"One agent, reads in batches","final_answer",65,57,57,0.876923076923077,1,0,12,179791,27029,0.02581215,49.1375458240509,12
+240,62,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42414,2867,0.01010025,7.09122610092163,NA
+240,62,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,42413,2867,0.005049825,4.14889597892761,NA
+480,62,"One call, everything in the prompt","final_answer",124,116,114,0.919354838709677,0.982758620689655,0,1,73414,63727,0.01719705,32.3337512016296,NA
+480,62,"One agent, reads in batches","final_answer",124,43,43,0.346774193548387,1,0,9,99773,21661,0.01722315,21.1777849197388,9
+480,62,"Parallel workers","final_answer 24",124,124,124,1,1,1,24,85459,2941,0.02029755,13.0203070640564,NA
+480,62,"Parallel workers, small model","final_answer 24",124,124,124,1,1,1,24,85476,2894,0.0102627,6.79488611221313,NA
+20,63,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3507,2856,0.00082095,2.0164999961853,NA
+20,63,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4119,2915,0.0009792,2.44377207756042,2
+20,63,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3543,2856,0.00084255,2.23857808113098,NA
+20,63,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3749,2856,0.000483075,1.4210729598999,NA
+80,63,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,12838,10760,0.00309405,6.7378499507904,NA
+80,63,"One agent, reads in batches","final_answer",22,22,22,1,1,1,10,94578,11160,0.0186912,42.5687000751495,6
+80,63,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,14061,2862,0.0033372,3.61147594451904,NA
+80,63,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14262,2862,0.0017193,2.37981486320496,NA
+240,63,"One call, everything in the prompt","final_answer",66,55,55,0.833333333333333,1,0,1,37319,31869,0.0089154,17.8386631011963,NA
+240,63,"One agent, reads in batches","final_answer",66,50,50,0.757575757575758,1,0,12,179789,24379,0.02800185,57.0273020267487,11
+240,63,"Parallel workers","final_answer 12",66,66,66,1,1,1,12,42106,2875,0.00991815,5.48062705993652,NA
+240,63,"Parallel workers, small model","final_answer 12",66,66,66,1,1,1,12,42092,2875,0.004954875,4.51965093612671,NA
+480,63,"One call, everything in the prompt","final_answer",127,123,123,0.968503937007874,1,0,1,74434,63556,0.01785315,34.9942519664764,NA
+480,63,"One agent, reads in batches","final_answer",127,23,23,0.181102362204724,1,0,6,44257,13550,0.007755,14.8271160125732,6
+480,63,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,84948,2876,0.0202527,10.1528739929199,NA
+480,63,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,84614,2876,0.01003575,6.79139304161072,NA
+20,64,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3457,2838,0.0008022,2.26362109184265,NA
+20,64,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,3980,2898,0.00088785,2.54675006866455,2
+20,64,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3481,2838,0.0008166,1.89648604393005,NA
+20,64,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3497,2838,0.0004131,1.11770391464233,NA
+80,64,"One call, everything in the prompt","final_answer",26,26,26,1,1,1,1,12826,10839,0.0030621,6.23135614395142,NA
+80,64,"One agent, reads in batches","max_tool_errors",26,0,0,0,NA,0,7,54296,11554,0.0100836,38.9982161521912,5
+80,64,"Parallel workers","final_answer 4",26,26,26,1,1,1,4,14324,2887,0.00345105,4.20319104194641,NA
+80,64,"Parallel workers, small model","final_answer 4",26,26,26,1,1,1,4,14288,2887,0.001714725,2.64529204368591,NA
+240,64,"One call, everything in the prompt","final_answer",70,70,70,1,1,1,1,36592,31879,0.0084864,15.8331658840179,NA
+240,64,"One agent, reads in batches","final_answer",70,30,30,0.428571428571429,1,0,7,59249,16257,0.0093342,12.5707721710205,7
+240,64,"Parallel workers","final_answer 12",70,70,70,1,1,1,12,42442,2888,0.01012695,5.8105058670044,NA
+240,64,"Parallel workers, small model","final_answer 12",70,70,70,1,1,1,12,42223,2888,0.004997775,4.28052496910095,NA
+480,64,"One call, everything in the prompt","final_answer",113,113,112,0.991150442477876,0.991150442477876,0,1,74156,63560,0.0177246,33.5960500240326,NA
+480,64,"One agent, reads in batches","final_answer",113,50,50,0.442477876106195,1,0,11,148961,26960,0.0200376,24.0207362174988,11
+480,64,"Parallel workers","final_answer 24",113,113,113,1,1,1,24,85117,2875,0.02039235,10.6801450252533,NA
+480,64,"Parallel workers, small model","final_answer 24",113,113,113,1,1,1,24,84423,2875,0.009987975,7.09729504585266,NA
+20,65,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3526,2840,0.0008436,2.16815114021301,NA
+20,65,"One agent, reads in batches","final_answer",6,6,6,1,1,1,4,12139,3044,0.00304605,9.91920304298401,3
+20,65,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3496,2840,0.0008256,2.01951098442078,NA
+20,65,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3502,2840,0.0004146,1.02022194862366,NA
+80,65,"One call, everything in the prompt","final_answer",20,20,20,1,1,1,1,12624,10782,0.00223245,11.1387619972229,NA
+80,65,"One agent, reads in batches","final_answer",20,20,20,1,1,1,5,30381,10873,0.0054459,10.5319287776947,5
+80,65,"Parallel workers","final_answer 4",20,20,20,1,1,1,4,14129,2845,0.00337905,3.34184694290161,NA
+80,65,"Parallel workers, small model","final_answer 4",20,20,20,1,1,1,4,14030,2845,0.001659825,2.42155289649963,NA
+240,65,"One call, everything in the prompt","final_answer",67,66,66,0.985074626865672,1,0,1,36743,31973,0.00853605,32.1022579669952,NA
+240,65,"One agent, reads in batches","final_answer",67,49,49,0.73134328358209,1,0,11,153345,24318,0.02886015,37.8003680706024,10
+240,65,"Parallel workers","final_answer 12",67,67,67,1,1,1,12,42506,2884,0.01014825,5.83136916160583,NA
+240,65,"Parallel workers, small model","final_answer 12",67,67,67,1,1,1,12,41616,2884,0.004807125,4.17694592475891,NA
+480,65,"One call, everything in the prompt","final_answer",138,129,126,0.91304347826087,0.976744186046512,0,1,72353,63753,0.01653525,66.5025839805603,NA
+480,65,"One agent, reads in batches","final_answer",138,33,33,0.239130434782609,1,0,7,61021,16365,0.00969195,14.6375641822815,7
+480,65,"Parallel workers","final_answer 24",138,138,138,1,1,1,24,84439,2888,0.0198951,10.0041060447693,NA
+480,65,"Parallel workers, small model","final_answer 24",138,138,138,1,1,1,24,84699,2888,0.01002555,7.14657497406006,NA
+20,66,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3612,2841,0.0008889,2.36543989181519,NA
+20,66,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4065,2901,0.00093255,2.48290705680847,2
+20,66,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3610,2841,0.0008877,2.23862600326538,NA
+20,66,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3452,2841,0.00039645,1.22929406166077,NA
+80,66,"One call, everything in the prompt","final_answer",28,28,28,1,1,1,1,12580,10760,0.00294015,5.72558498382568,NA
+80,66,"One agent, reads in batches","final_answer",28,28,28,1,1,1,5,30984,10918,0.00597,11.6543958187103,5
+80,66,"Parallel workers","final_answer 4",28,28,28,1,1,1,4,14577,2855,0.0036285,3.48800897598267,NA
+80,66,"Parallel workers, small model","final_answer 4",28,28,28,1,1,1,4,14166,2855,0.00169095,2.55892705917358,NA
+240,66,"One call, everything in the prompt","final_answer",65,64,64,0.984615384615385,1,0,1,37305,31935,0.0088746,17.2144541740417,NA
+240,66,"One agent, reads in batches","final_answer",65,43,43,0.661538461538462,1,0,10,124428,21611,0.02138205,29.6174898147583,9
+240,66,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42700,2880,0.01024215,6.42294216156006,NA
+240,66,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,43555,2880,0.005377575,4.72490692138672,NA
+480,66,"One call, everything in the prompt","final_answer",111,110,108,0.972972972972973,0.981818181818182,0,1,72257,63385,0.01660005,30.386106967926,NA
+480,66,"One agent, reads in batches","final_answer",111,32,32,0.288288288288288,1,0,10,122367,24286,0.015282,28.0809640884399,11
+480,66,"Parallel workers","final_answer 24",111,111,111,1,1,1,24,84824,2863,0.0202314,10.8259739875793,NA
+480,66,"Parallel workers, small model","final_answer 24",111,111,111,1,1,1,24,84872,2863,0.0101301,6.72459983825684,NA
+20,67,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3566,2846,0.00085995,1.99132490158081,NA
+20,67,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4059,2906,0.0009276,2.34876990318298,2
+20,67,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3575,2846,0.00086535,2.08113598823547,NA
+20,67,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3932,2846,0.000539775,1.57484102249146,NA
+80,67,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12915,10734,0.0031506,6.53870511054993,NA
+80,67,"One agent, reads in batches","final_answer",19,19,19,1,1,1,5,30455,10891,0.00509595,9.41530013084412,5
+80,67,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14076,2851,0.00333735,3.6768901348114,NA
+80,67,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14193,2851,0.001703775,2.45930504798889,NA
+240,67,"One call, everything in the prompt","final_answer",61,61,61,1,1,1,1,37748,32063,0.0091026,37.6972651481628,NA
+240,67,"One agent, reads in batches","final_answer",61,49,49,0.80327868852459,1,0,12,174979,27090,0.0217665,21.099231004715,11
+240,67,"Parallel workers","final_answer 12",61,61,61,1,1,1,12,42628,2885,0.010185,5.54663300514221,NA
+240,67,"Parallel workers, small model","final_answer 12",61,61,61,1,1,1,12,42821,2885,0.0051504,4.18901801109314,NA
+480,67,"One call, everything in the prompt","final_answer",148,146,145,0.97972972972973,0.993150684931507,0,1,72165,63494,0.01648815,29.457582950592,NA
+480,67,"One agent, reads in batches","final_answer",148,63,63,0.425675675675676,1,0,11,149734,24268,0.0232416,27.8292989730835,10
+480,67,"Parallel workers","final_answer 24",148,148,148,1,1,1,24,85100,2880,0.0203403,10.2883307933807,NA
+480,67,"Parallel workers, small model","final_answer 24",148,148,148,1,1,1,24,84668,2880,0.01004055,7.03683400154114,NA
+20,68,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3479,2878,0.00079875,2.12327599525452,NA
+20,68,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4042,2937,0.0009084,2.38507795333862,2
+20,68,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3554,2878,0.00084375,2.13505387306213,NA
+20,68,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3456,2878,0.000392475,1.02421593666077,NA
+80,68,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12771,10776,0.0030525,6.32323884963989,NA
+80,68,"One agent, reads in batches","final_answer",19,19,19,1,1,1,5,31888,10933,0.0068598,12.8858449459076,5
+80,68,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14272,2873,0.00344325,3.39356708526611,NA
+80,68,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14041,2873,0.001652325,2.41587805747986,NA
+240,68,"One call, everything in the prompt","final_answer",60,60,60,1,1,1,1,38440,31967,0.0095475,19.2330279350281,NA
+240,68,"One agent, reads in batches","final_answer",60,36,36,0.6,1,0,9,102029,21653,0.0171972,23.5280699729919,9
+240,68,"Parallel workers","final_answer 12",60,60,60,1,1,1,12,42573,2873,0.01015785,5.66385793685913,NA
+240,68,"Parallel workers, small model","final_answer 12",60,60,60,1,1,1,12,43253,2873,0.005282925,4.8364589214325,NA
+480,68,"One call, everything in the prompt","final_answer",120,117,116,0.966666666666667,0.991452991452991,0,2,145937,63839,0.0292701,151.529976129532,NA
+480,68,"One agent, reads in batches","final_answer",120,54,54,0.45,1,0,11,149309,26970,0.0225342,23.7407929897308,11
+480,68,"Parallel workers","final_answer 24",120,120,120,1,1,1,24,84393,2870,0.01970775,13.8460850715637,NA
+480,68,"Parallel workers, small model","final_answer 24",120,120,120,1,1,1,24,83870,2870,0.009783375,6.85478806495667,NA
+20,69,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3520,2837,0.00083865,2.3526349067688,NA
+20,69,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,3972,2897,0.0008625,2.64609098434448,2
+20,69,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3588,2837,0.00087945,3.05872488021851,NA
+20,69,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3510,2837,0.000416325,1.3449981212616,NA
+80,69,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,13262,10804,0.0033399,7.22839713096619,NA
+80,69,"One agent, reads in batches","final_answer",22,22,22,1,1,1,9,78065,11240,0.01592865,39.6153960227966,6
+80,69,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,14310,2882,0.00345885,3.42567706108093,NA
+80,69,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14354,2882,0.001742625,2.66431307792664,NA
+240,69,"One call, everything in the prompt","final_answer",63,61,61,0.968253968253968,1,0,1,37617,31987,0.009051,17.5192241668701,NA
+240,69,"One agent, reads in batches","final_answer",63,23,23,0.365079365079365,1,0,5,30194,10926,0.0058668,9.49239993095398,5
+240,69,"Parallel workers","final_answer 12",63,63,63,1,1,1,12,42841,2883,0.01031595,6.00429701805115,NA
+240,69,"Parallel workers, small model","final_answer 12",63,63,63,1,1,1,12,42639,2883,0.005097375,4.81868290901184,NA
+480,69,"One call, everything in the prompt","final_answer",125,117,117,0.936,1,0,1,70695,63557,0.01113855,77.167632818222,NA
+480,69,"One agent, reads in batches","final_answer",125,0,0,0,NA,0,11,148728,26975,0.0206601,29.3077130317688,12
+480,69,"Parallel workers","final_answer 24",125,125,125,1,1,1,24,84774,2868,0.0201792,10.7923898696899,NA
+480,69,"Parallel workers, small model","final_answer 24",125,125,125,1,1,1,24,85129,2868,0.0101865,6.96215295791626,NA
+20,70,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3418,2823,0.000777,1.78628206253052,NA
+20,70,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4089,2883,0.00093225,2.34203600883484,2
+20,70,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3416,2823,0.0007758,1.83121800422668,NA
+20,70,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3463,2823,0.000402,1.52537393569946,NA
+80,70,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,12541,10792,0.0029028,5.50953793525696,NA
+80,70,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,30792,10949,0.00615675,11.0146930217743,5
+80,70,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,14140,2865,0.00335235,3.50652098655701,NA
+80,70,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,14097,2865,0.001663275,2.56741404533386,NA
+240,70,"One call, everything in the prompt","final_answer",73,74,72,0.986301369863014,0.972972972972973,0,1,36743,31948,0.0085401,16.115128993988,NA
+240,70,"One agent, reads in batches","final_answer",73,41,41,0.561643835616438,1,0,8,79267,19063,0.0112401,27.035619020462,9
+240,70,"Parallel workers","final_answer 12",73,73,73,1,1,1,12,43031,2888,0.01044345,6.37084913253784,NA
+240,70,"Parallel workers, small model","final_answer 12",73,73,73,1,1,1,12,42676,2888,0.005115225,3.9665949344635,NA
+480,70,"One call, everything in the prompt","final_answer",124,118,111,0.895161290322581,0.940677966101695,0,1,72757,63563,0.0168366,30.8790571689606,NA
+480,70,"One agent, reads in batches","final_answer",124,31,31,0.25,1,0,8,78644,18976,0.0129495,16.1563529968262,8
+480,70,"Parallel workers","final_answer 24",124,124,124,1,1,1,24,85377,2891,0.02049975,10.6693079471588,NA
+480,70,"Parallel workers, small model","final_answer 24",124,124,124,1,1,1,24,85095,2891,0.010165275,6.66989016532898,NA
+20,71,"One call, everything in the prompt","final_answer",9,9,9,1,1,1,1,3534,2846,0.00084525,1.95745897293091,NA
+20,71,"One agent, reads in batches","final_answer",9,9,9,1,1,1,2,4062,2906,0.0009339,2.62881898880005,2
+20,71,"Parallel workers","final_answer 1",9,9,9,1,1,1,1,3459,2846,0.00080025,2.07567501068115,NA
+20,71,"Parallel workers, small model","final_answer 1",9,9,9,1,1,1,1,3819,2846,0.000508125,1.53617215156555,NA
+80,71,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12714,10730,0.00302325,6.23644113540649,NA
+80,71,"One agent, reads in batches","final_answer",19,19,19,1,1,1,5,29726,10887,0.00519795,9.49462199211121,5
+80,71,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14240,2856,0.003429,3.33821296691895,NA
+80,71,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14458,2856,0.0017799,2.84536004066467,NA
+240,71,"One call, everything in the prompt","final_answer",65,63,62,0.953846153846154,0.984126984126984,0,1,37838,31876,0.00922365,18.2987339496613,NA
+240,71,"One agent, reads in batches","final_answer",65,52,52,0.8,1,0,10,121869,24320,0.01683285,29.068333864212,11
+240,71,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42603,2872,0.0102132,6.17235493659973,NA
+240,71,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,42530,2872,0.0050847,3.94294810295105,NA
+480,71,"One call, everything in the prompt","final_answer",112,113,112,1,0.991150442477876,0,1,73701,63647,0.0173688,32.4256749153137,NA
+480,71,"One agent, reads in batches","final_answer",112,48,47,0.419642857142857,0.979166666666667,0,11,149754,27138,0.0195507,36.1399419307709,12
+480,71,"Parallel workers","final_answer 24",112,112,112,1,1,1,24,84529,2894,0.01995675,10.4117619991302,NA
+480,71,"Parallel workers, small model","final_answer 24",112,112,112,1,1,1,24,84910,2894,0.010092675,6.44528317451477,NA
+20,72,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3578,2850,0.0008676,2.63212299346924,NA
+20,72,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4015,2909,0.00092085,2.44441199302673,2
+20,72,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3517,2850,0.000831,2.13291001319885,NA
+20,72,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3494,2850,0.0004086,1.14150381088257,NA
+80,72,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12690,10744,0.00301425,5.88679599761963,NA
+80,72,"One agent, reads in batches","final_answer",18,18,18,1,1,1,5,30143,10972,0.00505575,15.3674421310425,6
+80,72,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,14014,2855,0.0032988,3.66693782806396,NA
+80,72,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,14158,2855,0.0016926,2.4855010509491,NA
+240,72,"One call, everything in the prompt","final_answer",67,61,61,0.91044776119403,1,0,1,37987,31948,0.009273,19.069277048111,NA
+240,72,"One agent, reads in batches","final_answer",67,36,36,0.537313432835821,1,0,8,79473,16304,0.01349925,23.9613559246063,7
+240,72,"Parallel workers","final_answer 12",67,67,67,1,1,1,12,42251,2877,0.00996195,5.64620113372803,NA
+240,72,"Parallel workers, small model","final_answer 12",67,67,67,1,1,1,12,42198,2877,0.004965075,3.61886692047119,NA
+480,72,"One call, everything in the prompt","final_answer",126,124,124,0.984126984126984,1,0,1,73215,63781,0.0126249,64.9108421802521,NA
+480,72,"One agent, reads in batches","final_answer",126,31,31,0.246031746031746,1,0,7,59695,16352,0.01010715,13.4864180088043,7
+480,72,"Parallel workers","final_answer 24",126,126,126,1,1,1,24,85073,2889,0.02029035,10.4735600948334,NA
+480,72,"Parallel workers, small model","final_answer 24",126,126,126,1,1,1,24,85800,2889,0.010363275,6.91978597640991,NA
+20,73,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3539,2898,0.0008253,2.33934307098389,NA
+20,73,"One agent, reads in batches","final_answer",7,7,7,1,1,1,3,7697,2992,0.0017532,4.5381190776825,2
+20,73,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3540,2898,0.0008259,2.139319896698,NA
+20,73,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3674,2898,0.00045315,1.56710195541382,NA
+80,73,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12648,10682,0.0030057,6.17885589599609,NA
+80,73,"One agent, reads in batches","final_answer",18,18,18,1,1,1,5,29475,10840,0.0049128,8.39873218536377,5
+80,73,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,14091,2834,0.00336165,3.29721879959106,NA
+80,73,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,13690,2834,0.001560525,2.20395278930664,NA
+240,73,"One call, everything in the prompt","final_answer",62,62,62,1,1,1,1,37107,31957,0.006546,32.4709680080414,NA
+240,73,"One agent, reads in batches","final_answer",62,38,38,0.612903225806452,1,0,8,78473,18945,0.01302585,17.1303479671478,8
+240,73,"Parallel workers","final_answer 12",62,62,62,1,1,1,12,42556,2866,0.0101778,6.35118412971497,NA
+240,73,"Parallel workers, small model","final_answer 12",62,62,62,1,1,1,12,43084,2866,0.0052473,4.40082502365112,NA
+480,73,"One call, everything in the prompt","final_answer",123,116,112,0.910569105691057,0.96551724137931,0,1,73038,63793,0.0169251,30.9098048210144,NA
+480,73,"One agent, reads in batches","final_answer",123,38,38,0.308943089430894,1,0,9,99995,21659,0.0150975,18.903037071228,9
+480,73,"Parallel workers","final_answer 24",123,123,123,1,1,1,24,85279,2905,0.02036085,10.1613640785217,NA
+480,73,"Parallel workers, small model","final_answer 24",123,123,123,1,1,1,24,86635,2905,0.010587225,7.46196985244751,NA
+20,74,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3570,2870,0.0008565,2.2280330657959,NA
+20,74,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4062,3000,0.00091755,4.07309412956238,3
+20,74,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3625,2870,0.0008895,2.37934112548828,NA
+20,74,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3501,2870,0.00040755,1.24393701553345,NA
+80,74,"One call, everything in the prompt","final_answer",26,26,26,1,1,1,1,12826,10797,0.0030783,6.37703204154968,NA
+80,74,"One agent, reads in batches","final_answer",26,26,26,1,1,1,5,31024,10954,0.00637065,10.8584568500519,5
+80,74,"Parallel workers","final_answer 4",26,26,26,1,1,1,4,14289,2866,0.00344625,3.7592442035675,NA
+80,74,"Parallel workers, small model","final_answer 4",26,26,26,1,1,1,4,14244,2866,0.001709625,2.481369972229,NA
+240,74,"One call, everything in the prompt","final_answer",64,64,64,1,1,1,1,38207,31968,0.00715575,33.894819021225,NA
+240,74,"One agent, reads in batches","final_answer",64,32,32,0.5,1,0,7,60460,13663,0.01069065,19.0938770771027,6
+240,74,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42204,2878,0.00993555,6.16882991790771,NA
+240,74,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,42493,2878,0.005054475,3.78135299682617,NA
+480,74,"One call, everything in the prompt","final_answer",127,120,115,0.905511811023622,0.958333333333333,0,2,147096,63683,0.03457065,129.040404081345,NA
+480,74,"One agent, reads in batches","final_answer",127,36,36,0.283464566929134,1,0,9,99588,18996,0.01910565,30.998064994812,8
+480,74,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,84578,2874,0.02002935,10.2487120628357,NA
+480,74,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,84803,2874,0.010082175,6.84051513671875,NA
+20,75,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3497,2851,0.0008154,2.20798778533936,NA
+20,75,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4246,2986,0.00099045,5.1607141494751,3
+20,75,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3481,2851,0.0008058,2.58082795143127,NA
+20,75,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3703,2851,0.0004695,1.66904497146606,NA
+80,75,"One call, everything in the prompt","final_answer",25,25,25,1,1,1,1,12940,10782,0.00313995,6.55391192436218,NA
+80,75,"One agent, reads in batches","final_answer",25,25,25,1,1,1,5,30629,10940,0.0060933,13.8135809898376,5
+80,75,"Parallel workers","final_answer 4",25,25,25,1,1,1,4,14264,2873,0.0034245,3.13629603385925,NA
+80,75,"Parallel workers, small model","final_answer 4",25,25,25,1,1,1,4,14545,2873,0.00179655,2.70318078994751,NA
+240,75,"One call, everything in the prompt","final_answer",52,51,51,0.980769230769231,1,0,1,38439,31909,0.0095604,19.385990858078,NA
+240,75,"One agent, reads in batches","final_answer",52,39,39,0.75,1,0,11,149974,24332,0.0240627,28.7312960624695,10
+240,75,"Parallel workers","final_answer 12",52,52,52,1,1,1,12,42412,2880,0.01007475,5.72302412986755,NA
+240,75,"Parallel workers, small model","final_answer 12",52,52,52,1,1,1,12,42149,2880,0.004958475,4.40674996376038,NA
+480,75,"One call, everything in the prompt","final_answer",128,116,110,0.859375,0.948275862068966,0,1,70913,63807,0.0156636,119.881515979767,NA
+480,75,"One agent, reads in batches","final_answer",128,35,35,0.2734375,1,0,8,78541,16385,0.01418475,28.539971113205,8
+480,75,"Parallel workers","final_answer 24",128,128,128,1,1,1,24,85332,2875,0.02047095,10.510812997818,NA
+480,75,"Parallel workers, small model","final_answer 24",128,128,128,1,1,1,24,84405,2875,0.009966975,6.36043405532837,NA
+20,76,"One call, everything in the prompt","final_answer",4,4,4,1,1,1,1,3513,2838,0.00082815,2.08924198150635,NA
+20,76,"One agent, reads in batches","final_answer",4,4,4,1,1,1,2,3973,2897,0.000876,2.03753614425659,2
+20,76,"Parallel workers","final_answer 1",4,4,4,1,1,1,1,3387,2838,0.00075255,1.74268698692322,NA
+20,76,"Parallel workers, small model","final_answer 1",4,4,4,1,1,1,1,3466,2838,0.000399975,1.60835313796997,NA
+80,76,"One call, everything in the prompt","final_answer",20,20,20,1,1,1,1,12840,10773,0.0030939,6.13036918640137,NA
+80,76,"One agent, reads in batches","final_answer",20,13,13,0.65,1,0,4,19283,8285,0.003807,7.0517749786377,4
+80,76,"Parallel workers","final_answer 4",20,20,20,1,1,1,4,14306,2870,0.00346365,3.25431990623474,NA
+80,76,"Parallel workers, small model","final_answer 4",20,20,20,1,1,1,4,14065,2870,0.001659525,2.37208199501038,NA
+240,76,"One call, everything in the prompt","final_answer",50,51,50,1,0.980392156862745,0,1,36868,31796,0.00864885,16.021488904953,NA
+240,76,"One agent, reads in batches","final_answer",50,31,31,0.62,1,0,11,143613,21621,0.02449365,38.0667970180511,9
+240,76,"Parallel workers","final_answer 12",50,50,50,1,1,1,12,42225,2865,0.0099936,7.00490093231201,NA
+240,76,"Parallel workers, small model","final_answer 12",50,50,50,1,1,1,12,41613,2865,0.0048132,3.64824509620667,NA
+480,76,"One call, everything in the prompt","final_answer",127,125,125,0.984251968503937,1,0,1,73446,63684,0.01724415,33.7521560192108,NA
+480,76,"One agent, reads in batches","final_answer",127,50,50,0.393700787401575,1,0,11,150531,27115,0.02347005,29.8766489028931,11
+480,76,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,84186,2905,0.0198177,9.52401900291443,NA
+480,76,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,84840,2905,0.01008585,6.54781103134155,NA
+20,77,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3494,2865,0.0008136,1.96133899688721,NA
+20,77,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4055,2924,0.00092205,2.87409901618958,2
+20,77,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3486,2865,0.0008088,1.6846330165863,NA
+20,77,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,4159,2865,0.0006063,2.3655800819397,NA
+80,77,"One call, everything in the prompt","final_answer",30,30,30,1,1,1,1,12825,10773,0.00309255,6.33356714248657,NA
+80,77,"One agent, reads in batches","final_answer",30,30,30,1,1,1,6,43336,11035,0.0086181,25.2859699726105,6
+80,77,"Parallel workers","final_answer 4",30,30,30,1,1,1,4,14201,2862,0.0034083,4.39357399940491,NA
+80,77,"Parallel workers, small model","final_answer 4",30,30,30,1,1,1,4,14018,2862,0.00164925,2.75262093544006,NA
+240,77,"One call, everything in the prompt","final_answer",63,63,63,1,1,1,1,37660,31965,0.0090759,17.8594679832458,NA
+240,77,"One agent, reads in batches","final_answer",63,25,25,0.396825396825397,1,0,6,44146,13581,0.00816675,12.0845410823822,6
+240,77,"Parallel workers","final_answer 12",63,63,63,1,1,1,12,42870,2904,0.01033245,5.59519696235657,NA
+240,77,"Parallel workers, small model","final_answer 12",63,63,63,1,1,1,12,42249,2904,0.004979925,3.75967907905579,NA
+480,77,"One call, everything in the prompt","final_answer",132,131,128,0.96969696969697,0.977099236641221,0,1,73650,63672,0.01735215,68.018138885498,NA
+480,77,"One agent, reads in batches","final_answer",132,41,41,0.310606060606061,1,0,8,79160,18961,0.0129702,20.3957560062408,8
+480,77,"Parallel workers","final_answer 24",132,132,132,1,1,1,24,84938,2882,0.0202404,12.7031688690186,NA
+480,77,"Parallel workers, small model","final_answer 24",132,132,132,1,1,1,24,84007,2882,0.0098409,6.92245483398438,NA
+20,78,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3528,2844,0.00084435,1.97066497802734,NA
+20,78,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4057,2903,0.0009336,2.49138593673706,2
+20,78,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3553,2844,0.00085935,2.73137211799622,NA
+20,78,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3480,2844,0.000407775,1.38192701339722,NA
+80,78,"One call, everything in the prompt","final_answer",27,27,27,1,1,1,1,13335,10797,0.0033729,7.16903018951416,NA
+80,78,"One agent, reads in batches","final_answer",27,27,27,1,1,1,5,30429,10955,0.0059934,10.0790050029755,5
+80,78,"Parallel workers","final_answer 4",27,27,27,1,1,1,4,14256,2865,0.00341565,4.22631478309631,NA
+80,78,"Parallel workers, small model","final_answer 4",27,27,27,1,1,1,4,14433,2865,0.001760925,2.71548700332642,NA
+240,78,"One call, everything in the prompt","final_answer",69,68,67,0.971014492753623,0.985294117647059,0,1,37874,32007,0.00918675,18.0534720420837,NA
+240,78,"One agent, reads in batches","final_answer",69,54,54,0.782608695652174,1,0,11,151870,24456,0.02373915,40.2812719345093,11
+240,78,"Parallel workers","final_answer 12",69,69,69,1,1,1,12,42216,2879,0.0099225,6.55754613876343,NA
+240,78,"Parallel workers, small model","final_answer 12",69,69,69,1,1,1,12,43060,2879,0.00521445,3.98323607444763,NA
+480,78,"One call, everything in the prompt","final_answer",127,122,117,0.921259842519685,0.959016393442623,0,1,75536,63592,0.0184887,36.2443199157715,NA
+480,78,"One agent, reads in batches","final_answer",127,45,45,0.354330708661417,1,0,11,146911,24593,0.02429745,66.1644299030304,11
+480,78,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,84978,2882,0.02024505,11.154373884201,NA
+480,78,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,85462,2882,0.010267725,6.59377694129944,NA
+20,79,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3502,2827,0.0008283,2.10679197311401,NA
+20,79,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,3943,2886,0.00088395,2.34108901023865,2
+20,79,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3459,2827,0.0008025,3.77667284011841,NA
+20,79,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3511,2827,0.00041685,0.976376056671143,NA
+80,79,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,12559,10761,0.002928,5.70617318153381,NA
+80,79,"One agent, reads in batches","final_answer",22,22,22,1,1,1,5,30198,10989,0.0058482,16.0090138912201,6
+80,79,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,13995,2855,0.00327975,3.37381100654602,NA
+80,79,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14191,2855,0.001698675,2.45931816101074,NA
+240,79,"One call, everything in the prompt","final_answer",68,68,68,1,1,1,1,37346,31999,0.0088902,17.048889875412,NA
+240,79,"One agent, reads in batches","final_answer",68,28,28,0.411764705882353,1,0,7,59364,16254,0.00902805,12.0804669857025,7
+240,79,"Parallel workers","final_answer 12",68,68,68,1,1,1,12,42537,2898,0.01013535,6.44085597991943,NA
+240,79,"Parallel workers, small model","final_answer 12",68,68,68,1,1,1,12,42896,2898,0.005175375,3.8668110370636,NA
+480,79,"One call, everything in the prompt","final_answer",135,127,125,0.925925925925926,0.984251968503937,0,1,71513,63634,0.0160839,27.9970610141754,NA
+480,79,"One agent, reads in batches","final_answer",135,31,31,0.22962962962963,1,0,7,60375,13704,0.011169,26.3245458602905,7
+480,79,"Parallel workers","final_answer 24",135,135,135,1,1,1,24,85471,2881,0.02054985,11.0621898174286,NA
+480,79,"Parallel workers, small model","final_answer 24",135,135,135,1,1,1,24,85545,2881,0.010297125,7.14809012413025,NA
+20,80,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3580,2838,0.00087195,2.79923391342163,NA
+20,80,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4056,2897,0.0009102,2.23497009277344,2
+20,80,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3468,2838,0.00080475,1.91442489624023,NA
+20,80,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3534,2838,0.000422175,1.12596321105957,NA
+80,80,"One call, everything in the prompt","final_answer",24,24,24,1,1,1,1,12949,10764,0.003171,6.94906091690063,NA
+80,80,"One agent, reads in batches","final_answer",24,24,24,1,1,1,6,41644,10956,0.008616,18.0070478916168,5
+80,80,"Parallel workers","final_answer 4",24,24,24,1,1,1,4,13994,2864,0.00328815,4.01436281204224,NA
+80,80,"Parallel workers, small model","final_answer 4",24,24,24,1,1,1,4,13902,2864,0.001616475,2.36084699630737,NA
+240,80,"One call, everything in the prompt","final_answer",58,50,50,0.862068965517241,1,0,1,36647,32045,0.0084666,52.3837950229645,NA
+240,80,"One agent, reads in batches","final_answer",58,36,36,0.620689655172414,1,0,9,100172,21636,0.0150732,19.4693741798401,9
+240,80,"Parallel workers","final_answer 12",58,58,58,1,1,1,12,42525,2866,0.00997965,6.26740884780884,NA
+240,80,"Parallel workers, small model","final_answer 12",58,58,58,1,1,1,12,42303,2866,0.005009625,4.08499312400818,NA
+480,80,"One call, everything in the prompt","final_answer",135,118,113,0.837037037037037,0.957627118644068,0,1,74053,63845,0.01310475,130.640379905701,NA
+480,80,"One agent, reads in batches","final_answer",135,47,46,0.340740740740741,0.978723404255319,0,9,99714,21651,0.0144288,17.3819680213928,9
+480,80,"Parallel workers","final_answer 24",135,135,135,1,1,1,24,84944,2896,0.02006445,10.1763482093811,NA
+480,80,"Parallel workers, small model","final_answer 24",135,135,135,1,1,1,24,86206,2896,0.010497225,8.04278588294983,NA
+20,81,"One call, everything in the prompt","final_answer",9,9,9,1,1,1,1,3600,2869,0.00087495,2.06364917755127,NA
+20,81,"One agent, reads in batches","final_answer",9,9,9,1,1,1,2,4228,2999,0.0009984,5.65013313293457,3
+20,81,"Parallel workers","final_answer 1",9,9,9,1,1,1,1,3736,2869,0.00095655,2.31947016716003,NA
+20,81,"Parallel workers, small model","final_answer 1",9,9,9,1,1,1,1,3536,2869,0.000418275,1.10007500648499,NA
+80,81,"One call, everything in the prompt","final_answer",20,20,20,1,1,1,1,12795,10774,0.0030705,6.22887396812439,NA
+80,81,"One agent, reads in batches","final_answer",20,16,16,0.8,1,0,4,19382,8244,0.0041127,7.56626296043396,4
+80,81,"Parallel workers","final_answer 4",20,20,20,1,1,1,4,14271,2862,0.00344625,3.78122496604919,NA
+80,81,"Parallel workers, small model","final_answer 4",20,20,20,1,1,1,4,14101,2862,0.001672125,2.55881214141846,NA
+240,81,"One call, everything in the prompt","final_answer",61,61,61,1,1,1,1,37168,31880,0.00880275,16.8470211029053,NA
+240,81,"One agent, reads in batches","final_answer",61,49,49,0.80327868852459,1,0,16,276247,27216,0.03968325,67.8731830120087,12
+240,81,"Parallel workers","final_answer 12",61,61,61,1,1,1,12,42329,2873,0.0100299,5.83315205574036,NA
+240,81,"Parallel workers, small model","final_answer 12",61,61,61,1,1,1,12,41861,2873,0.00487455,3.51852798461914,NA
+480,81,"One call, everything in the prompt","final_answer",127,124,121,0.952755905511811,0.975806451612903,0,1,72640,63715,0.0167178,30.0882019996643,NA
+480,81,"One agent, reads in batches","final_answer",127,45,44,0.346456692913386,0.977777777777778,0,9,100438,21671,0.01489935,21.1757891178131,9
+480,81,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,84505,2883,0.01994715,10.257022857666,NA
+480,81,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,84873,2883,0.010074375,6.57197308540344,NA
+20,82,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3466,2846,0.0007986,1.73677015304565,NA
+20,82,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4028,2906,0.00090765,2.23310399055481,2
+20,82,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3465,2846,0.000798,1.93290495872498,NA
+20,82,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3412,2846,0.0003831,1.01465392112732,NA
+80,82,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,12686,10799,0.00299745,6.03248286247253,NA
+80,82,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,31089,11028,0.0055788,18.3011960983276,6
+80,82,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,14272,2882,0.0034392,3.44278407096863,NA
+80,82,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,14224,2882,0.0017052,3.1874270439148,NA
+240,82,"One call, everything in the prompt","final_answer",60,60,60,1,1,1,1,36478,32039,0.0083532,15.1413900852203,NA
+240,82,"One agent, reads in batches","final_answer",60,42,42,0.7,1,0,11,151127,24503,0.0255048,41.6777789592743,11
+240,82,"Parallel workers","final_answer 12",60,60,60,1,1,1,12,42062,2886,0.00983415,5.84655284881592,NA
+240,82,"Parallel workers, small model","final_answer 12",60,60,60,1,1,1,12,41800,2886,0.004838475,4.54688382148743,NA
+480,82,"One call, everything in the prompt","final_answer",139,133,131,0.942446043165468,0.984962406015038,0,1,73130,63502,0.01707165,31.5093400478363,NA
+480,82,"One agent, reads in batches","final_answer",139,56,56,0.402877697841727,1,0,14,231994,24593,0.03541575,80.442990064621,11
+480,82,"Parallel workers","final_answer 24",139,139,139,1,1,1,24,85146,2878,0.0204108,10.1911461353302,NA
+480,82,"Parallel workers, small model","final_answer 24",139,139,139,1,1,1,24,86353,2878,0.0105483,6.56111693382263,NA
+20,83,"One call, everything in the prompt","final_answer",8,8,8,1,1,1,1,3538,2845,0.0008427,2.07867002487183,NA
+20,83,"One agent, reads in batches","final_answer",8,8,8,1,1,1,2,4098,2904,0.00095055,2.37031197547913,2
+20,83,"Parallel workers","final_answer 1",8,8,8,1,1,1,1,3561,2845,0.0008565,2.05793809890747,NA
+20,83,"Parallel workers, small model","final_answer 1",8,8,8,1,1,1,1,3477,2845,0.00040305,1.11476802825928,NA
+80,83,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12830,10750,0.0031086,6.18907785415649,NA
+80,83,"One agent, reads in batches","final_answer",18,18,18,1,1,1,6,40076,10943,0.00791745,14.5564908981323,5
+80,83,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,13793,2854,0.00317655,3.84289407730103,NA
+80,83,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,14019,2854,0.001656075,2.57217288017273,NA
+240,83,"One call, everything in the prompt","final_answer",65,65,65,1,1,1,1,38698,31865,0.00973965,20.2015371322632,NA
+240,83,"One agent, reads in batches","final_answer",65,51,51,0.784615384615385,1,0,11,150464,27072,0.02090355,48.1240291595459,12
+240,83,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42583,2867,0.0102012,6.09284687042236,NA
+240,83,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,42648,2867,0.0051201,4.01796889305115,NA
+480,83,"One call, everything in the prompt","final_answer",122,107,105,0.860655737704918,0.981308411214953,0,2,148769,63705,0.0355266,104.293298006058,NA
+480,83,"One agent, reads in batches","final_answer",122,47,47,0.385245901639344,1,0,11,151411,24347,0.02236545,40.8400688171387,11
+480,83,"Parallel workers","final_answer 24",122,122,122,1,1,1,24,85659,2878,0.02063925,10.7561008930206,NA
+480,83,"Parallel workers, small model","final_answer 24",122,122,122,1,1,1,24,85351,2878,0.010227225,7.66113710403442,NA
+20,84,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3584,2823,0.0008766,2.16191387176514,NA
+20,84,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4096,2882,0.00097485,2.51599788665771,2
+20,84,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3562,2823,0.0008634,1.93073892593384,NA
+20,84,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3784,2823,0.0004983,1.59378290176392,NA
+80,84,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,12542,10767,0.0029196,5.86335492134094,NA
+80,84,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,29880,10995,0.00570465,13.3813021183014,6
+80,84,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,14039,2893,0.00330795,3.1467490196228,NA
+80,84,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,14412,2893,0.001765875,2.45886492729187,NA
+240,84,"One call, everything in the prompt","final_answer",74,74,74,1,1,1,1,36971,31910,0.0087012,16.1764199733734,NA
+240,84,"One agent, reads in batches","final_answer",74,58,58,0.783783783783784,1,0,11,150451,27153,0.0214971,51.4017200469971,12
+240,84,"Parallel workers","final_answer 12",74,74,74,1,1,1,12,42948,2895,0.01041795,6.28266906738281,NA
+240,84,"Parallel workers, small model","final_answer 12",74,74,74,1,1,1,12,42327,2895,0.005022675,4.34543418884277,NA
+480,84,"One call, everything in the prompt","final_answer",132,122,121,0.916666666666667,0.991803278688525,0,1,72892,63643,0.0168843,30.6937410831451,NA
+480,84,"One agent, reads in batches","final_answer",132,31,31,0.234848484848485,1,0,9,96832,16372,0.01635555,35.895669221878,8
+480,84,"Parallel workers","final_answer 24",132,132,132,1,1,1,24,85116,2886,0.02030985,10.4359269142151,NA
+480,84,"Parallel workers, small model","final_answer 24",132,132,132,1,1,1,24,85086,2886,0.010145925,6.43429398536682,NA
+20,85,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3339,2837,0.0007269,1.75270295143127,NA
+20,85,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,3979,2970,0.0008562,3.45240092277527,3
+20,85,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3374,2837,0.0007479,1.78913593292236,NA
+20,85,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3372,2837,0.00037335,0.968934059143066,NA
+80,85,"One call, everything in the prompt","final_answer",24,24,24,1,1,1,1,12612,10782,0.0029763,5.95737504959106,NA
+80,85,"One agent, reads in batches","final_answer",24,24,24,1,1,1,6,40340,10974,0.0078075,14.5309247970581,5
+80,85,"Parallel workers","final_answer 4",24,24,24,1,1,1,4,14164,2892,0.00337845,3.82774615287781,NA
+80,85,"Parallel workers, small model","final_answer 4",24,24,24,1,1,1,4,14222,2892,0.001706625,2.65106606483459,NA
+240,85,"One call, everything in the prompt","final_answer",48,48,48,1,1,1,1,36444,31975,0.00837735,15.7036979198456,NA
+240,85,"One agent, reads in batches","final_answer",48,21,21,0.4375,1,0,7,61400,16322,0.0117633,22.1360058784485,8
+240,85,"Parallel workers","final_answer 12",48,48,48,1,1,1,12,42578,2929,0.01016265,7.75537991523743,NA
+240,85,"Parallel workers, small model","final_answer 12",48,48,48,1,1,1,12,41793,2887,0.00485865,3.88436102867126,NA
+480,85,"One call, everything in the prompt","final_answer",130,129,125,0.961538461538462,0.968992248062015,0,1,75206,63718,0.01828395,35.53573179245,NA
+480,85,"One agent, reads in batches","final_answer",130,47,47,0.361538461538462,1,0,9,100201,21600,0.01560915,19.9132630825043,9
+480,85,"Parallel workers","final_answer 24",130,130,130,1,1,1,24,85088,2925,0.02027865,11.2836151123047,NA
+480,85,"Parallel workers, small model","final_answer 24",130,130,130,1,1,1,24,85186,2909,0.01018155,6.33488512039185,NA
+20,86,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3555,2837,0.000852,2.05060410499573,NA
+20,86,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4173,2896,0.00099465,2.49710178375244,2
+20,86,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3526,2837,0.0008346,1.93962383270264,NA
+20,86,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3573,2837,0.0004314,1.16812181472778,NA
+80,86,"One call, everything in the prompt","final_answer",20,20,20,1,1,1,1,12968,10748,0.00317205,6.57571887969971,NA
+80,86,"One agent, reads in batches","final_answer",20,20,20,1,1,1,5,29659,10906,0.0051405,8.27873611450195,5
+80,86,"Parallel workers","final_answer 4",20,20,20,1,1,1,4,14208,2863,0.0034062,3.32258701324463,NA
+80,86,"Parallel workers, small model","final_answer 4",20,20,20,1,1,1,4,14385,2863,0.0017562,3.37143397331238,NA
+240,86,"One call, everything in the prompt","final_answer",69,70,69,1,0.985714285714286,0,1,37043,32031,0.0086778,16.676910161972,NA
+240,86,"One agent, reads in batches","final_answer",69,52,52,0.753623188405797,1,0,12,181199,24543,0.0288042,52.6493270397186,11
+240,86,"Parallel workers","final_answer 12",69,69,69,1,1,1,12,42558,2885,0.01011735,5.76396703720093,NA
+240,86,"Parallel workers, small model","final_answer 12",69,69,69,1,1,1,12,42989,2885,0.005187975,4.30252981185913,NA
+480,86,"One call, everything in the prompt","final_answer",128,122,121,0.9453125,0.991803278688525,0,1,74850,63696,0.01803885,35.5548329353333,NA
+480,86,"One agent, reads in batches","final_answer",128,30,30,0.234375,1,0,6,43138,13584,0.00721155,10.9569780826569,6
+480,86,"Parallel workers","final_answer 24",128,128,128,1,1,1,24,84979,2881,0.0202074,10.8687469959259,NA
+480,86,"Parallel workers, small model","final_answer 24",128,128,128,1,1,1,24,86299,2881,0.0104997,7.19311118125916,NA
+20,87,"One call, everything in the prompt","final_answer",0,0,0,NA,NA,1,1,3613,2868,0.00088365,2.3976469039917,NA
+20,87,"One agent, reads in batches","final_answer",0,0,0,NA,NA,1,2,4027,2927,0.0009039,1.92625689506531,2
+20,87,"Parallel workers","final_answer 1",0,0,0,NA,NA,1,1,3484,2868,0.00080625,1.71405911445618,NA
+20,87,"Parallel workers, small model","final_answer 1",0,0,0,NA,NA,1,1,3628,2868,0.000446325,1.22738313674927,NA
+80,87,"One call, everything in the prompt","final_answer",25,25,25,1,1,1,1,13211,10727,0.00332595,7.1426899433136,NA
+80,87,"One agent, reads in batches","final_answer",25,25,25,1,1,1,5,31615,10955,0.0066828,19.3290059566498,6
+80,87,"Parallel workers","final_answer 4",25,25,25,1,1,1,4,14124,2866,0.0033639,3.52304911613464,NA
+80,87,"Parallel workers, small model","final_answer 4",25,25,25,1,1,1,4,14392,2866,0.00176235,2.73323607444763,NA
+240,87,"One call, everything in the prompt","final_answer",72,72,72,1,1,1,1,37914,31847,0.00928635,18.8752319812775,NA
+240,87,"One agent, reads in batches","final_answer",72,30,30,0.416666666666667,1,0,6,44128,13623,0.0072186,12.1594779491425,6
+240,87,"Parallel workers","final_answer 12",72,72,72,1,1,1,12,42741,2879,0.0103131,6.44495892524719,NA
+240,87,"Parallel workers, small model","final_answer 12",72,72,72,1,1,1,12,41830,2879,0.00488325,3.97129797935486,NA
+480,87,"One call, everything in the prompt","final_answer",125,119,118,0.944,0.991596638655462,0,1,74135,63698,0.01765485,34.4796390533447,NA
+480,87,"One agent, reads in batches","final_answer",125,45,45,0.36,1,0,11,152075,26968,0.0236673,29.673122882843,11
+480,87,"Parallel workers","final_answer 24",125,125,125,1,1,1,24,84711,2894,0.0200916,11.0558559894562,NA
+480,87,"Parallel workers, small model","final_answer 24",125,125,125,1,1,1,24,85421,2894,0.0102588,7.82923412322998,NA
+20,88,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3555,2849,0.000852,2.07962608337402,NA
+20,88,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4073,2909,0.00093465,2.20498895645142,2
+20,88,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3540,2849,0.0006702,1.91035914421082,NA
+20,88,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3618,2849,0.0004449,1.50696492195129,NA
+80,88,"One call, everything in the prompt","final_answer",24,24,24,1,1,1,1,12640,10832,0.00296535,5.78756308555603,NA
+80,88,"One agent, reads in batches","final_answer",24,24,24,1,1,1,5,30564,10990,0.0058203,11.0152659416199,5
+80,88,"Parallel workers","final_answer 4",24,24,24,1,1,1,4,14179,2911,0.0033789,3.41676902770996,NA
+80,88,"Parallel workers, small model","final_answer 4",24,24,24,1,1,1,4,14270,2911,0.00171675,4.78783583641052,NA
+240,88,"One call, everything in the prompt","final_answer",59,58,58,0.983050847457627,1,0,1,37341,31988,0.0088683,16.9631268978119,NA
+240,88,"One agent, reads in batches","final_answer",59,29,29,0.491525423728814,1,0,7,59690,16300,0.00917325,12.978627204895,7
+240,88,"Parallel workers","final_answer 12",59,59,59,1,1,1,12,42214,2894,0.00992265,5.84003305435181,NA
+240,88,"Parallel workers, small model","final_answer 12",59,59,59,1,1,1,12,42190,2894,0.004954125,4.23257088661194,NA
+480,88,"One call, everything in the prompt","final_answer",118,111,109,0.923728813559322,0.981981981981982,0,1,72315,63765,0.01651875,29.3199510574341,NA
+480,88,"One agent, reads in batches","final_answer",118,17,17,0.14406779661017,1,0,7,59668,13725,0.01078095,24.9955189228058,7
+480,88,"Parallel workers","final_answer 24",118,118,118,1,1,1,24,84624,2890,0.0200145,11.1670138835907,NA
+480,88,"Parallel workers, small model","final_answer 24",118,118,118,1,1,1,24,85805,2890,0.01035195,6.48977088928223,NA
+20,89,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3753,2853,0.00097395,2.54284191131592,NA
+20,89,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4218,2912,0.0010248,2.8239049911499,2
+20,89,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3712,2853,0.00094935,2.42405605316162,NA
+20,89,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3542,2853,0.000423675,1.98307204246521,NA
+80,89,"One call, everything in the prompt","final_answer",15,15,15,1,1,1,1,12310,10711,0.00278895,5.44476509094238,NA
+80,89,"One agent, reads in batches","final_answer",15,15,15,1,1,1,10,94783,11182,0.01694925,48.9640238285065,6
+80,89,"Parallel workers","final_answer 4",15,15,15,1,1,1,4,13957,2854,0.0032673,3.59469604492188,NA
+80,89,"Parallel workers, small model","final_answer 4",15,15,15,1,1,1,4,14288,2854,0.00173295,3.82518291473389,NA
+240,89,"One call, everything in the prompt","final_answer",74,74,74,1,1,1,1,38171,31955,0.00940005,21.8258590698242,NA
+240,89,"One agent, reads in batches","final_answer",74,54,54,0.72972972972973,1,0,9,101078,21652,0.0153744,21.2584421634674,9
+240,89,"Parallel workers","final_answer 12",74,74,74,1,1,1,12,42637,2868,0.0102102,7.32118391990662,NA
+240,89,"Parallel workers, small model","final_answer 12",74,74,74,1,1,1,12,43625,2868,0.0054015,4.25370597839355,NA
+480,89,"One call, everything in the prompt","final_answer",142,144,140,0.985915492957746,0.972222222222222,0,1,75344,63653,0.01837755,36.3040578365326,NA
+480,89,"One agent, reads in batches","final_answer",142,41,41,0.288732394366197,1,0,9,98614,21623,0.01385835,18.4881629943848,9
+480,89,"Parallel workers","final_answer 24",142,142,142,1,1,1,24,85342,2876,0.0205059,11.4120740890503,NA
+480,89,"Parallel workers, small model","final_answer 24",142,142,142,1,1,1,24,85797,2876,0.01037025,7.62247490882874,NA
+20,90,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3564,2853,0.0008574,2.37209701538086,NA
+20,90,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4129,2912,0.00096825,2.7603440284729,2
+20,90,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3452,2853,0.0007902,2.12324094772339,NA
+20,90,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3502,2853,0.0004101,1.31544208526611,NA
+80,90,"One call, everything in the prompt","final_answer",22,22,22,1,1,1,1,13130,10797,0.00325575,7.21415781974792,NA
+80,90,"One agent, reads in batches","final_answer",22,12,12,0.545454545454545,1,0,3,10896,5596,0.0023898,6.26245188713074,3
+80,90,"Parallel workers","final_answer 4",22,22,22,1,1,1,4,14166,2861,0.0033675,3.2734808921814,NA
+80,90,"Parallel workers, small model","final_answer 4",22,22,22,1,1,1,4,14371,2861,0.00174525,2.74078798294067,NA
+240,90,"One call, everything in the prompt","final_answer",65,66,65,1,0.984848484848485,0,1,39131,31896,0.0099765,20.9604539871216,NA
+240,90,"One agent, reads in batches","final_answer",65,24,24,0.369230769230769,1,0,6,44052,10936,0.0081255,17.6869900226593,5
+240,90,"Parallel workers","final_answer 12",65,65,65,1,1,1,12,42542,2877,0.01015365,6.64369702339172,NA
+240,90,"Parallel workers, small model","final_answer 12",65,65,65,1,1,1,12,42063,2877,0.004933125,3.79781603813171,NA
+480,90,"One call, everything in the prompt","final_answer",117,114,112,0.957264957264957,0.982456140350877,0,1,73645,63559,0.01738155,33.2031819820404,NA
+480,90,"One agent, reads in batches","final_answer",117,22,22,0.188034188034188,1,0,7,60151,16285,0.0102942,15.6159088611603,7
+480,90,"Parallel workers","final_answer 24",117,117,117,1,1,1,24,84950,2874,0.0202557,10.2573959827423,NA
+480,90,"Parallel workers, small model","final_answer 24",117,117,117,1,1,1,24,85115,2874,0.01017735,6.27934813499451,NA
+20,91,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3559,2846,0.0008754,2.11172580718994,NA
+20,91,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4138,2906,0.00095625,2.44132089614868,2
+20,91,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3574,2846,0.0008652,2.02854990959167,NA
+20,91,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3578,2846,0.0004338,1.06896305084229,NA
+80,91,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12535,10760,0.00290685,5.89817500114441,NA
+80,91,"One agent, reads in batches","final_answer",18,18,18,1,1,1,5,30453,10918,0.0059574,11.1220319271088,5
+80,91,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,14435,2870,0.003537,4.08441185951233,NA
+80,91,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,14073,2870,0.0016599,2.60088801383972,NA
+240,91,"One call, everything in the prompt","final_answer",72,71,71,0.986111111111111,1,0,1,36610,31905,0.008454,15.4590198993683,NA
+240,91,"One agent, reads in batches","final_answer",72,21,21,0.291666666666667,1,0,5,30454,10908,0.0059679,10.6241989135742,5
+240,91,"Parallel workers","final_answer 12",72,72,72,1,1,1,12,42022,2884,0.00983175,5.70721507072449,NA
+240,91,"Parallel workers, small model","final_answer 12",72,72,72,1,1,1,12,42278,2884,0.004992675,3.81544589996338,NA
+480,91,"One call, everything in the prompt","final_answer",129,121,118,0.914728682170543,0.975206611570248,0,1,72206,63566,0.01651815,29.506541967392,NA
+480,91,"One agent, reads in batches","final_answer",129,31,31,0.24031007751938,1,0,6,43378,13590,0.0079404,11.565290927887,6
+480,91,"Parallel workers","final_answer 24",129,129,129,1,1,1,24,84803,2879,0.0201675,10.3338007926941,NA
+480,91,"Parallel workers, small model","final_answer 24",129,129,129,1,1,1,24,84629,2879,0.01003155,6.97547292709351,NA
+20,92,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3625,2843,0.0008931,2.44699001312256,NA
+20,92,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4332,2902,0.00108915,2.83646512031555,2
+20,92,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3632,2843,0.0008973,2.32219696044922,NA
+20,92,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3506,2843,0.00041085,1.05249810218811,NA
+80,92,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12241,10794,0.0027291,5.18217206001282,NA
+80,92,"One agent, reads in batches","final_answer",16,13,13,0.8125,1,0,3,10743,5571,0.00246915,6.3944730758667,3
+80,92,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,14302,2880,0.00345585,3.66992282867432,NA
+80,92,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,13855,2880,0.001593825,2.38801503181458,NA
+240,92,"One call, everything in the prompt","final_answer",68,68,68,1,1,1,1,37068,32009,0.0087234,34.8985359668732,NA
+240,92,"One agent, reads in batches","final_answer",68,19,19,0.279411764705882,1,0,4,19422,8264,0.0038811,8.16452717781067,4
+240,92,"Parallel workers","final_answer 12",68,68,68,1,1,1,12,42394,2877,0.0100734,6.20707893371582,NA
+240,92,"Parallel workers, small model","final_answer 12",68,68,68,1,1,1,12,42041,2877,0.0049308,4.40180897712708,NA
+480,92,"One call, everything in the prompt","final_answer",129,128,127,0.984496124031008,0.9921875,0,1,74216,63660,0.01766835,68.3517611026764,NA
+480,92,"One agent, reads in batches","final_answer",129,36,36,0.27906976744186,1,0,7,61087,16415,0.01149435,22.9187009334564,8
+480,92,"Parallel workers","final_answer 24",129,129,129,1,1,1,24,84916,2892,0.02020335,11.2691719532013,NA
+480,92,"Parallel workers, small model","final_answer 24",129,129,129,1,1,1,24,85592,2892,0.010304475,6.7457160949707,NA
+20,93,"One call, everything in the prompt","final_answer",7,7,7,1,1,1,1,3591,2861,0.00086955,2.37987089157104,NA
+20,93,"One agent, reads in batches","final_answer",7,7,7,1,1,1,2,4186,2992,0.00097275,4.59720396995544,3
+20,93,"Parallel workers","final_answer 1",7,7,7,1,1,1,1,3610,2861,0.00088095,2.03157687187195,NA
+20,93,"Parallel workers, small model","final_answer 1",7,7,7,1,1,1,1,3805,2861,0.000498975,1.51870489120483,NA
+80,93,"One call, everything in the prompt","final_answer",21,21,21,1,1,1,1,12917,10768,0.0031437,7.04586100578308,NA
+80,93,"One agent, reads in batches","final_answer",21,21,21,1,1,1,5,31747,10926,0.0062058,12.7952039241791,5
+80,93,"Parallel workers","final_answer 4",21,21,21,1,1,1,4,14066,2859,0.00332325,3.23505711555481,NA
+80,93,"Parallel workers, small model","final_answer 4",21,21,21,1,1,1,4,13911,2859,0.001615125,3.1160569190979,NA
+240,93,"One call, everything in the prompt","final_answer",53,53,53,1,1,1,1,36430,31966,0.00833745,15.2361369132996,NA
+240,93,"One agent, reads in batches","final_answer",53,29,29,0.547169811320755,1,0,9,98518,18960,0.0156804,21.4546029567719,8
+240,93,"Parallel workers","final_answer 12",53,53,53,1,1,1,12,42486,2905,0.0101016,5.33746004104614,NA
+240,93,"Parallel workers, small model","final_answer 12",53,53,53,1,1,1,12,42267,2905,0.0049851,4.40121388435364,NA
+480,93,"One call, everything in the prompt","final_answer",128,126,126,0.984375,1,0,1,72318,63707,0.01209525,58.6205492019653,NA
+480,93,"One agent, reads in batches","final_answer",128,31,31,0.2421875,1,0,7,60344,13649,0.0112278,19.8173098564148,6
+480,93,"Parallel workers","final_answer 24",128,128,128,1,1,1,24,84266,2884,0.01981425,10.2034201622009,NA
+480,93,"Parallel workers, small model","final_answer 24",128,128,128,1,1,1,24,85388,2884,0.010243725,6.65858006477356,NA
+20,94,"One call, everything in the prompt","final_answer",2,2,2,1,1,1,1,3441,2859,0.0007845,1.87860798835754,NA
+20,94,"One agent, reads in batches","final_answer",2,2,2,1,1,1,2,4059,2918,0.00092715,2.63384294509888,2
+20,94,"Parallel workers","final_answer 1",2,2,2,1,1,1,1,3506,2859,0.0008235,2.34430813789368,NA
+20,94,"Parallel workers, small model","final_answer 1",2,2,2,1,1,1,1,3594,2859,0.00043815,1.33301305770874,NA
+80,94,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12620,10724,0.0029727,6.13123607635498,NA
+80,94,"One agent, reads in batches","final_answer",16,13,13,0.8125,1,0,4,19250,8222,0.00402855,7.42845606803894,4
+80,94,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,13942,2866,0.00325605,3.70551991462708,NA
+80,94,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,13980,2866,0.001639425,2.58531093597412,NA
+240,94,"One call, everything in the prompt","final_answer",59,59,59,1,1,1,1,36170,31880,0.00819675,14.9959468841553,NA
+240,94,"One agent, reads in batches","final_answer",59,38,38,0.64406779661017,1,0,9,100721,21604,0.0163089,21.4310200214386,9
+240,94,"Parallel workers","final_answer 12",59,59,59,1,1,1,12,42179,2875,0.0099327,5.72730302810669,NA
+240,94,"Parallel workers, small model","final_answer 12",59,59,59,1,1,1,12,41982,2875,0.00490725,3.68082690238953,NA
+480,94,"One call, everything in the prompt","final_answer",107,109,106,0.990654205607477,0.972477064220184,0,2,143072,63910,0.02302875,150.521282911301,NA
+480,94,"One agent, reads in batches","final_answer",107,27,27,0.252336448598131,1,0,8,77964,19010,0.0113826,22.2381401062012,9
+480,94,"Parallel workers","final_answer 24",107,107,107,1,1,1,24,84745,2885,0.0200472,10.863224029541,NA
+480,94,"Parallel workers, small model","final_answer 24",107,107,107,1,1,1,24,84298,2885,0.0098895,6.55885720252991,NA
+20,95,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3523,2848,0.0008301,1.83061385154724,NA
+20,95,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4118,2908,0.00095895,2.64801621437073,2
+20,95,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3563,2848,0.0006813,1.94414496421814,NA
+20,95,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3892,2848,0.00052575,1.43571496009827,NA
+80,95,"One call, everything in the prompt","final_answer",23,23,23,1,1,1,1,12637,10793,0.002964,5.82454204559326,NA
+80,95,"One agent, reads in batches","final_answer",23,23,23,1,1,1,5,30392,10951,0.00594015,13.1580998897552,5
+80,95,"Parallel workers","final_answer 4",23,23,23,1,1,1,4,14240,2869,0.00341595,3.43544793128967,NA
+80,95,"Parallel workers, small model","final_answer 4",23,23,23,1,1,1,4,13964,2869,0.001625175,2.51103901863098,NA
+240,95,"One call, everything in the prompt","final_answer",61,61,61,1,1,1,1,36968,31969,0.00865305,16.5827419757843,NA
+240,95,"One agent, reads in batches","final_answer",61,59,59,0.967213114754098,1,0,12,179240,29710,0.02656575,27.7250981330872,12
+240,95,"Parallel workers","final_answer 12",61,61,61,1,1,1,12,42374,2883,0.0100272,6.14585518836975,NA
+240,95,"Parallel workers, small model","final_answer 12",61,61,61,1,1,1,12,42400,2883,0.0050214,4.03614902496338,NA
+480,95,"One call, everything in the prompt","final_answer",149,150,146,0.979865771812081,0.973333333333333,0,2,149214,63724,0.0358545,67.9840531349182,NA
+480,95,"One agent, reads in batches","final_answer",149,57,56,0.375838926174497,0.982456140350877,0,12,180988,27163,0.03031935,45.683228969574,12
+480,95,"Parallel workers","final_answer 24",149,149,149,1,1,1,24,86181,2881,0.02096865,10.4970469474792,NA
+480,95,"Parallel workers, small model","final_answer 24",149,149,149,1,1,1,24,85852,2881,0.010385625,6.51310110092163,NA
+20,96,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3565,2856,0.00085485,2.19290995597839,NA
+20,96,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4120,2916,0.0009597,2.99287581443787,2
+20,96,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3476,2856,0.00080145,1.70578503608704,NA
+20,96,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3420,2856,0.000383925,0.98586106300354,NA
+80,96,"One call, everything in the prompt","final_answer",25,25,25,1,1,1,1,13081,10815,0.00322455,8.04216599464417,NA
+80,96,"One agent, reads in batches","final_answer",25,20,20,0.8,1,0,4,19066,8283,0.0038406,6.75842785835266,4
+80,96,"Parallel workers","final_answer 4",25,25,25,1,1,1,4,14346,2895,0.0034737,3.70200514793396,NA
+80,96,"Parallel workers, small model","final_answer 4",25,25,25,1,1,1,4,14560,2895,0.00180105,2.46081209182739,NA
+240,96,"One call, everything in the prompt","final_answer",63,61,61,0.968253968253968,1,0,1,36885,31961,0.0086181,16.1685090065002,NA
+240,96,"One agent, reads in batches","final_answer",63,25,25,0.396825396825397,1,0,6,44212,13688,0.00766755,15.4212839603424,6
+240,96,"Parallel workers","final_answer 12",63,63,63,1,1,1,12,43100,2895,0.01047765,8.39633917808533,NA
+240,96,"Parallel workers, small model","final_answer 12",63,63,63,1,1,1,12,43050,2895,0.005223825,3.96672701835632,NA
+480,96,"One call, everything in the prompt","final_answer",125,113,103,0.824,0.911504424778761,0,1,72659,63675,0.01230255,63.2137758731842,NA
+480,96,"One agent, reads in batches","final_answer",125,58,58,0.464,1,0,11,151595,27062,0.0220734,41.2356140613556,12
+480,96,"Parallel workers","final_answer 24",125,125,125,1,1,1,24,84498,2880,0.0199566,10.6873781681061,NA
+480,96,"Parallel workers, small model","final_answer 24",125,125,125,1,1,1,24,85245,2880,0.0102024,7.36572909355164,NA
+20,97,"One call, everything in the prompt","final_answer",5,5,5,1,1,1,1,3534,2851,0.00083805,2.07928609848022,NA
+20,97,"One agent, reads in batches","final_answer",5,5,5,1,1,1,2,4127,2911,0.0009657,2.49177479743958,2
+20,97,"Parallel workers","final_answer 1",5,5,5,1,1,1,1,3624,2851,0.00089205,2.34326004981995,NA
+20,97,"Parallel workers, small model","final_answer 1",5,5,5,1,1,1,1,3661,2851,0.000457125,1.25667905807495,NA
+80,97,"One call, everything in the prompt","final_answer",16,16,16,1,1,1,1,12513,10819,0.00288285,5.80733513832092,NA
+80,97,"One agent, reads in batches","final_answer",16,16,16,1,1,1,7,56939,11116,0.01099245,28.2783119678497,6
+80,97,"Parallel workers","final_answer 4",16,16,16,1,1,1,4,13868,2891,0.003186,3.30700087547302,NA
+80,97,"Parallel workers, small model","final_answer 4",16,16,16,1,1,1,4,14056,2891,0.0016494,2.43785405158997,NA
+240,97,"One call, everything in the prompt","final_answer",64,63,63,0.984375,1,0,1,36678,31921,0.00850335,15.5287458896637,NA
+240,97,"One agent, reads in batches","final_answer",64,43,43,0.671875,1,0,9,102797,21610,0.01665015,27.0354218482971,9
+240,97,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42236,2885,0.0097959,5.82336020469666,NA
+240,97,"Parallel workers, small model","final_answer 12",64,65,64,1,0.984615384615385,0,12,42540,2885,0.00507555,3.89227199554443,NA
+480,97,"One call, everything in the prompt","final_answer",127,120,120,0.94488188976378,1,0,1,74632,63682,0.0179328,74.5468270778656,NA
+480,97,"One agent, reads in batches","final_answer",127,72,72,0.566929133858268,1,0,15,284683,35123,0.0419706,67.4116370677948,15
+480,97,"Parallel workers","final_answer 24",127,127,127,1,1,1,24,84852,2885,0.02017305,10.1467299461365,NA
+480,97,"Parallel workers, small model","final_answer 24",127,127,127,1,1,1,24,83921,2885,0.009807225,6.16995286941528,NA
+20,98,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3557,2831,0.00085725,2.5055661201477,NA
+20,98,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4132,2891,0.0009549,2.95530605316162,2
+20,98,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3543,2831,0.00084885,2.2350800037384,NA
+20,98,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3575,2831,0.000434025,1.2046389579773,NA
+80,98,"One call, everything in the prompt","final_answer",18,18,18,1,1,1,1,12937,10797,0.00314535,6.34218716621399,NA
+80,98,"One agent, reads in batches","final_answer",18,18,18,1,1,1,5,30380,11025,0.00498315,16.5753710269928,6
+80,98,"Parallel workers","final_answer 4",18,18,18,1,1,1,4,13995,2890,0.0032703,3.70026397705078,NA
+80,98,"Parallel workers, small model","final_answer 4",18,18,18,1,1,1,4,14378,2890,0.00175005,2.70137500762939,NA
+240,98,"One call, everything in the prompt","final_answer",57,57,57,1,1,1,1,36137,32052,0.0081171,31.7408838272095,NA
+240,98,"One agent, reads in batches","final_answer",57,48,48,0.842105263157895,1,0,12,181506,27231,0.0276648,57.3111300468445,12
+240,98,"Parallel workers","final_answer 12",57,57,57,1,1,1,12,42183,2877,0.0098991,5.48273706436157,NA
+240,98,"Parallel workers, small model","final_answer 12",57,57,57,1,1,1,12,42190,2877,0.00495165,4.87933015823364,NA
+480,98,"One call, everything in the prompt","final_answer",137,137,135,0.985401459854015,0.985401459854015,0,1,73748,63697,0.01740915,65.9748768806458,NA
+480,98,"One agent, reads in batches","final_answer",137,54,54,0.394160583941606,1,0,11,152369,24444,0.02349405,52.4843559265137,11
+480,98,"Parallel workers","final_answer 24",137,137,137,1,1,1,24,85062,2883,0.020313,11.1619431972504,NA
+480,98,"Parallel workers, small model","final_answer 24",137,137,137,1,1,1,24,87304,2883,0.0108291,6.97993803024292,NA
+20,99,"One call, everything in the prompt","final_answer",6,6,6,1,1,1,1,3507,2855,0.0008277,1.93715596199036,NA
+20,99,"One agent, reads in batches","final_answer",6,6,6,1,1,1,2,4081,2986,0.0009183,4.04970502853394,3
+20,99,"Parallel workers","final_answer 1",6,6,6,1,1,1,1,3504,2855,0.0008259,1.83624696731567,NA
+20,99,"Parallel workers, small model","final_answer 1",6,6,6,1,1,1,1,3455,2855,0.00039825,1.00946593284607,NA
+80,99,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12791,10801,0.00305055,6.12644100189209,NA
+80,99,"One agent, reads in batches","final_answer",19,19,19,1,1,1,6,45055,11138,0.00914535,30.2413859367371,6
+80,99,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14021,2876,0.0032787,3.43016409873962,NA
+80,99,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14080,2876,0.00165705,2.23689007759094,NA
+240,99,"One call, everything in the prompt","final_answer",64,62,61,0.953125,0.983870967741935,0,1,37213,31875,0.0088284,16.919224023819,NA
+240,99,"One agent, reads in batches","final_answer",64,44,44,0.6875,1,0,9,100757,21585,0.01728555,21.6619710922241,9
+240,99,"Parallel workers","final_answer 12",64,64,64,1,1,1,12,42881,2867,0.01035975,6.59994411468506,NA
+240,99,"Parallel workers, small model","final_answer 12",64,64,64,1,1,1,12,43251,2867,0.005290875,3.85004711151123,NA
+480,99,"One call, everything in the prompt","final_answer",141,142,138,0.978723404255319,0.971830985915493,0,1,71853,63429,0.0163239,29.3758919239044,NA
+480,99,"One agent, reads in batches","final_answer",141,65,65,0.460992907801418,1,0,11,149598,26951,0.022416,40.1190791130066,12
+480,99,"Parallel workers","final_answer 24",141,141,141,1,1,1,24,84987,2869,0.02029545,10.3263840675354,NA
+480,99,"Parallel workers, small model","final_answer 24",141,141,141,1,1,1,24,86067,2869,0.010471725,6.75476598739624,NA
+20,100,"One call, everything in the prompt","final_answer",3,3,3,1,1,1,1,3624,2821,0.00089925,2.84323787689209,NA
+20,100,"One agent, reads in batches","final_answer",3,3,3,1,1,1,2,4071,2881,0.0009393,2.43498206138611,2
+20,100,"Parallel workers","final_answer 1",3,3,3,1,1,1,1,3460,2821,0.00080085,1.93648386001587,NA
+20,100,"Parallel workers, small model","final_answer 1",3,3,3,1,1,1,1,3566,2821,0.000432225,1.2711808681488,NA
+80,100,"One call, everything in the prompt","final_answer",19,19,19,1,1,1,1,12993,10792,0.0031794,6.61237597465515,NA
+80,100,"One agent, reads in batches","final_answer",19,19,19,1,1,1,7,56439,11089,0.0120582,28.7834479808807,6
+80,100,"Parallel workers","final_answer 4",19,19,19,1,1,1,4,14026,2882,0.00328935,4.23815202713013,NA
+80,100,"Parallel workers, small model","final_answer 4",19,19,19,1,1,1,4,14352,2882,0.001742475,2.54004502296448,NA
+240,100,"One call, everything in the prompt","final_answer",68,67,67,0.985294117647059,1,0,1,36307,31895,0.0082911,15.2982170581818,NA
+240,100,"One agent, reads in batches","final_answer",68,38,38,0.558823529411765,1,0,9,99759,19012,0.01393995,22.2814230918884,8
+240,100,"Parallel workers","final_answer 12",68,68,68,1,1,1,12,42770,2887,0.01029945,6.21895098686218,NA
+240,100,"Parallel workers, small model","final_answer 12",68,68,68,1,1,1,12,43046,2887,0.005232525,4.29571890830994,NA
+480,100,"One call, everything in the prompt","final_answer",108,91,91,0.842592592592593,1,0,1,71496,63521,0.01607595,28.3824989795685,NA
+480,100,"One agent, reads in batches","final_answer",108,31,31,0.287037037037037,1,0,7,61282,16345,0.01155405,16.4032127857208,7
+480,100,"Parallel workers","final_answer 24",108,108,108,1,1,1,24,84801,2884,0.0201501,10.4561648368835,NA
+480,100,"Parallel workers, small model","final_answer 24",108,108,108,1,1,1,24,84971,2884,0.01012605,6.57163190841675,NA

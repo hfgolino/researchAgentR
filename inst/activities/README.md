@@ -3,6 +3,10 @@
 Numbered R scripts, one or two per session. Copy them to a working folder with
 `file.copy(system.file("activities", package = "researchAgentR"), ".", recursive = TRUE)`.
 
+The six experiments of the slides have their own folder, with scripts and the
+recorded results: `system.file("experiments", package = "researchAgentR")`
+(see its README).
+
 ## Format of every script (same as the llmClassificR activities)
 
 ```

@@ -1,3 +1,30 @@
+# researchAgentR 0.1.9
+
+* Activity 06: when the live finder reports no instrument (the usual outcome
+  on the live web: six of the seven recorded runs between October 11 and
+  November 23, 2026), the script no longer stops at Step 5. It says so and goes
+  on with the answer of the one run that succeeded (October 12, 2026,
+  gpt-oss-120b), written out in the script as the agent gave it, so that the
+  verification steps 6 to 8 can be done by every participant. The object
+  `used_recorded_answer` says which table is in use.
+
+# researchAgentR 0.1.8
+
+The activities catch up with the slides of November 29, 2026.
+
+* New folder `inst/experiments`: the scripts behind Experiments 1, 2, 4 and 5
+  of the slides, the result files of the live runs of November 27 to 29, 2026
+  (seven models), and a script that redraws the figures from those files
+  without calling a model. See its README.
+* Activity 05: the ten-run results of the four scouts replace "often" in the
+  expected output; a note on models that search in parallel; Exercise 6 (the
+  same title with and without the journal and year in the search) with its
+  solution; one more entry under "What can go wrong".
+* Activity 08: a table of every live attempt of the manuscript experiment,
+  as on the slides.
+* Activities 01 and 02: an optional OpenAI step next to the optional
+  Anthropic one.
+
 # researchAgentR 0.1.7
 
 First live run on OpenAI and Anthropic models (November 28, 2026, script

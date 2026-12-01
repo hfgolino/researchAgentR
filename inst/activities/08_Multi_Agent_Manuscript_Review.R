@@ -508,6 +508,20 @@ aggregate(cbind(caught, n_issues, cost, total_tokens) ~ arm, data = cmp, FUN = m
 # with these numbers, not with impressions: does the team catch more, and at
 # what price per planted error caught?
 
+# ALL LIVE ATTEMPTS SO FAR (November 22 and 23, 2026; slides, Experiment 3).
+# Planted errors found, of 6:
+#   checks in code (no model)        4            free; the same four every time
+#   checks + one model pass          5            about 1 cent
+#   single agent reviewer            4, 3, 3      34,000 to 41,000 tokens
+#   lead with workers                2, 1, 0, 3, 3   2,000 to 91,000 tokens; one
+#                                                 attempt delegated nothing
+# Read it from the top: running the code checks first gains more than the
+# choice between one agent and a team. The manuscript fits in one context
+# and its parts depend on each other, so a team has nothing to be good at
+# here. Experiment 4 on the slides (screening 20 to 480 study cards, script
+# "Workshop live experiments.R" in the folder experiments) is the opposite
+# case: independent parts, where parallel workers gave the best lists.
+
 # Put all methods side by side (cost per planted error caught):
 arm_means <- aggregate(cbind(caught, cost) ~ arm, data = cmp, FUN = mean)
 summary_table <- rbind(grades[, c("method", "caught", "cost")],

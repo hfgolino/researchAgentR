@@ -302,14 +302,65 @@ answer_table <- function(items) {
 }
 
 # An empty answer is a result too (the finder found nothing it could support),
-# but the rest of the script needs at least one instrument.
-if (length(ep_finder$answer$instruments) == 0) {
-  stop("The finder stopped with '", ep_finder$stop_reason, "' and reported no instrument. ",
-       "Read the trajectory (view_episode(ep_finder)) to see why, then run STEP 5 again ",
-       "with keep(\"act06_finder\", ..., refresh = TRUE). Raise the budget only if the ",
-       "trajectory shows steady progress.")
+# and on the live web it is the usual one: in seven live runs of this script
+# between October 11 and November 23, 2026, one run reported instruments. Most
+# of the others stopped at the step limit because publisher pages refused the
+# reader. So that STEPS 6 to 8 can be done either way, the answer of the run
+# that succeeded (October 12, 2026, gpt-oss-120b) is written out below, exactly
+# as the agent gave it, apart from typographic quotes and dashes written plainly.
+# It is the same table as on the slides. It has not been corrected: finding
+# which of its rows survive the checks is the point of STEPS 6 to 8.
+recorded_instruments <- list(
+  list(
+    instrument = "De Jong Gierveld Loneliness Scale (DJGLS) - 11-item and 6-item versions",
+    n_items = 11L,
+    response_format = "Five-point Likert scale ranging from 'Strongly disagree' to 'Strongly agree'",
+    reliability = "Cronbach's alpha = 0.8 (11-item) and 0.67 (6-item); test-retest ICC \u2265 0.9 (two-weeks).",
+    reliability_quote = "adequate internal consistency (Cronbach's alpha = 0.8 (11 item) and 0.67 (6 item)), excellent test-retest (two-weeks) reliability (ICC \u2265 0.9)",
+    validity_evidence = "Construct, convergent and divergent validity were demonstrated; significant correlation with ULCA-16 (r \u2265 0.6).",
+    population = "Community-dwelling Portuguese older adults (age \u226565, N=466)",
+    license_availability = "Open access article; items can be used under the journal's Creative Commons licence (CC-BY).",
+    doi = "10.1186/s12877-026-07875-z",
+    source_url = "https://doi.org/10.1186/s12877-026-07875-z"
+  ),
+  list(
+    instrument = "Social and Emotional Loneliness Scale for Adults - Short Form (SELSA-S)",
+    n_items = 15L,
+    response_format = "Five-point frequency scale (e.g., 'Never', 'Rarely', 'Sometimes', 'Often', 'Always')",
+    reliability = "Internal consistency varied across subscales, alpha and omega ranging from 0.54 to 0.95.",
+    reliability_quote = "SELSA-S scale showed variable internal consistency, with alpha and omega coefficients ranging from 0.54 to 0.95 across models and subscales.",
+    validity_evidence = "Convergent and discriminant validity supported by expected correlations with other loneliness measures and unrelated constructs; original three-factor structure (family, social, romantic) showed best fit.",
+    population = "Spanish community-dwelling older adults (age 65-90, N=147)",
+    license_availability = "Open access article; items can be used under the journal's Creative Commons licence (CC-BY).",
+    doi = "10.1186/s13104-026-07699-5",
+    source_url = "https://doi.org/10.1186/s13104-026-07699-5"
+  ),
+  list(
+    instrument = "UCLA 3-Item Loneliness Scale (Japanese version)",
+    n_items = 3L,
+    response_format = "Three-point Likert scale ('Hardly ever', 'Some of the time', 'Often')",
+    reliability = "Cronbach's alpha = 0.86 (reported for the Japanese version).",
+    reliability_quote = "The Japanese three-item UCLA Loneliness Scale demonstrated good internal consistency (Cronbach's \u03b1 = 0.86).",
+    validity_evidence = "Factor analysis confirmed a single-factor structure; correlations with related constructs (e.g., depression) were in the expected direction, supporting convergent validity.",
+    population = "Community-dwelling Japanese older adults (age \u226565, N=?? reported in article)",
+    license_availability = "Open access article; items provided in the article under the journal's licence (CC-BY for this article).",
+    doi = "10.1111/ggi.13758",
+    source_url = "https://doi.org/10.1111/ggi.13758"
+  )
+)
+
+found <- ep_finder$answer$instruments
+if (length(found) == 0) {
+  message("The finder stopped with '", ep_finder$stop_reason, "' and reported no instrument. ",
+          "Read the trajectory (view_episode(ep_finder)) to see why. STEPS 6 to 8 go on ",
+          "with the recorded answer of October 12, 2026. To try the live finder again: ",
+          "keep(\"act06_finder\", ..., refresh = TRUE). Raise the budget only if the ",
+          "trajectory shows steady progress.")
+  found <- recorded_instruments
 }
-instruments <- answer_table(ep_finder$answer$instruments)
+used_recorded_answer <- identical(found, recorded_instruments)
+used_recorded_answer     # TRUE: the table below is the recorded one, not your run
+instruments <- answer_table(found)
 for (f in setdiff(names(instrument_schema$instruments$items$fields), names(instruments))) {
   instruments[[f]] <- NA_character_   # an optional field no instrument used
 }
@@ -511,8 +562,9 @@ save_table(final_table, "measurement_finder_loneliness.csv")   # opens cleanly i
 #   PubMed Central articles are read through Europe PMC, which has full text
 #   only for the open-access ones.
 # - The finder reports no instrument: nothing it read supported an entry
-#   (blocked pages, a model that mistyped addresses). The script stops at
-#   STEP 5 with a message; read the trajectory, then run the finder again.
+#   (blocked pages, a model that mistyped addresses). STEP 5 says so and
+#   goes on with the recorded answer of October 12, 2026, so STEPS 6 to 8
+#   still run; read the trajectory, then try the finder again.
 # - Prompt injection: a page tells the agent what to report (Step 2). Tool
 #   outputs are marked untrusted, but check every license and every number
 #   in code or by reading the source.

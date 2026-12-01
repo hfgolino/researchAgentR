@@ -523,6 +523,13 @@ researchAgentR:::.over_budget
 planner_claude <- agent(name = "study_planner_claude", instructions = planner$instructions,
                         model = "anthropic:claude-haiku-5-5", tools = tools)
 ep_claude <- keep("loop_planner_pilot_claude", run(planner_claude, task_pilot, budget = b))
+# OPTIONAL, PAID (needs OPENAI_API_KEY; a fraction of a cent):
+planner_openai <- agent(name = "study_planner_openai", instructions = planner$instructions,
+                        model = "openai:gpt-6-luna", tools = tools)
+ep_openai <- keep("loop_planner_pilot_openai", run(planner_openai, task_pilot, budget = b))
+# Count the model calls of each trace. A model that asks for several tools
+# in one reply needs fewer steps for the same task. On Friday and Saturday the
+# slides show what that changes (Experiments 2 and 4, on seven models).
 # OPTIONAL, LOCAL AND FREE (needs Ollama and `ollama pull qwen3:4b`; an agent
 # loop on a laptop can take minutes per task, see Activity 11):
 planner_local <- agent(name = "study_planner_local", instructions = planner$instructions,
