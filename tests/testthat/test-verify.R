@@ -5,6 +5,10 @@ test_that("title similarity is a token-set Jaccard index after normalization", {
   expect_equal(.title_similarity("Exploratory Graph Analysis", "exploratory graph analysis."), 1)
   expect_equal(.title_similarity("graph analysis", "exploratory graph analysis"), 2 / 3)
   expect_equal(.title_similarity("Psychom\u00e9trie", "psychometrie"), 1)   # accents removed
+  expect_equal(.title_similarity("Psicome\u0301trie", "psicometrie"), 1)
+  expect_equal(.title_similarity("Sa\u00fade e avalia\u00e7\u00e3o", "saude e avaliacao"), 1)
+  expect_equal(.title_similarity("pre-test", "pre test"), 1)
+  expect_equal(.title_similarity("pre-test", "pretest"), 0)
   expect_equal(.title_similarity("abc", "xyz"), 0)
   expect_true(is.na(.title_similarity(NA, "x")))
   expect_length(.title_similarity(c("a b", "c"), c("a b", "d")), 2)

@@ -1,6 +1,6 @@
 # Software Setup Guide: LLM Agents for Research Using R
 
-Updated November 23, 2026 · Hudson Golino, University of Virginia
+Updated December 1, 2026 · Hudson Golino, University of Virginia
 
 Complete the five steps below before the first session on December 2, 2026. They take about one hour, and everything that is required is free.
 
@@ -68,7 +68,7 @@ library(researchAgentR)
 packageVersion("researchAgentR")
 ```
 
-The last line should print 0.1.5 or a later version.
+The last line should print 0.1.9 or a later version. If it prints an earlier one (the package was updated on December 1, 2026), restart R (**Session**, **Restart R**), run the `install_github` line again, and then copy the course scripts again with `overwrite = TRUE`, as explained below.
 
 - If R asks "Do you want to install from sources the package which needs compilation?", answer **no**.
 - If Windows asks whether to create a personal library, answer **yes**.
@@ -80,7 +80,9 @@ Then copy the course scripts into your project folder:
 file.copy(system.file("activities", package = "researchAgentR"), ".", recursive = TRUE)
 ```
 
-This prints `TRUE` and creates a folder `activities` with the 20 numbered scripts of the course and a `solutions` folder.
+This prints `TRUE` and creates a folder `activities` with the 21 numbered scripts of the course and a `solutions` folder. After an update of the package, run the line again with `overwrite = TRUE` added to get the current scripts. Copying again replaces the scripts in the folder, so first save any script you changed under another name.
+
+The scripts and recorded results behind the experiments on the slides are in a second folder, copied the same way: `file.copy(system.file("experiments", package = "researchAgentR"), ".", recursive = TRUE)`.
 
 Optional: `install.packages("mirai")` lets one activity of Day 2 run several agents at the same time. Without it they run one after another.
 
@@ -283,7 +285,7 @@ Still stuck? Copy the complete output of `verify_setup(test_apis = TRUE)` and of
 
 - [ ] R 4.3 or later and RStudio open without errors
 - [ ] A course project folder exists and contains the `activities` folder
-- [ ] `packageVersion("researchAgentR")` prints 0.1.5 or later
+- [ ] `packageVersion("researchAgentR")` prints 0.1.9 or later
 - [ ] `.Renviron` holds the Groq, OpenAlex and Tavily keys and your e-mail address
 - [ ] `verify_setup(test_apis = TRUE)` shows `OK` for `API groq`, `API groq chat`, `API openalex` and `API crossref`
 - [ ] `web_search()` returned three results

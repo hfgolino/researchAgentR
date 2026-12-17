@@ -273,6 +273,11 @@
   body <- list(model = m$model, messages = .to_ollama_messages(messages), stream = FALSE,
                options = list(num_predict = max_tokens))
   if (!is.null(temperature)) body$options$temperature <- temperature
+  # In JSON mode Qwen3 can exhaust the entire output budget before
+  # producing the first field. Respect an explicit effort or think setting.
+  if (is.null(effort) && !is.null(output_schema) && grepl("^qwen3(:|$)", m$model)) {
+    body$think <- FALSE
+  }
   if (!is.null(effort)) {
     # FALSE turns thinking off; gpt-oss takes a level; other models TRUE/FALSE
     body$think <- if (effort %in% c("none", "off")) FALSE else

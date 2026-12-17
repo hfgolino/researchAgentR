@@ -872,9 +872,13 @@ find_open_access <- function(doi) {
 
 # Lower case, accents removed, punctuation to spaces, single spaces.
 .lit_normalize_text <- function(x) {
-  x <- iconv(as.character(x), from = "UTF-8", to = "ASCII//TRANSLIT", sub = "")
-  x <- tolower(x)
-  x <- gsub("[^a-z0-9 ]+", " ", x)
+  # Mark real word boundaries first. On some Macs iconv writes an accented
+  # letter as punctuation plus the base letter, which must stay in the word.
+  x <- enc2utf8(as.character(x))
+  x <- gsub("\\p{M}+", "", x, perl = TRUE)
+  x <- gsub("[^\\p{L}\\p{N}]+", " ", x, perl = TRUE)
+  x <- iconv(x, from = "UTF-8", to = "ASCII//TRANSLIT", sub = "")
+  x <- gsub("[^a-z0-9 ]+", "", tolower(x))
   trimws(gsub("\\s+", " ", x))
 }
 

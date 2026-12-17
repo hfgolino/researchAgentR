@@ -1,3 +1,9 @@
+# researchAgentR 0.1.9.9001
+
+* For structured replies from Ollama qwen3, the default now disables
+  thinking so the model can return JSON within the output limit. Explicit
+  effort and think settings still take priority. Plain chat is unchanged.
+
 # researchAgentR 0.1.9
 
 * Activity 06: when the live finder reports no instrument (the usual outcome

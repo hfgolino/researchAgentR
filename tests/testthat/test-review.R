@@ -204,3 +204,24 @@ test_that("a quote is located in the original text whatever its typography", {
   expect_length(.locate("six-point format", src)$start, 0)
   expect_length(.locate("t(48) = 2.51", "t(48) = 2.51 and again t(48) = 2.51")$start, 1)   # exact first
 })
+
+test_that("Qwen3 reserves its structured reply budget and respects explicit settings", {
+  bodies <- list()
+  testthat::local_mocked_bindings(.perform = function(req, ...) {
+    bodies[[length(bodies) + 1L]] <<- req$body$data
+    list(body = list(message = list(content = '{"suggestions":[]}'), done_reason = "stop"),
+         cached = FALSE, latency = 0, headers = list())
+  })
+  model <- "ollama:qwen3:4b"
+  form <- list(type = "object")
+  chat("check", model = model, output_schema = form)
+  chat("check", model = model)
+  chat("check", model = model, output_schema = form, effort = "high")
+  chat("check", model = model, output_schema = form, think = TRUE)
+  chat("check", model = "ollama:llama3.2", output_schema = form)
+  expect_identical(bodies[[1]]$think, FALSE)
+  expect_null(bodies[[2]]$think)
+  expect_identical(bodies[[3]]$think, TRUE)
+  expect_identical(bodies[[4]]$think, TRUE)
+  expect_null(bodies[[5]]$think)
+})
