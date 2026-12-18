@@ -14,12 +14,16 @@ review_manuscript(
   model = default_model("lead"),
   confidential = FALSE,
   run_code = TRUE,
-  max_section_tokens = 2500
+  max_section_tokens = 2500,
+  sections = NULL
 )
 }
 \arguments{
-\item{path}{A manuscript file or folder (.md, .Rmd, .qmd, .tex, .txt, or
-.pdf with the context module), or a data frame from \code{read_documents()}.}
+\item{path}{A public HTML article URL, saved HTML file (requires xml2),
+local manuscript (.pdf, .md, .Rmd, .qmd, .tex or .txt), folder of
+supported documents, or a data frame from \code{\link[=read_documents]{read_documents()}}. A URL
+contacts its website even in confidential mode. For private material
+choose a local file. Download PDFs before reviewing them.}
 
 \item{focus}{Categories the reviewer covers (all by default).}
 
@@ -38,6 +42,11 @@ guide as text) used for the "style" category.}
 \item{run_code}{Run the R code of .R/.Rmd/.qmd files in the sandbox?}
 
 \item{max_section_tokens}{Sections longer than this are split for review.}
+
+\item{sections}{By default \code{NULL} includes the whole document. Select
+nonempty headings by position (starting at 1) or exact name. For PDFs
+these are pages containing text. Only selected text is checked. Partial
+reviews skip document-wide citation, code and label checks.}
 }
 \value{
 A data frame of class \code{manuscript_review}, one row per suggestion,
@@ -85,6 +94,9 @@ accepted and no network check (DOIs) is made.
 \examples{
 f <- system.file("extdata", "synthetic_methods_draft.md", package = "researchAgentR")
 \dontrun{
+article <- "https://arxiv.org/html/2601.17010v1"
+review_manuscript(article, sections = 1, model = "ollama:qwen3:4b",
+                  confidential = TRUE, run_code = FALSE)
 rev <- review_manuscript(f, focus = c("methods", "reporting"))
 rev
 review_report(rev, "review.html")

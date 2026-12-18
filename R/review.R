@@ -532,8 +532,15 @@ default_style_rules <- function(em_dash = TRUE, first_person_plural = TRUE,
 #' With `confidential = TRUE`, only local models (see [providers()]) are
 #' accepted and no network check (DOIs) is made.
 #'
-#' @param path A manuscript file or folder (.md, .Rmd, .qmd, .tex, .txt, or
-#'   .pdf with the context module), or a data frame from `read_documents()`.
+#' @param path A public HTML article URL, saved HTML file (requires xml2),
+#'   local manuscript (.pdf, .md, .Rmd, .qmd, .tex or .txt), folder of
+#'   supported documents, or a data frame from [read_documents()]. A URL
+#'   contacts its website even in confidential mode. For private material
+#'   choose a local file. Download PDFs before reviewing them.
+#' @param sections By default `NULL` includes the whole document. Select
+#'   nonempty headings by position (starting at 1) or exact name. For PDFs
+#'   these are pages containing text. Only selected text is checked. Partial
+#'   reviews skip document-wide citation, code and label checks.
 #' @param focus Categories the reviewer covers (all by default).
 #' @param guidelines Optional reporting guidelines or journal instructions,
 #'   as text or a file path (for example a reporting checklist).
@@ -554,6 +561,9 @@ default_style_rules <- function(em_dash = TRUE, first_person_plural = TRUE,
 #' @examples
 #' f <- system.file("extdata", "synthetic_methods_draft.md", package = "researchAgentR")
 #' \dontrun{
+#' article <- "https://arxiv.org/html/2601.17010v1"
+#' review_manuscript(article, sections = 1, model = "ollama:qwen3:4b",
+#'                   confidential = TRUE, run_code = FALSE)
 #' rev <- review_manuscript(f, focus = c("methods", "reporting"))
 #' rev
 #' review_report(rev, "review.html")
@@ -563,13 +573,15 @@ review_manuscript <- function(path, focus = c("argument", "clarity", "structure"
                                               "reporting", "references", "style"),
                               guidelines = NULL, style = NULL,
                               rules = default_style_rules(), model = default_model("lead"),
-                              confidential = FALSE, run_code = TRUE, max_section_tokens = 2500) {
+                              confidential = FALSE, run_code = TRUE, max_section_tokens = 2500,
+                              sections = NULL) {
   focus <- match.arg(focus, several.ok = TRUE)
   if (confidential) .require_local(model)
   stage1 <- .review_checks(path, rules = rules, style = style, confidential = confidential,
-                           run_code = run_code)
+                           run_code = run_code, sections = sections)
   docs <- stage1$docs
   body <- stage1$body
+  if (!nrow(body)) .stop("Choose at least one section outside the reference list.")
 
   # Stage 2: one reviewer call per section chunk.
   if (!is.null(guidelines) && length(guidelines) == 1 && file.exists(guidelines)) {
@@ -659,16 +671,26 @@ review_manuscript <- function(path, focus = c("argument", "clarity", "structure"
 # Stage 1 on its own (no model): read, split body and references, run every
 # check. Exposed through review_checks() for teaching and offline use.
 .review_checks <- function(path, rules = default_style_rules(), style = NULL, confidential = FALSE,
-                           run_code = TRUE) {
-  docs <- .docs(path)
+                           run_code = TRUE, sections = NULL) {
+  docs <- .review_selection(.review_input(path), sections)
+  if (!is.null(sections) || (is.character(path) && length(path) == 1L &&
+      grepl("^https?://|\\.(html?|xhtml)$", path, ignore.case = TRUE))) {
+    path <- docs
+    run_code <- FALSE
+  }
   is_ref <- grepl(.ref_section_re, docs$section, ignore.case = TRUE, perl = TRUE)
   body <- docs[!is_ref, , drop = FALSE]
   refs <- docs[is_ref, , drop = FALSE]
   notes <- character(0)
   rows <- list()
-  cit <- .check_citations(body, refs)
-  rows$citations <- cit$rows
-  notes <- c(notes, cit$note)
+  if (is.null(sections)) {
+    cit <- .check_citations(body, refs)
+    rows$citations <- cit$rows
+    notes <- c(notes, cit$note)
+  } else {
+    notes <- paste("Selected sections only. Document-wide checks skipped.",
+                   paste(unique(docs$section), collapse = ", "))
+  }
   if (confidential) {
     notes <- c(notes, "DOIs not checked online because confidential = TRUE.")
   } else {
@@ -706,8 +728,8 @@ review_manuscript <- function(path, focus = c("argument", "clarity", "structure"
 #' review_checks(f, run_code = FALSE)
 #' @export
 review_checks <- function(path, rules = default_style_rules(), style = NULL, confidential = FALSE,
-                          run_code = TRUE) {
-  s <- .review_checks(path, rules, style, confidential, run_code)
+                          run_code = TRUE, sections = NULL) {
+  s <- .review_checks(path, rules, style, confidential, run_code, sections)
   out <- .finalize_review(s$rows, s$docs)
   structure(out, class = c("manuscript_review", "data.frame"),
             counts = list(checks = nrow(out), model_suggestions = 0, quotes_dropped = 0,

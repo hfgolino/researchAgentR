@@ -614,3 +614,16 @@ summary_table
 #    of a reviewing agent (more manuscripts, held-out errors, several trials)?
 # 6. Confidentiality: use these tools on your OWN manuscripts. A manuscript
 #    you review for a journal or a grant panel must never go to a cloud model.
+
+# Optional second paper | Run either example after loading researchAgentR.
+# Use the public HTML address below, or replace it with file.choose().
+# Each call uses one reviewer. The first section of this article is its abstract.
+# For a whole paper, replace 1 with NULL. Long sections may take several calls.
+# Run only the lines you need. The examples are commented to avoid extra requests.
+# second_paper <- "https://arxiv.org/html/2601.17010v1"
+# groq_second <- review_manuscript(second_paper, model = lead_model, sections = 1, run_code = FALSE)
+# review_report(groq_second, "groq_second.html")
+# For private work use a saved file, skip Groq and use local Ollama.
+# ollama_second <- review_manuscript(second_paper, model = "ollama:qwen3:4b",
+#                                    sections = 1, confidential = TRUE, run_code = FALSE)
+# review_report(ollama_second, "ollama_second.html")

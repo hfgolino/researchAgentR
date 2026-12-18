@@ -9,12 +9,16 @@ review_checks(
   rules = default_style_rules(),
   style = NULL,
   confidential = FALSE,
-  run_code = TRUE
+  run_code = TRUE,
+  sections = NULL
 )
 }
 \arguments{
-\item{path}{A manuscript file or folder (.md, .Rmd, .qmd, .tex, .txt, or
-.pdf with the context module), or a data frame from \code{read_documents()}.}
+\item{path}{A public HTML article URL, saved HTML file (requires xml2),
+local manuscript (.pdf, .md, .Rmd, .qmd, .tex or .txt), folder of
+supported documents, or a data frame from \code{\link[=read_documents]{read_documents()}}. A URL
+contacts its website even in confidential mode. For private material
+choose a local file. Download PDFs before reviewing them.}
 
 \item{rules}{Style rules from \code{\link[=default_style_rules]{default_style_rules()}}; \code{NULL} for none.}
 
@@ -24,6 +28,11 @@ guide as text) used for the "style" category.}
 \item{confidential}{Refuse models that do not run on this computer?}
 
 \item{run_code}{Run the R code of .R/.Rmd/.qmd files in the sandbox?}
+
+\item{sections}{By default \code{NULL} includes the whole document. Select
+nonempty headings by position (starting at 1) or exact name. For PDFs
+these are pages containing text. Only selected text is checked. Partial
+reviews skip document-wide citation, code and label checks.}
 }
 \value{
 A \code{manuscript_review} data frame with \code{source = "check"} rows only.

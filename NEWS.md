@@ -1,3 +1,10 @@
+# researchAgentR 0.1.9.9002
+
+* `review_manuscript()` and `review_checks()` accept a public HTML article
+  URL or saved HTML file. Use `sections = 1` for the first section, exact
+  headings for selected sections, or `NULL` for the whole document.
+* Activity 08 includes a second paper and separate Groq and Ollama examples.
+
 # researchAgentR 0.1.9.9001
 
 * For structured replies from Ollama qwen3, the default now disables
