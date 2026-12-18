@@ -26,6 +26,12 @@ them and add the results; repeat until it gives a final answer or a budget
 is exhausted. Every step (model call or tool call) is recorded with its
 tokens, cost and latency.
 }
+\details{
+For \code{\link[=team]{team()}} with \code{require_all_workers = TRUE}, the returned episode
+records \code{required_workers} and \code{missing_workers}. While any worker is
+missing, a final answer is refused, including the optional budget
+fallback. A run that reaches a limit keeps its stop reason and no answer.
+}
 \examples{
 \dontrun{
 ep <- run(counter, "How many words are in 'agents use tools in a loop'?")

@@ -56,6 +56,7 @@ print.agent <- function(x, ...) {
   cat("Instructions:", .shorten(x$instructions, 160), "\n")
   tn <- vapply(x$tools, `[[`, character(1), "name")
   cat("Tools:", if (length(tn)) paste(tn, collapse = ", ") else "(none)", "\n")
+  if (length(x$required_workers)) cat("Required workers:", paste(x$required_workers, collapse = ", "), "\n")
   if (!is.null(x$output_schema)) cat("Final answer: structured (", paste(names(x$output_schema), collapse = ", "), ")\n")
   cat("Context:", x$context$name, "\n")
   invisible(x)
@@ -114,6 +115,11 @@ print.budget <- function(x, ...) {
 #' is exhausted. Every step (model call or tool call) is recorded with its
 #' tokens, cost and latency.
 #'
+#' For [team()] with `require_all_workers = TRUE`, the returned episode
+#' records `required_workers` and `missing_workers`. While any worker is
+#' missing, a final answer is refused, including the optional budget
+#' fallback. A run that reaches a limit keeps its stop reason and no answer.
+#'
 #' @param agent An [agent()].
 #' @param task The task, as text.
 #' @param budget Limits from [budget()].
@@ -131,6 +137,10 @@ print.budget <- function(x, ...) {
 run <- function(agent, task, budget = researchAgentR::budget(), verbose = .verbose()) {
   tools <- .agent_tools(agent)
   ep <- .new_episode(agent, task, budget)
+  if (length(agent$required_workers)) {
+    ep$required_workers <- agent$required_workers
+    ep$missing_workers <- agent$required_workers
+  }
   messages <- list(list(role = "system", content = .system_prompt(agent)),
                    list(role = "user", content = task))
   # max_seconds also limits each web request of the episode, so a service
@@ -143,7 +153,7 @@ run <- function(agent, task, budget = researchAgentR::budget(), verbose = .verbo
       # Out of steps or tokens, or stopped by tool errors in a row: with
       # budget(final_call = TRUE) the agent hands in what it has (see .final_call()).
       if (reason %in% c("max_steps", "max_tokens", "max_tool_errors") &&
-          !is.null(agent$output_schema) && isTRUE(budget$final_call)) {
+          !length(ep$missing_workers) && !is.null(agent$output_schema) && isTRUE(budget$final_call)) {
         return(.final_call(agent, ep, messages, tools, reason, verbose))
       }
       return(.finish(ep, messages, reason, verbose = verbose))
@@ -166,13 +176,19 @@ run <- function(agent, task, budget = researchAgentR::budget(), verbose = .verbo
         "Your last reply was rejected: ", .error_line(reply), " Call only these tools: ",
         paste(vapply(tools, `[[`, character(1), "name"), collapse = ", "), ".",
         # gpt-oss models have called tools named "answer" or "json" at this point
-        if (!is.null(agent$output_schema)) " To give your answer, call the tool named final_answer."))))
+        if (length(ep$missing_workers)) paste("", .worker_reminder(ep$missing_workers))
+        else if (!is.null(agent$output_schema)) " To give your answer, call the tool named final_answer."))))
       next
     }
     reply$tool_calls <- .clean_tool_calls(reply$tool_calls, tools)
     ep <- .record_model(ep, reply, sent, verbose)
     messages <- c(messages, list(.assistant_message(reply)))
     if (length(reply$tool_calls) == 0) {
+      # The same rule covers plain text and JSON sent without a tool call.
+      if (length(ep$missing_workers)) {
+        messages <- c(messages, list(list(role = "user", content = .worker_reminder(ep$missing_workers))))
+        next
+      }
       if (is.null(agent$output_schema)) return(.finish(ep, messages, "final_answer", reply$content, verbose = verbose))
       # A structured answer written as JSON text instead of a call to
       # final_answer is accepted when it follows the schema.
@@ -192,7 +208,23 @@ run <- function(agent, task, budget = researchAgentR::budget(), verbose = .verbo
     # tools, it was written before their results were known.
     early <- length(reply$tool_calls) > 1
     for (tc in reply$tool_calls) {
-      res <- if (early && tc$name == "final_answer") .early_final(tc) else call_tool(tc, tools)
+      if (tc$name == "final_answer" && length(ep$missing_workers)) {
+        res <- .early_final(tc)
+        res$output <- paste("Final answer rejected.", .worker_reminder(ep$missing_workers))
+      } else if (early && tc$name == "final_answer") {
+        res <- .early_final(tc)
+      } else {
+        res <- call_tool(tc, tools)
+      }
+      if (tc$name %in% ep$missing_workers && !res$is_error) {
+        if (.worker_answered(res)) {
+          ep$missing_workers <- setdiff(ep$missing_workers, tc$name)
+        } else {
+          res$is_error <- TRUE
+          res$output <- paste("Worker", tc$name, "returned no answer. Retry with a narrower task.",
+                              .worker_reminder(ep$missing_workers))
+        }
+      }
       res$output <- .note_repeat(res$output, tc, ep)   # loops are a common failure
       ep <- .record_tool(ep, tc, res, verbose)
       messages <- c(messages, list(list(role = "tool", tool_call_id = tc$id, name = tc$name,

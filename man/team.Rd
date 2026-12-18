@@ -10,7 +10,8 @@ team(
   workers,
   model = default_model("lead"),
   worker_budget = researchAgentR::budget(max_steps = 6),
-  output_schema = NULL
+  output_schema = NULL,
+  require_all_workers = FALSE
 )
 }
 \arguments{
@@ -28,6 +29,13 @@ can read.}
 
 \item{output_schema}{Optional structure for the team's final answer (see
 \code{\link[=agent]{agent()}}).}
+
+\item{require_all_workers}{If TRUE, the lead must obtain an answer from
+every named worker at least once during this run. The lead still chooses
+the order and assignments. A worker may report zero issues. A failed
+call or a worker that stops without an answer does not count. When the
+budget expires, inspect \code{episode$missing_workers} and \code{episode$stop_reason}.
+This checks participation only, not the quality of the answers.}
 }
 \value{
 An \code{\link[=agent]{agent()}} whose tools are the workers.
@@ -55,6 +63,7 @@ finder <- agent("measure_finder", "Find validated instruments.",
                 model = "groq:openai/gpt-oss-20b",
                 description = "Finds validated questionnaires for a construct.")
 lead <- team("brief_team", "Write a short research brief on the topic you are given.",
-             workers = list(scout, finder), model = "groq:openai/gpt-oss-120b")
+             workers = list(scout, finder), model = "groq:openai/gpt-oss-120b",
+             require_all_workers = TRUE)
 lead
 }

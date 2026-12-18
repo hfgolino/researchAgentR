@@ -333,6 +333,8 @@
     sprintf("<div><dt>Episode</dt><dd><code>%s</code></dd></div>", .html_escape(ep$id)),
     if (nzchar(ep$context)) sprintf("<div><dt>Context strategy</dt><dd>%s</dd></div>", .html_escape(ep$context)) else "",
     if (length(ep$tools)) sprintf("<div><dt>Tools offered</dt><dd>%s</dd></div>", .html_escape(paste(ep$tools, collapse = ", "))) else "",
+    if (length(ep$required_workers)) sprintf("<div><dt>Required workers</dt><dd>%s</dd></div>", .html_escape(paste(ep$required_workers, collapse = ", "))) else "",
+    if (length(ep$missing_workers)) sprintf("<div><dt>Missing workers</dt><dd>%s</dd></div>", .html_escape(paste(ep$missing_workers, collapse = ", "))) else "",
     "</dl>",
     sprintf('<div class="label">Task</div>%s', .pre(ep$task, "prose task")),
     if (nzchar(ep$instructions)) sprintf("<details><summary>Instructions (system prompt)</summary>%s</details>", .pre(ep$instructions, "prose")) else "",

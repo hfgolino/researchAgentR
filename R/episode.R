@@ -73,6 +73,7 @@
   ep$messages <- lapply(messages, function(m) m[intersect(names(m), c("role", "content", "tool_call_id", "name", "is_error"))])
   ep$t0 <- NULL
   if (verbose) cat(sprintf("Stopped: %s\n", reason))
+  if (verbose && length(ep$missing_workers)) cat("Missing workers:", paste(ep$missing_workers, collapse = ", "), "\n")
   ep
 }
 
@@ -117,6 +118,7 @@ print.episode <- function(x, ...) {
   t <- .totals(x)
   cat("<episode>", x$id, "|", x$agent, "|", x$model, "\n")
   cat("Task:", .shorten(x$task, 150), "\n")
+  if (length(x$missing_workers)) cat("Missing workers:", paste(x$missing_workers, collapse = ", "), "\n")
   cat(sprintf("Stop reason: %s | %d model calls, %d tool calls (%d errors)\n",
               x$stop_reason, t$model_calls, t$tool_calls, t$tool_errors))
   cat(sprintf("Tokens: %s billed (%s cached), peak context ~%s | cost $%.5f | %.1f s\n",

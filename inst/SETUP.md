@@ -68,7 +68,7 @@ library(researchAgentR)
 packageVersion("researchAgentR")
 ```
 
-The last line should print 0.1.9 or a later version. If it prints an earlier one (the package was updated on December 1, 2026), restart R (**Session**, **Restart R**), run the `install_github` line again, and then copy the course scripts again with `overwrite = TRUE`, as explained below.
+Activity 08 uses the updated **0.1.9.9002** build. Restart R after installing and run `"require_all_workers" %in% names(formals(researchAgentR::team))`. If this returns FALSE, install the bundled archive as described in the workshop guide and restart R. Participants who already have **Workshop.Rproj** should keep the supplied scripts and skip the copy commands below.
 
 - If R asks "Do you want to install from sources the package which needs compilation?", answer **no**.
 - If Windows asks whether to create a personal library, answer **yes**.

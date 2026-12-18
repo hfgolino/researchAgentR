@@ -212,6 +212,12 @@ as_tool <- function(agent, budget = researchAgentR::budget(), name = agent$name,
 #' @param worker_budget Limits for each worker call, from [budget()].
 #' @param output_schema Optional structure for the team's final answer (see
 #'   [agent()]).
+#' @param require_all_workers If TRUE, the lead must obtain an answer from
+#'   every named worker at least once during this run. The lead still chooses
+#'   the order and assignments. A worker may report zero issues. A failed
+#'   call or a worker that stops without an answer does not count. When the
+#'   budget expires, inspect `episode$missing_workers` and `episode$stop_reason`.
+#'   This checks participation only, not the quality of the answers.
 #' @return An [agent()] whose tools are the workers.
 #' @examples
 #' scout <- agent("scout", "Find papers and return DOIs.", model = "groq:openai/gpt-oss-20b",
@@ -221,11 +227,16 @@ as_tool <- function(agent, budget = researchAgentR::budget(), name = agent$name,
 #'                 model = "groq:openai/gpt-oss-20b",
 #'                 description = "Finds validated questionnaires for a construct.")
 #' lead <- team("brief_team", "Write a short research brief on the topic you are given.",
-#'              workers = list(scout, finder), model = "groq:openai/gpt-oss-120b")
+#'              workers = list(scout, finder), model = "groq:openai/gpt-oss-120b",
+#'              require_all_workers = TRUE)
 #' lead
 #' @export
 team <- function(name, instructions, workers, model = default_model("lead"),
-                 worker_budget = researchAgentR::budget(max_steps = 6), output_schema = NULL) {
+                 worker_budget = researchAgentR::budget(max_steps = 6), output_schema = NULL,
+                 require_all_workers = FALSE) {
+  if (!is.logical(require_all_workers) || length(require_all_workers) != 1L || is.na(require_all_workers)) {
+    .stop("`require_all_workers` must be TRUE or FALSE.")
+  }
   if (inherits(workers, "agent")) workers <- list(workers)
   if (!length(workers) || !all(vapply(workers, inherits, logical(1), "agent"))) {
     .stop("`workers` must be a list of agent() objects.")
@@ -237,11 +248,36 @@ team <- function(name, instructions, workers, model = default_model("lead"),
     "what to return, limits). Give each worker one clear objective. Call workers whose",
     "tasks are independent in the same turn. Do not redo a worker's job yourself; combine",
     "their results, and say when a result is missing or doubtful.")
-  worker_names <- vapply(tools, `[[`, character(1), "name")
-  agent(name = name, instructions = paste(instructions, rules, sep = "\n\n"), model = model,
+  worker_names <- unname(vapply(tools, `[[`, character(1), "name"))
+  if (require_all_workers) {
+    if (anyNA(worker_names) || any(!nzchar(worker_names)) || anyDuplicated(worker_names) ||
+        "final_answer" %in% worker_names) {
+      .stop("Required workers need distinct, nonempty tool names. The name final_answer is reserved.")
+    }
+    rules <- paste(rules, .worker_reminder(worker_names))
+  }
+  lead <- agent(name = name, instructions = paste(instructions, rules, sep = "\n\n"), model = model,
         tools = tools, output_schema = output_schema,
         description = paste0("A team led by '", name, "' with workers: ",
                              paste(worker_names, collapse = ", "), "."))
+  if (require_all_workers) lead$required_workers <- worker_names
+  lead
+}
+
+.worker_reminder <- function(missing) {
+  paste0("Call these worker tools before submitting a final answer: ",
+         paste(missing, collapse = ", "),
+         ". Give each a self-contained task and wait for its answer.")
+}
+
+# as_tool() returns a diagnostic string when a worker runs out of budget.
+# Check the actual child episode rather than treating that string as a report.
+.worker_answered <- function(result) {
+  if (isTRUE(result$is_error) || is.null(result$child)) return(FALSE)
+  child <- sub_episodes(result$child)
+  answer <- child$answer
+  identical(child$called_as_tool, result$name) && !is.null(answer) &&
+    (!is.character(answer) || any(nzchar(trimws(answer), keepNA = TRUE), na.rm = TRUE))
 }
 
 # ---- Parallel fan-out --------------------------------------------------------------

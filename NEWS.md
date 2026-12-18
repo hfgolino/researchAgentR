@@ -1,5 +1,11 @@
 # researchAgentR 0.1.9.9002
 
+* `team(require_all_workers = TRUE)` requires a reply from every worker
+  before the lead can finish. Early submissions tell the lead which
+  workers are missing. Inspect `episode$missing_workers` or the Lens report
+  if a budget runs out. Existing teams retain optional delegation.
+* Activity 08 requires both the section reviewer and the consistency checker.
+
 * `review_manuscript()` and `review_checks()` accept a public HTML article
   URL or saved HTML file. Use `sections = 1` for the first section, exact
   headings for selected sections, or `NULL` for the whole document.

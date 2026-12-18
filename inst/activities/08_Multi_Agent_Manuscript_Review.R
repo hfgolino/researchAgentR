@@ -223,11 +223,13 @@ review_team <- team(
     "Results. Then merge the issues: drop duplicates, keep the exact quotes, keep the",
     "worker's section, and do not invent problems no worker reported."),
   workers = list(section_reviewer, consistency_checker),
+  require_all_workers = TRUE,
   worker_budget = budget(max_steps = 4, max_cost = 0.01, max_seconds = 120),
   output_schema = issue_schema)
 review_team
 
 task_review <- paste(
+  "The workers can fetch the manuscript with read_section. Give them section names.",
   "Review the manuscript excerpt 'Generative psychometrics via AI-GENIE'. Its sections are:",
   paste(review_sections, collapse = "; "), ". Report every concrete problem with an exact",
   "quote: citations and references, numbers that disagree across sections, statistical",
@@ -236,6 +238,7 @@ task_review <- paste(
 ep_team <- run(review_team, task_review,
                budget = budget(max_steps = 14, max_cost = 0.08, max_seconds = 900))
 ep_team
+print(ep_team$missing_workers)  # character(0) means both workers returned reports.
 # EXPECTED OUTPUT: one tool call per delegated task (lines such as
 # "[section_reviewer] final_answer | ... model calls | $..."), then the lead's
 # final answer. The episode cost INCLUDES the workers' costs.
@@ -244,8 +247,10 @@ ep_team
 # tool call, then final_answer: 9 model calls, 10 tool calls (1 with an
 # error), 22,055 billed tokens, cost $0.01380, 45.3 s.
 
+stopifnot("Incomplete review. Check the stop reason and missing workers." =
+            length(ep_team$missing_workers) == 0 && !is.null(ep_team$answer))
 team_issues <- do.call(rbind, lapply(ep_team$answer$issues, as.data.frame))
-head(team_issues[, c("section", "category", "severity", "quote")], 10)
+print(head(team_issues, 10))  # NULL means both workers replied and the lead reported no issues.
 
 # Every worker run is kept as its own episode:
 workers_df <- sub_episodes()
