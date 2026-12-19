@@ -138,3 +138,33 @@ test_that("a blank worker response and invalid arguments cannot satisfy a requir
   expect_null(ep$answer)
   expect_equal(sum(episode_steps(ep)$is_error), 2)
 })
+
+test_that("a later unanswered assignment is an error even after both workers replied", {
+  n <- 0L
+  replies <- list(
+    .worker_reply(calls = list(.worker_call("reader"), .worker_call("checker"))),
+    .worker_reply('{"issues":[]}'),
+    .worker_reply('{"issues":[]}'),
+    .worker_reply(calls = list(.worker_call("reader", list(task = "Read the Introduction.")))),
+    .worker_reply("I still need to check the text."),
+    .worker_reply(calls = list(.worker_call("final_answer", list(issues = list()))))
+  )
+  testthat::local_mocked_bindings(chat = function(messages, ...) {
+    n <<- n + 1L
+    replies[[n]]
+  })
+  reviewer <- agent("reader", "Read", model = "ollama:test",
+                    output_schema = list(issues = arg_array("Issues", arg_string("Issue"))))
+  checker <- reviewer
+  checker$name <- "checker"
+  lead <- team("lead", "Review", list(reviewer, checker), model = "ollama:test",
+               output_schema = reviewer$output_schema, require_all_workers = TRUE,
+               worker_budget = budget(max_steps = 1))
+  ep <- run(lead, "Review", verbose = FALSE)
+  expect_identical(ep$stop_reason, "final_answer")
+  expect_identical(ep$missing_workers, character())
+  steps <- episode_steps(ep)
+  expect_identical(steps$is_error[steps$name == "reader"], c(FALSE, TRUE))
+  expect_match(ep$steps[[5]]$result, "max_steps")
+  expect_false(grepl("Call these worker tools", ep$steps[[5]]$result, fixed = TRUE))
+})

@@ -216,13 +216,19 @@ run <- function(agent, task, budget = researchAgentR::budget(), verbose = .verbo
       } else {
         res <- call_tool(tc, tools)
       }
-      if (tc$name %in% ep$missing_workers && !res$is_error) {
+      # A worker can finish one assignment and run out of steps on the next.
+      # Check each call separately. Participation only needs one valid reply.
+      if (tc$name %in% ep$required_workers && !res$is_error) {
         if (.worker_answered(res)) {
           ep$missing_workers <- setdiff(ep$missing_workers, tc$name)
         } else {
           res$is_error <- TRUE
-          res$output <- paste("Worker", tc$name, "returned no answer. Retry with a narrower task.",
-                              .worker_reminder(ep$missing_workers))
+          reason <- if (is.null(res$child)) "no worker episode" else sub_episodes(res$child)$stop_reason
+          res$output <- paste0("Worker ", tc$name, " returned no answer (", reason, "). ",
+                               "Retry with a narrower task. Do not claim this assignment was completed.")
+          if (length(ep$missing_workers)) {
+            res$output <- paste(res$output, .worker_reminder(ep$missing_workers))
+          }
         }
       }
       res$output <- .note_repeat(res$output, tc, ep)   # loops are a common failure
